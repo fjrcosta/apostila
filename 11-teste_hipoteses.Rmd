@@ -40,6 +40,18 @@ library(formatR)
 
 ```
 
+```{r}
+
+library(reticulate)
+#use_condaenv("r-python")
+#use_python('/opt/homebrew/Caskroom/miniconda/base/envs/r-python/python3.9')
+
+library(reticulate)
+Sys.setenv(RETICULATE_CONDA = "/opt/homebrew/Caskroom/miniconda/base/bin/conda")
+use_condaenv("r-python")
+
+```
+
 \
 
 # Introdução a testes de hipóteses{#introducao-a-testes-de-hipoteses}
@@ -51,7 +63,7 @@ library(formatR)
 \
 
 
->Estritamente falando, todo o conhecimento fora da matemática, da lógica demonstrativa (um ramo da mesma) e da taxonomia encontra-se fundamentado em hipóteses (naturalmente há inúmeros tipos de hipóteses, mas as que estamos a nos referir são altamente confiáveis, como as expressas em certas leis gerais da física e da química como, por exemplo, a Lei de Hooke as Leis de Kepler dentre tantas outras).
+> Estritamente falando, todo o conhecimento fora da matemática, da lógica demonstrativa (um ramo da mesma) e da taxonomia encontra-se fundamentado em hipóteses (naturalmente há inúmeros tipos de hipóteses, mas as que estamos a nos referir são altamente confiáveis, como as expressas em certas leis gerais da física e da química como, por exemplo, a Lei de Hooke as Leis de Kepler dentre tantas outras).
 
 \
 
@@ -132,7 +144,7 @@ Uma hipótese estatística é uma suposição feita sobre uma determinada caract
 \
 
 
->Um teste de hipóteses refere-se, portanto, a um método quantitativo subsidiário em processos de decisão, baseado na inferência estatística e de ampla aplicabilidade na experimentação e pesquisa; virtualmente, em qualquer área do conhecimento.  
+> Um teste de hipóteses refere-se, portanto, a um método quantitativo subsidiário em processos de decisão, baseado na inferência estatística e de ampla aplicabilidade na experimentação e pesquisa; virtualmente, em qualquer área do conhecimento.  
 
 
 
@@ -215,12 +227,12 @@ Muitos estatísticos têm cautela e não adotam a expressão *aceitar* uma hipó
 
 \
 
->Empregar a expressão *aceitar* pode levar a uma uma pré-concepção de que a hipótese propugnada é *universalmente (sempre) verdadeira*. Adotando-se a expressão *não rejeitar* salienta-se que a informação trazida pela amostra não foi *suficientemente robusta (conclusiva)* para que pudéssemos abandonar essa hipótese em favor de uma outra.
+> Empregar a expressão *aceitar* pode levar a uma uma pré-concepção de que a hipótese propugnada é *universalmente (sempre) verdadeira*. Adotando-se a expressão *não rejeitar* salienta-se que a informação trazida pela amostra não foi *suficientemente robusta (conclusiva)* para que pudéssemos abandonar essa hipótese em favor de uma outra.
 
 
 \
 
->A eterna analogia. Um *teste de hipóteses* guarda uma certa semelhança a um julgamento. Caso não haja indício forte o suficiente que comprove a culpa do acusado ele é declarado *não culpado* e não *inocente*.
+> A eterna analogia. Um *teste de hipóteses* guarda uma certa semelhança a um julgamento. Caso não haja indício forte o suficiente que comprove a culpa do acusado ele é declarado *não culpado* e não *inocente*.
 
 \
 
@@ -229,60 +241,92 @@ No contexto estatístico, os *indícios* que nos levam a rejeitar ou não uma hi
 \
 
 
-### Hipóteses
+*Inicialmente*, uma hipótese é *assumida* como verdadeira e, a seguir, confrontada com as *evidências amostrais* para se avaliar se ela se sustenta. Se a *informação amostral* contrariar essa hipótese de forma suficientemente forte, ela é rejeitada; caso contrário, ela é apenas mantida: *falha-se* na tentativa de derrubá-la, o que *não equivale a demonstrar que seja verdadeira*.
 
 \
 
-Recomendações gerais:
 
-\
-
-- o pesquisador deve *delimitar* o objeto de sua pesquisa;  
-- uma *boa hipótese* deve ser baseada em uma *boa pergunta* sobre o objeto do estudo;
-- deve ser *simples e específica*; 
-- deve ser formulada na *fase propositiva* da pesquisa e *não após a coleta de dados* (*post hoc*);
-- enunciar as hipóteses: as hipóteses são apresentadas de tal maneira que sejam *mutuamente exclusivas* (o que afirmado por uma deve ser contradito pela outra);   
-- as hipóteses são comumente denominadas por hipótese nula ($H_{0}$) e hipótese alternativa ($H_{1}$);
-- a hipótese nula ($H_{0}$) que será testada sob um nível de significância ($\alpha$) é, em geral, de concordância com o parâmetro que se estuda da população (conservadora) e baseada em conhecimento prévio; 
-- a hipótese alternativa ($H_{1}$) é contrária, oposta, antagônica à hipótese nula (novadora).
-
-
-
-\
-
-$$
-\begin{cases}
-	H_{0}: \text{[parâmetro testado]} = \text{[valor inferido]}\\
-	H_{1}: \text{[parâmetro testado]} \ne \text{[valor inferido]}\\
-\end{cases}
-\\
-\text{ou}
-\\
-\begin{cases}
-	H_{0}: \text{[parâmetro testado]} \ge \text{[valor inferido]}\\
-	H_{1}: \text{[parâmetro testado]} < \text{[valor inferido]}\\
-\end{cases}
-\\
-\text{ou}
-\\
-\begin{cases}
-	H_{0}: \text{[parâmetro testado]} \le \text{[valor inferido]}\\
-	H_{1}: \text{[parâmetro testado]} > \text{[valor inferido]}\\
-\end{cases}
-$$
-
-
-\
 
 > ``Em relação a qualquer experimento, podemos referir-nos a esta hipótese como a *hipótese nula*, e deve-se notar que a *hipótese nula* nunca é provada ou estabelecida, mas é *possivelmente refutada* no decorrer da experimentação. Todo experimento pode ser considerado como existindo apenas para dar aos fatos uma chance de *refutar a hipótese nula*.'' (*The Design of Experiments*, Ronald Aylmer Fisher,  1935, p. 19)
 
 \
 
-*Inicialmente* a hipótese nula ela é *assumida* como verdadeira para, a seguir, ser confrontada com *evidências amostrais* e se testar sua sustentabilidade. Caso a *informação amostral* não seja robusta o suficiente, tudo o que pode ser feito é se decidir por sua manutenção: *falha-se* na tentativa de se derrubar a hipótese nula. 
+
+
+### Recomendações gerais no estabelecimento de hipóteses
+
+
+\
+
+
+  1. O pesquisador deve *delimitar claramente o objeto de estudo*, identificando o fenômeno que pretende investigar.
+
+  2. Uma *boa hipótese* deve decorrer de uma *pergunta de pesquisa bem formulada*, fundamentada no conhecimento teórico e empírico disponível.
+
+  3. As hipóteses devem ser *claras, simples, específicas e passíveis de investigação empírica*, permitindo sua avaliação por meio de observações.
+
+  4. As hipóteses devem ser concebidas *na fase de planejamento da pesquisa*, evitando sua formulação *post hoc*, isto é, após o conhecimento dos resultados, como se tivessem sido estabelecidas previamente.
+
+  5. No contexto dos testes estatísticos, distinguem-se duas hipóteses: a *hipótese nula* ($H_0$) e a *hipótese alternativa* ($H_1$).
+
+  6. A hipótese nula ($H_0$) representa a proposição submetida ao teste estatístico, frequentemente associada à ausência de efeito, diferença ou associação. A hipótese alternativa ($H_1$) representa uma proposição incompatível com $H_0$, frequentemente associada à existência de efeito, diferença ou associação.
+
+\
+
+
+
+
+
+### Estruturas possíveis em testes de hipóteses
+
+
+\
+
+Admita que desejamos testar o valor de um certo parâmetro $\Theta$ contra um valor $\Theta_0$. A depender de nosso propósito, podemos propor hipóteses na forma de um *teste bilateral ou unilateral*:
+
+
+\
+
+
+$$
+\\
+\text{estrutura para um teste bilateral }
+\begin{cases}
+	H_{0}: \Theta\text{ (parâmetro testado)} = \Theta_0\text{ (valor inferido)}\\
+	H_{1}: \Theta\text{ (parâmetro testado)} \ne \Theta_0\text{ (valor inferido)}\\
+\end{cases}
+\\
+\text{ }
+\\
+\text{estrutura para um teste unilateral à esquerda }
+\begin{cases}
+	H_{0}: \Theta\text{ (parâmetro testado)} \ge \Theta_0\text{ (valor inferido)}\\
+	H_{1}: \Theta\text{ (parâmetro testado)} < \Theta_0\text{ (valor inferido)}\\
+\end{cases}
+\\
+\text{ }
+\\
+\text{estrutura para um teste unilateral à direita }
+\begin{cases}
+	H_{0}: \Theta\text{ (parâmetro testado)} \le \Theta_0\text{ (valor inferido)}\\
+	H_{1}: \Theta\text{ (parâmetro testado)} >  \Theta_0\text{ (valor inferido)}\\
+\end{cases}
+$$ 
 
 
 
 \
+
+Em todas as estruturas, o sinal de igualdade ($=$, $\le$ ou $\ge$) aparece em $H_{0}$, e há uma razão para isso.Um teste de hipóteses é construído de modo que a probabilidade de se rejeitar $H_{0}$ quando ela é verdadeira não ultrapasse um limite fixado previamente, qualquer que seja o valor do parâmetro contido em $H_{0}$ (Lehmann, 1959, p. 61). 
+
+\
+
+Para garantir esse limite, é preciso conhecer a distribuição da *estatística do teste* para um valor específico do parâmetro: o valor de fronteira entre as hipóteses ($\Theta_{0}$). Nos testes usuais, é nesse valor que a probabilidade de rejeição atinge o limite fixado (Lehmann, 1959, p. 125) e, por isso, é sob $\Theta = \Theta_{0}$ que se constrói a regra de decisão do teste: a igualdade é atribuída a $H_{0}$. Pela mesma razão, uma hipótese alternativa formada apenas pelo valor de fronteira (por exemplo, $H_{1}: \mu = \mu_{0}$) não poderia ser detectada com probabilidade maior que esse limite, o que tornaria o teste inútil.
+
+
+\
+
+
 
 ### Natureza dos erros 
 
@@ -305,16 +349,16 @@ Pelo complementar:
 	
 \	
 
-> Nível de confiança ($1-\alpha$) é a medida da probabilidade associada a "não rejeitar" uma hipótese nula verdadeira.
+> Nível de confiança $(1-\alpha)$ é a medida da probabilidade associada a "não rejeitar" uma hipótese nula verdadeira.
 
 \
 
 
-Para introduzir os conceitos relacionados aos erros em testes de hipóteses considere uma situação onde uma empresa produz lâmpadas e a vida útil, em horas, dessas lâmpadas segue uma distribuição Normal com média 1.600 h e desvio padrão 120 h, isto é, $VU \sim N (\mu = 1600; \sigma = 120)$.
+Para introduzir os conceitos relacionados aos erros em testes de hipóteses considere uma situação onde uma empresa produz lâmpadas e a vida útil (h) dessas lâmpadas segue uma distribuição Normal com média 1.600 h e desvio padrão 120 h, isto é, $VU \sim N (\mu = 1600; \sigma = 120)$.
 
 \
 
-Se *não* temos conhecimento algum sobre a real vida útil média dessas lâmpadas e *alguém nos afirma que a vida útil é de 1.600 h*, o procedimento científico para confirmar se essa afirmação é confiável é realizar-se um teste de hipóteses:
+Se *não* temos não conhecimento algum sobre a real vida útil média dessas lâmpadas e *alguém nos afirma que a vida útil é de 1.600 h*, o procedimento científico para confirmar se essa afirmação é confiável é realizar-se um teste de hipóteses. Admitamos que desejemos apenas rejeitar a afirmação feita, nesse caso podemos propor um teste bilateral:
 
 \
 
@@ -327,13 +371,13 @@ $$
 
 \
 
-Inicialmente extraímos uma amostra. Usando conceitos explicados em uma unidade anterior podemos determinar o tamanho amostral em função de:
+Usando conceitos explicados em unidadees anteriores *extraímos uma amostra aleatória* dessas lâmpadas com o tamanho sendo determinado em função do:
 
 \
 
-- um erro máximo tolerado: $\varepsilon$=20 horas;
-- um nível de significância estabelecido: $\alpha$=0,05; e,
-- alguma informação sobre a medida da variabilidade da variável em estudo: $\sigma$=120 horas (no caso, o desvio padrão populacional).
+- *erro amostral*: $\varepsilon$=20 horas;
+- da *confiança*: $(1-\alpha)=0{,}95$; e,
+- e da *variabilidade* da variável em estudo: $\sigma$=120 horas. 
 
 \
 
@@ -345,11 +389,10 @@ $$
 
 Como o tamanho amostral deve ser um número inteiro, arredonda-se sempre para cima, de modo a garantir que o erro não ultrapasse $\varepsilon$. Adotou-se $n$ = 140. 
 
-
 \
 
+Os cenários a seguir foram criados apenas para tentar estabelecer um paralelo entre a probabilidade de se obter *médias amostrais muito extremas*, destoantes da *média populacional* e uma *inclinação* ou *não* em se rejeitar uma afirmação.
 
->Os cenários a seguir foram criados apenas para tentar estabelecer um paralelo entre a probabilidade de se obter *médias amostrais muito extremas*, destoantes da *média populacional* e uma *inclinação* ou *não* em se rejeitar uma afirmação. No scatterplot a seguir vemos a flutuação das médias amostrais quando simulamos 100 amostras.
 
 \
 
@@ -365,7 +408,7 @@ IC.Na = function (N, n, mu0, mu, sigma, conf, er) {
        bty="l",
        xlab="Vida útil em horas", 
        ylab="Amostras extraídas", 
-       main=paste0("Scatterplot das médias obtidas de ", N,"amostras") , 
+       main=paste0("Scatterplot dos valores das ", N," médias amostrais") , 
        sub=paste0("Os valores da vida útil seguem uma distribuição ~ N  (\u03bc:",mu," ; \u03c3:", sigma,")")
        )
   abline(v=mu0, col='blue', lwd=2, lty=2)
@@ -399,7 +442,12 @@ for (i in 1:N) {
     points(media, i, col="black", cex=1) 
 } 
 colnames(dados)=c("mu", "media", "erro", "li", "ls", "rejeita", "decisao.errada")
-rotulos = c(paste0("H0: \u03bc = ", mu0), "decisão correta", paste0("decisão errada (", sum(dados$decisao.errada), " de ", N, ")"))
+
+n.erradas = sum(dados$decisao.errada)
+n.corretas = N - n.erradas
+rotulos = c(paste0("H0: \u03bc = ", mu0),
+            paste0("decisão correta (", n.corretas, " de ", N, ")"),
+            paste0("decisão errada (", n.erradas, " de ", N, ")"))
 cores = c("blue", "black", "red")
 if (mu != mu0) {
   rotulos = c(rotulos, paste0("\u03bc verdadeiro = ", mu))
@@ -414,7 +462,7 @@ return(dados)
 \
 
 
-```{r, echo=FALSE, results='hide', warning=FALSE, out.width='90%', fig.align='center', fig.cap="Flutuação dos valores médios de diversas amostras extraídas de uma mesma população distribuição $\\sim N(\\mu; \\sigma)$, sendo $H_{0}$ verdadeira"}
+```{r fig-h0, echo=FALSE, results='hide', warning=FALSE, out.width='90%', fig.align='center', fig.cap="Flutuação dos valores das médias amostrais de uma mesma população distribuição $\\sim N(\\mu; \\sigma)$, sendo $H_{0}$ verdadeira"}
 
 N=100
 n=140
@@ -424,53 +472,84 @@ sigma=120
 conf=0.95
 er=20
 set.seed(13)
-IC.Na(N, n, mu0, mu, sigma, conf, er)
+dados.h0 = IC.Na(N, n, mu0, mu, sigma, conf, er)
 
 ```
 
 ```{r, echo=FALSE}
 fmt = function(x) format(round(x, 3), decimal.mark = ",")
+fmt.h = function(x) format(x, big.mark = ".", decimal.mark = ",")
 ep = sigma/sqrt(n)
 alfa.teorico = 2*(1 - pnorm(er/ep))
 mu.real = 1630
 beta.teorico = pnorm(mu0+er, mu.real, ep) - pnorm(mu0-er, mu.real, ep)
-beta.1620 = pnorm(mu0+er, 1620, ep) - pnorm(mu0-er, 1620, ep)
+mu.limite = mu0 + er
+beta.limite = pnorm(mu0+er, mu.limite, ep) - pnorm(mu0-er, mu.limite, ep)
+n.min = ceiling((qnorm(1 - (1 - conf)/2) * sigma / er)^2)
+n.menor = 50
+alfa.n.menor = 2*(1 - pnorm(er / (sigma/sqrt(n.menor))))
 ```
 
 \
 
-Observa-se que algumas das amostras, numa *proporção* aproximadamente igual ao nível de significância estabelecido quando do dimensionamento (5\%), apresentam médias com valores que se afastam do valor médio populacional mais que o erro estabelecido (20 h). 
+Observa-se no gráfico de dispersão da Figura \@ref(fig:fig-h0) que algumas das possíveis *médias amostrais*, obtidas aleatoriamente, *diferem* do valor médio populacional *mais que o erro* estabelecido ($\varepsilon =$ `r er` h), numa *proporção aproximadamente igual ao nível de significância* fixado no dimensionamento ($\alpha =$ `r fmt(1-conf)`). De *fato*, com amostras de tamanho $n =$ `r n`, a probabilidade de uma média amostral **cair fora** do intervalo pretendido $[`r fmt.h(mu0-er)`;\ `r fmt.h(mu0+er)`]$ h é `r fmt(alfa.teorico)`; na simulação, isso ocorreu em `r sum(dados.h0$decisao.errada)` das `r N` amostras (proporção de `r fmt(mean(dados.h0$decisao.errada))`), valor que varia de uma simulação para outra em torno da probabilidade teórica.
 
 \
 
+Esse resultado depende de o tamanho amostral atender ao mínimo determinado no dimensionamento ($n \ge$ `r n.min`). Com amostras menores, a variabilidade da média amostral seria maior, e a proporção de médias fora do intervalo superaria $\alpha$: com $n =$ `r n.menor`, por exemplo, essa probabilidade seria de `r fmt(alfa.n.menor)`.
 
-De fato, com $n$ = `r n`, a probabilidade de uma média amostral cair fora do intervalo de confiança pretendido [1.580; 1.620] h é `r fmt(alfa.teorico)`; a proporção observada varia de uma simulação para outra em torno desse valor.
+
 
 \ 
 
+```{r fig-cenarios, echo=FALSE, out.width='80%', fig.align='center', fig.cap="Duas amostras possíveis de uma mesma população: a conclusão depende de qual delas, por acaso, foi obtida"}
 
-> Considere que a sua *amostra em particular* é uma das que resultou numa média que *não se afastou* tanto do valor que lhe afirmaram (a vida útil das lâmpadas é de 1.600 h). Nessa situação, talvez você *não se convencesse* de que a vida útil média fosse *diferente daquilo que lhe informaram* e, assim, *não iria recusar a afirmação*.
+knitr::include_graphics("images11/simulacao_erros.png")
+
+```
+
+
+<!-- > Em um teste de hipóteses, a decisão de rejeitar ou não uma hipótese baseia-se na informação contida em uma única amostra. Como amostras diferentes, extraídas de uma mesma população, produzem médias diferentes (Figura \@ref(fig:fig-h0)), sua conclusão dependeria de qual amostra, por acaso, foi obtida: uma mesma afirmação pode ser mantida a partir de uma amostra e rejeitada a partir de outra. -->
+
+
+<!-- \ -->
+
+<!-- > Considere que a sua **amostra em particular** é uma das que resultou numa média que **não se afastou** tanto do valor que lhe afirmaram (a vida útil das lâmpadas é de 1.600 h). Nessa situação, talvez você *não se convencesse* de que a vida útil média fosse *diferente daquilo que lhe informaram* e, assim, *não iria recusar a afirmação*. -->
+
+<!-- \ -->
+
+<!-- > Agora considere que a sua **amostra em particular** é uma das que resultou em uma média que **se afasta muito** do valor que lhe afirmaram. Nessa nova situação, *certamente você iria suspeitar* que a vida útil média é *diferente daquilo que lhe informaram* e assim, *recusar a afirmação*. -->
+
+<!-- \ -->
+
+<!-- Na primeira decisão, você **não recusou uma afirmação que era, de fato, verdadeira**; ao passo que na segunda, você **rejeitou uma afirmação que era verdadeira** (sempre lembrando que você **não** sabia que a vida útil média é, de fato, 1.600 h). -->
+
+<!-- \ -->
 
 \
 
-> Agora considere que a sua *amostra em particular* é uma das que resultou em uma média que *se afasta muito* do valor que lhe afirmaram. Nessa nova situação, *certamente você iria suspeitar* que a vida útil média é *diferente daquilo que lhe informaram* e assim, *recusar a afirmação*.
+
+Percebe-se nitidamente assim que existem **dois tipos de erros** envolvidos em um teste de hipóteses: erro tipo I e II:
 
 \
 
-Na primeira decisão, você **não recusou uma afirmação que era, de fato, verdadeira**; ao passo que na segunda, você **rejeitou uma afirmação que era verdadeira** (sempre lembrando que você **não** sabia que a vida útil média é, de fato, 1.600 h).
+> Um **erro do tipo I** ocorre quando o pesquisador **rejeita uma hipótese nula ($H_0$) verdadeira**. A probabilidade (fixada *a priori*) de cometimento do *erro do tipo I* é chamada de *nível de significância* e, frequentemente, denotada pela letra grega $\alpha$.
+
+\
+
+> Um **erro do tipo II**  ocorre quando o pesquisador **não rejeita uma hipótese nula ($H_0$) falsa**. A probabilidade de cometimento do *erro do tipo II* é frequentemente denotada pela letra grega $\beta$; seu complementar, $1-\beta$ (*poder do teste*).
 
 \
 
 
-Percebe-se nitidamente assim que existem **dois tipos de erros** envolvidos em um teste de hipóteses.
+No quadro a a seguir identificam-se:
 
 \
 
-> Um *erro do tipo I* ocorre quando o pesquisador *rejeita uma hipótese nula verdadeira*. A probabilidade (fixada *a priori*) de cometimento do *erro do tipo I* é chamada de *nível de significância* e, frequentemente, denotada pela letra grega $\alpha$.
-
-\
-
-> Um *erro do tipo II*  ocorre quando o pesquisador *não rejeita uma hipótese nula falsa*. A probabilidade de cometimento do *erro do tipo II* é frequentemente denotada pela letra grega $\beta$; seu complementar, $1-\beta$ (*poder do teste*).
+- $\alpha$: é a probabilidade associada ao cometimento de um *erro do tipo I*: *rejeitar a hipótese nula sendo ela verdadeira*, conhecida como *nível de significância do teste*. 
+- $\beta$: é a probabilidade associada ao cometimento de um *erro do tipo II*: *não rejeitar a hipótese nula sendo esta falsa*;
+- $(1-\alpha)$: é conhecido como *nível de confiança*, a probabilidade associada ao *não se rejeitar a hipótese nula quando ela é verdadeira*.
+- (1-$\beta$): é conhecido como *poder do teste*, a probabilidade associada em se *rejeitar a hipótese nula quando ela é falsa*.
 
 \
 
@@ -485,11 +564,9 @@ Percebe-se nitidamente assim que existem **dois tipos de erros** envolvidos em u
 \rowcolor{lightgray} (desconhecido) & $H_{0}$ & $H_{0}$ \\
 			\\[0.1cm]
 \hline
-		$H_{0}$ verdadeira & Decisão correta            & Erro do tipo I \\
-			                         & probabilidade associada=$(1-\alpha$) & probabilidade associada= $\alpha$\\
+		$H_{0}$ verdadeira & Decisão correta: probabilidade associada=$(1-\alpha)$ & Erro do tipo I: probabilidade associada= $\alpha$\\
 \hline	                         
-		$H_{0}$ falsa      & Erro do tipo II            & Decisão correta \\
-			                         & probabilidade associada=$\beta$    & probabilidade associada =($1-\beta$)  \\
+		$H_{0}$ falsa      & Erro do tipo II: probabilidade associada=$\beta$ & Decisão correta: probabilidade associada =$(1-\beta)$ \\
 \hline
 \end{tabular}
 \end{table} 
@@ -517,11 +594,9 @@ textable <- "
 \\rowcolor{lightgray} (desconhecido) & $H_{0}$ & $H_{0}$ \\\\
 			\\\\[0.1cm]
 \\hline
-		$H_{0}$ verdadeira & Decisão correta            & Erro do tipo I \\\\
-			                         & probabilidade associada = $(1-\\alpha$) & probabilidade associada =  $\\alpha$\\\\
+$H_{0}$ verdadeira & Decisão correta: probabilidade associada= $(1-\\alpha)$ & Erro do tipo I: probabilidade associada= $\\alpha$ \\\\
 \\hline	                         
-		$H_{0}$ falsa      & Erro do tipo II            & Decisão correta \\\\
-			                         & probabilidade associada = $\\beta$    & probabilidade associada  = ($1-\\beta$)  \\\\
+$H_{0}$ falsa      & Erro do tipo II: probabilidade associada = $\\beta$ & Decisão correta: probabilidade associada  = ($1-\\beta$)\\\\
 \\hline
 \\end{tabular}
 \\end{table} 
@@ -530,48 +605,69 @@ textable <- "
 tex2markdown(textable)
 ```
 
+\
+
+
+
+Na simulação ilustrada na \@ref(fig:fig-h0), a **hipótese nula era verdadeira** ($\mu = 1.600$ h); por isso, o **único erro possível** seria rejeitá-la indevidamente (*erro do tipo I*), o que ocorre com probabilidade $\alpha$. O *erro do tipo II*, **não rejeitar uma hipótese nula falsa** só pode ocorrer quando $H_{0}$ **é falsa**. 
+
 
 \
 
-No quadro acima identificam-se:
+
+Para ilustrar esse erro, **admita agora que a vida útil média real** das lâmpadas seja $\mu =$ `r fmt.h(mu.real)` h, **e não** `r fmt.h(mu0)` h, como foi afirmado. Na prática esse valor é desconhecido (se fosse conhecido, o teste seria desnecessário); aqui ele é fixado apenas para fins didáticos, para que se possa saber se cada decisão tomada está certa ou errada.
 
 \
 
-- $\alpha$: é a probabilidade associada ao cometimento de um *erro do tipo I*: *rejeitar a hipótese nula sendo ela verdadeira*, conhecida como *nível de significância do teste*. 
-- $\beta$: é a probabilidade associada ao cometimento de um *erro do tipo II*: *não rejeitar a hipótese nula sendo esta falsa*;
-- (1-$\alpha$): é conhecido como *nível de confiança*, a probabilidade associada ao *não se rejeitar a hipótese nula quando ela é verdadeira*.
-- (1-$\beta$): é conhecido como *poder do teste*, a probabilidade associada em se *rejeitar a hipótese nula quando ela é falsa*.
+A nova simulação extrai, portanto, as amostras de uma **população com média `r fmt.h(mu.real)` h**, mantendo-se $\sigma =$ `r sigma` h, $n =$ `r n` e a mesma regra de decisão: rejeitar $H_{0}: \mu =$ `r fmt.h(mu0)` h sempre que a média amostral estiver fora do intervalo $[`r fmt.h(mu0-er)`;\ `r fmt.h(mu0+er)`]$ h. A regra continua construída a partir do valor afirmado em $H_{0}$, mas os dados provêm agora de outra população. Como $H_{0}$ **é falsa**, a decisão correta é **rejeitá-la**.
 
 \
 
-Na simulação anterior a hipótese nula era verdadeira ($\mu$ = 1.600 h); por isso, a única decisão errada possível era rejeitá-la (*erro do tipo I*). Para visualizar o *erro do tipo II* é preciso que $H_{0}$ seja falsa. Suponha agora que, sem que saibamos, a vida útil média real seja de `r mu.real` h, mantendo-se $\sigma$ = 120 h, $n$ = 140 e a mesma regra de decisão: rejeitar $H_{0}: \mu = 1600$ h sempre que a média amostral estiver fora do intervalo [1.580; 1.620] h.
+
+Na Figura \@ref(fig:fig-sim-h0-falsa), os pontos em vermelho são as amostras cujas médias caíram **dentro** do intervalo $[1.580;\ 1.620]$ h: nelas **não se rejeita uma hipótese nula falsa**, cometendo-se o *erro do tipo II*.
+
 
 \
 
-```{r ,  out.width='90%', fig.align='center', fig.cap="Flutuação dos valores médios para diversas amostras, sendo $H_{0}$ falsa ($\\mu$ real = 1.630 h)", warning = FALSE, echo=FALSE, results='hide'}
 
-mu.real=1630
+```{r fig-sim-h0-falsa,  out.width='90%', fig.align='center', fig.cap=paste0("Flutuação dos valores das médias amostrais, sendo $H_{0}$ falsa ($\\mu$ real = ", fmt.h(mu.real), " h)"), warning = FALSE, echo=FALSE, results='hide'}
+
+# mesma função, mas com text() desativado (suprime os rótulos das médias)
+IC.Na.sem.rotulos = IC.Na
+environment(IC.Na.sem.rotulos) = list2env(list(text = function(...) invisible(NULL)),
+                                          parent = globalenv())
+
 set.seed(13)
-IC.Na(N, n, mu0, mu.real, sigma, conf, er)
+dados.h1 = IC.Na.sem.rotulos(N, n, mu0, mu.real, sigma, conf, er)
 
 ```
 
 \
 
-Agora as decisões erradas são as amostras cujas médias caem **dentro** do intervalo [1.580; 1.620] h: nelas não se rejeita uma hipótese nula falsa. A probabilidade desse erro é $\beta = P(1580 \le \bar{X} \le 1620 \mid \mu = 1630) \approx$ `r fmt(beta.teorico)` e, portanto, o poder do teste é $1-\beta \approx$ `r fmt(1-beta.teorico)`.
+A *proporção* dessas amostras estima $\beta$, a probabilidade de se cometer o *erro do tipo II*, cujo valor teórico é $\beta = P(1.580 \le \bar{X} \le 1.620 \mid \mu = `r fmt.h(mu.real)`) \approx$ `r fmt(beta.teorico)`.
 
 \
 
-Note que, diferentemente de $\alpha$, o valor de $\beta$ não é fixado pelo pesquisador: ele depende do valor real (desconhecido) do parâmetro. Se a vida útil média real fosse de 1.620 h, teríamos $\beta \approx$ `r fmt(beta.1620)`: quanto mais próximo o valor real estiver do valor afirmado em $H_{0}$, mais difícil é detectar a diferença.
+
+**Seu complemento**, $(1-\beta) \approx$ `r fmt(1-beta.teorico)`, é o *poder do teste*: **a probabilidade de se rejeitar $H_{0}$ quando ela é, de fato, falsa**. Como a hipótese alternativa abrange infinitos valores, o poder não é um número único: ele só pode ser calculado depois de se fixar um valor alternativo para $\mu$ (aqui, $\mu = 1.630$ h), e muda conforme esse valor.
 
 
 \
 
-As duas simulações podem ser resumidas em um único gráfico, que sobrepõe a distribuição amostral da média sob $H_{0}$ ($\mu$ = 1.600 h) e sob o valor real ($\mu$ = 1.630 h). As linhas tracejadas delimitam a regra de decisão: médias fora do intervalo [1.580; 1.620] h levam à rejeição de $H_{0}$.
+Note que, diferentemente de $\alpha$, o valor de $\beta$ *não* é fixado pelo pesquisador. Enquanto $\alpha$ é calculado em um único ponto (o valor $\mu_{0}$ afirmado em $H_{0}$), $\beta$ depende do valor real (desconhecido) do parâmetro, além de $\alpha$, $\sigma$ e $n$; por isso, só pode ser calculado para um valor alternativo previamente estabelecido. O pesquisador pode, no entanto, controlá-lo indiretamente: para um dado valor alternativo, aumentar o tamanho da amostra reduz $\beta$.
 
 \
 
-```{r, echo=FALSE, out.width='90%', fig.align='center', fig.cap="Distribuições amostrais da média sob $H_{0}$ e sob o valor real do parâmetro: áreas associadas a $\\alpha$, $\\beta$ e ao poder do teste ($1-\\beta$)"}
+
+Se a vida útil média real fosse de `r fmt.h(mu.limite)` h (o limite superior do intervalo), teríamos $\beta \approx$ `r fmt(beta.limite)`: quanto mais próximo o valor real estiver do valor afirmado em $H_{0}$, mais difícil é detectar a diferença. No limite, quando o valor real coincide com $\mu_{0}$, a hipótese nula é verdadeira e rejeitá-la é um erro do tipo I; por isso, à medida que o valor real se aproxima de $\mu_{0}$, o poder do teste $(1-\beta)$ tende a $\alpha$ (e $\beta$ tende a $(1-\alpha)$).
+
+\
+
+As duas simulações podem ser resumidas em um único gráfico, que sobrepõe a distribuição amostral da média sob $H_{0}$ ($\mu$ = 1.600 h) e sob o valor real ($\mu$ = `r fmt.h(mu.real)` h). As linhas tracejadas delimitam a regra de decisão: médias fora do intervalo [1.580; 1.620] h levam à rejeição de $H_{0}$.
+
+\
+
+```{r fig-alfa-beta, echo=FALSE, out.width='90%', fig.align='center', fig.cap="Distribuições amostrais da média sob $H_{0}$ e sob o valor real do parâmetro: áreas associadas a $\\alpha$, $\\beta$ e ao poder do teste ($1-\\beta$)"}
 
 lc.inf = mu0 - er
 lc.sup = mu0 + er
@@ -585,8 +681,8 @@ area = function(de, ate, mu, ...) {
 }
 
 plot(x, f0, type = "n", bty = "l", ylim = c(0, max(f0, f1)*1.1),
-     xlab = "Média amostral da vida útil (h)", ylab = "Densidade",
-     main = paste0("Distribuições amostrais da média (n = ", n, ")"))
+     xlab = "Via útil média (h)", ylab = "Densidade",
+     main = paste0("Distribuições das médias amostrais (n = ", n, ")"))
 area(lc.inf, lc.sup, mu.real, col = "grey85", border = NA)
 area(min(x), lc.inf, mu0, density = 20, angle = 45, col = "red", border = NA)
 area(lc.sup, max(x), mu0, density = 20, angle = 45, col = "red", border = NA)
@@ -597,6 +693,10 @@ lines(x, f1, col = "darkgreen", lwd = 2)
 abline(v = c(lc.inf, lc.sup), col = "red", lty = 2, lwd = 2)
 text(mu0, max(f0)*1.05, bquote(H[0]: mu == .(mu0)), col = "blue")
 text(mu.real, max(f1)*1.05, bquote(mu[real] == .(mu.real)), col = "darkgreen")
+y.txt = max(f0)*0.55
+text(min(x), y.txt + 0.004, bquote("parte de" ~ 1 - beta ~ "(sob a curva verde)"), adj = 0, col = "darkgreen", cex = 0.85)
+text(min(x), y.txt, bquote("abaixo de" ~ .(fmt.h(lc.inf)) ~ "h" ~ (phantom() %~~% 0)), adj = 0, col = "darkgreen", cex = 0.85)
+arrows(x0 = min(x) + 6, y0 = y.txt - 0.002, x1 = lc.inf - 8, y1 = 0.0002, length = 0.08, col = "darkgreen")
 legend("topright", bty = "n", cex = 0.9,
        legend = c(bquote(alpha %~~% .(fmt(alfa.teorico))),
                   bquote(beta %~~% .(fmt(beta.teorico))),
@@ -607,124 +707,29 @@ legend("topright", bty = "n", cex = 0.9,
 
 \
 
-Observe que $\alpha$ é uma área sob a curva de $H_{0}$, enquanto $\beta$ e $1-\beta$ são áreas sob a curva do valor real. Ao deslocar a curva verde para mais perto de 1.600 h, a área cinza ($\beta$) aumenta e o poder diminui; ao aumentar $n$, as duas curvas ficam mais estreitas, e $\beta$ diminui.
+
+Observe que:
+
+  - $\alpha$ é uma área sob a curva de $H_{0}$ (1.600 h), enquanto $\beta$ e $(1-\beta)$ são áreas sob a curva do valor real (1.630 h);
+  - quanto mais próximo o valor real estiver de `r fmt.h(mu0)` h, maior a sobreposição das curvas: a área cinza ($\beta$) aumenta e o poder $(1-\beta)$ diminui; 
+  - o aumento de $n$ estreita as duas curvas, o que reduz $\beta$ e, portanto, aumenta o poder $(1-\beta)$: se o intervalo $[`r fmt.h(mu0-er)`;\ `r fmt.h(mu0+er)`]$ h for mantido, $\alpha$ também diminui; se ele for recalculado para manter $\alpha$ fixo, apenas $\beta$ e o poder se alteram.
+
+
+
+\
+
+Nas `r N` amostras simuladas, a proporção de decisões erradas foi `r fmt(mean(dados.h0$decisao.errada))` quando $H_{0}$ era verdadeira (erro do tipo I) e `r fmt(mean(dados.h1$decisao.errada))` quando $\mu =$ `r fmt.h(mu.real)` h (erro do tipo II), valores próximos das probabilidades teóricas $\alpha \approx$ `r fmt(alfa.teorico)` e $\beta \approx$ `r fmt(beta.teorico)` (Figura \@ref(fig:fig-alfa-beta)). Quanto maior o número de amostras simuladas, mais essas proporções tendem a se aproximar dos valores teóricos.
+
+\
+
+
+> O poder corresponde, portanto, à área total sob a curva centrada em $\mu_{1}$ da qual se exclui a área sobre o intervalo de não rejeição; esse intervalo é o que tem probabilidade $(1-\alpha)$ sob a curva centrada em $\mu_{0}$, mas, sob a curva centrada em $\mu_{1}$, sua probabilidade é $\beta$.
 
 \
 
 
 
-\
-
-> Qual erro é o pior?
-
-\
-
-Não há resposta universal: a gravidade de cada erro depende do problema e, sobretudo, de *como a hipótese nula foi formulada*. Para comparar os erros, é preciso primeiro explicitar $H_{0}$.
-
-\
-
-**Exemplo 1: julgamento.** Considere $H_{0}$: o réu é inocente.
-
-\
-
-- *Erro do tipo I* (rejeitar $H_{0}$ verdadeira): condenar um inocente.
-- *Erro do tipo II* (não rejeitar $H_{0}$ falsa): absolver um culpado.
-
-\
-
-Os sistemas jurídicos, em geral, consideram o erro do tipo I mais grave (*in dubio pro reo*) e, por isso, exigem evidência forte para condenar; em termos estatísticos, adota-se um $\alpha$ pequeno.
-
-\
-
-**Exemplo 2: diagnóstico de uma doença grave.** Considere $H_{0}$: o paciente não tem a doença.
-
-\
-
-- *Erro do tipo I* (falso positivo): tratar um paciente saudável, expondo-o a efeitos colaterais e a custos desnecessários.
-- *Erro do tipo II* (falso negativo): deixar de tratar um paciente doente, o que pode levá-lo à morte.
-
-\
-
-Aqui o erro do tipo II é o mais grave. Por isso, testes de triagem costumam aceitar um $\alpha$ maior (mais falsos positivos, que serão depois descartados por exames confirmatórios) para reduzir $\beta$.
-
-\
-
-Os dois exemplos mostram por que o pesquisador fixa $\alpha$, a única probabilidade de erro que ele controla diretamente: sempre que possível, $H_{0}$ é formulada de modo que o erro do tipo I seja o de consequências mais graves. Quando isso não ocorre, como no diagnóstico, o próprio valor de $\alpha$ deve ser escolhido considerando o custo do erro do tipo II.
-
-\
-
-Recomenda-se, portanto, ao se usar dados para testar uma hipótese, avaliar com cuidado as consequências de cada tipo de erro. Vários autores sugerem detalhá-las em uma tabela como a abaixo.
-
-\
-
-
-```{=latex }
-\begin{table}[h]
-\centering
-\caption{{\small Consequências da tomada de decisão face aos erros envolvidos}}
-\begin{tabular}{p{5cm}p{5cm}p{5cm}}
-\hline
-\rowcolor{lightgray} $H_{0}$ explicada & Erro tipo I: rejeitar $H_{0}$ quando verdadeira & Erro tipo II: não rejeitar $H_{0}$ quando falsa \\	
-\hline
-O medicamento ``A`` não alivia a Condição ``B`` & O medicamento ``A`` não alivia a Condição ``B``, mas não é eliminado como opção de tratamento & O medicamento ``A`` alivia a condição ``B``, mas é eliminado como opção de tratamento\\
-\hline	                         
-Consequências  &  Pacientes com Condição ``B`` que recebem o Medicamento ``A`` não obtêm alívio. Eles podem experimentar piora da condição e/ou efeitos colaterais, até e incluindo a morte. A empresa produtora do medicamento pode enfrentar processos judiciais & Um tratamento viável permanece indisponível para pacientes com Condição ``B``. Os custos de desenvolvimento são perdidos. O potencial lucro pela produção do medicamento ``A`` pela empresa é eliminado. \\
-\hline
-\end{tabular}
-\end{table} 
-```
-
-
-
-
-```{r eval=knitr::is_html_output(), results = "asis", echo = FALSE, message = FALSE}
-
-tex2markdown <- function(texstring) {
-  writeLines(text = texstring,
-             con = myfile <- tempfile(fileext = ".tex"))
-  texfile <- pandoc(input = myfile, format = "html")
-  cat(readLines(texfile), sep = "\n")
-  unlink(c(myfile, texfile))
-}
-
-textable <- "
-\\begin{table}[h]
-\\caption*{{\\small Consequências da tomada de decisão face aos erros envolvidos}}
-\\begin{tabular}{p{5cm}p{5cm}p{5cm}}
-\\hline
-\\rowcolor{lightgray} $H_{0}$ explicada & Erro tipo I: rejeitar $H_{0}$ quando verdadeira & Erro tipo II: não rejeitar $H_{0}$ quando falsa \\\\
-\\hline
-O medicamento ``A`` não alivia a Condição ``B`` & O medicamento ``A`` não alivia a Condição ``B``, mas não é eliminado como opção de tratamento & O medicamento ``A`` alivia a condição ``B``, mas é eliminado como opção de tratamento\\\\
-\\hline	                         
-Consequências  &  Pacientes com Condição ``B`` que recebem o Medicamento ``A`` não obtêm alívio. Eles podem experimentar piora da condição e/ou efeitos colaterais, até e incluindo a morte. A empresa produtora do medicamento pode enfrentar processos judiciais & Um tratamento viável permanece indisponível para pacientes com Condição ``B``. Os custos de desenvolvimento são perdidos. O potencial lucro pela produção do medicamento ``A`` pela empresa é eliminado. \\\\
-\\hline
-\\end{tabular}
-\\end{table} 
-
-"
-
-tex2markdown(textable)
-```
-
-
-\
-
-É desejável conduzir o teste de um modo a manter a probabilidade de ambos os tipos de erro em um mínimo.
-
-\
-
-- aumentar o tamanho amostral reduz a probabilidade associada ao cometimento de erro do tipo II ($\beta$) e, consequentemente, aumenta o poder do teste ($1- \beta$);
-- aumentar o nível de significância ($\alpha$) tem implicação direta na probabilidade associada ao cometimento de erro do tipo I todavia reduz a probabilidade associada ao cometimento de erro do tipo II ($\beta$). 
-
-\
-
-
-## Estruturas das hipóteses 
-
-\
-
-
-###  Interpretação gráfica dos níveis de significância/confiança 
+##  Interpretação "gráfica" dos níveis de significância/confiança 
 
 \
 
@@ -745,18 +750,15 @@ Essa comparação é por demais facilitada se visualizada no gráfico da densida
 \
 
 - testes bilaterais ( _hipótese alternativa do tipo: diferente de_ ): a região de rejeição é dividida em duas partes, uma em cada cauda da distribuição: $]-\infty; -v_{c}] \cup [v_{c}; +\infty[$;
-- testes unilaterais à direita ( _hipótese alternativa do tipo: maior que_ ): a região de rejeição é fechada à esquerda, delimitada pelo valor crítico, e aberta à direita: $[v_{c}; +\infty[$; e,
-- testes unilaterais à esquerda ( _hipótese alternativa do tipo: menor que_ ): a região de rejeição é aberta à esquerda e fechada à direita, delimitada pelo valor crítico: $]-\infty; -v_{c}]$.
+
+- testes unilaterais à esquerda ( _hipótese alternativa do tipo: menor que_ ): a região de rejeição é aberta à esquerda e fechada à direita, delimitada pelo valor crítico: $]-\infty; -v_{c}]$;
+
+- testes unilaterais à direita ( _hipótese alternativa do tipo: maior que_ ): a região de rejeição é fechada à esquerda, delimitada pelo valor crítico, e aberta à direita: $[v_{c}; +\infty[$.
 
 \
 
 
-No gráfico de densidade de probabilidade da estatística do teste temos também a _região de não rejeição_: um intervalo de valores dentro do qual, se o valor calculado para a estatística de teste estiver contido, a hipótese nula não será rejeitada. 
-
-
-\
-
-O intervalo de valores que delimitam a _região de não rejeição_ é tal que, sendo a hipótese nula verdadeira, a probabilidade dessa região é igual ao nível de confiança $(1-\alpha)$. 
+No gráfico de densidade de probabilidade da estatística do teste temos também a _região de não rejeição_: um intervalo de valores dentro do qual, se o valor calculado para a estatística de teste estiver contido, a hipótese nula não será rejeitada. O intervalo de valores que delimitam a _região de não rejeição_ é tal que, sendo a hipótese nula verdadeira, a probabilidade dessa região é igual ao nível de confiança $(1-\alpha)$. 
 
 \
 
@@ -785,7 +787,7 @@ Se o _valor p_ for menor que o nível de significância ($\alpha$) estipulado pe
 
 \
 
-### Teste de hipóteses Bilateral
+### Teste de hipóteses Bilateral 
 
 \
 
@@ -796,14 +798,14 @@ Nesse tipo de teste a _hipótese alternativa_ é proposta como a dizer que o val
 
 $$
 \begin{cases}
-	H_{0}: \text{[parâmetro testado]} = \text{[valor inferido]}\\
-	H_{1}: \text{[parâmetro testado]} \ne \text{[valor inferido]}\\
+	H_{0}: \Theta\text{ (parâmetro testado)} = \Theta_0\text{ (valor inferido)}\\
+	H_{1}: \Theta\text{ (parâmetro testado)} \ne \Theta_0\text{ (valor inferido)}\\
 \end{cases}
 $$
 
 \
 
-em que [valor inferido] é o valor atribuído ao [parâmetro testado] pela hipótese nula.
+em que $\Theta_0$ é o valor atribuído a $\Theta$ pela hipótese nula.
 
 \
 
@@ -845,17 +847,17 @@ ggplot(NULL, aes(c(-4,4))) +
             xlim = c(z_desejado2,4),
             colour="black") +
   scale_y_continuous(name="Densidade") +
-  scale_x_continuous(name="Valores da estatística calculada para o teste")  +
+  scale_x_continuous(name="Valores 'E' da estatística do teste")  +
   labs(title= 
          "Regiões críticas sob a curva da função densidade da \ndistribuição apropriada ao teste", 
-       subtitle = "P((-val. crítc), (val. crít.))=(1-\u03b1) em cinza (nível de confiança) \nP(-\U221e; (-val. crític.))= P((val.crítc.); \U221e)= \u03b1/2 em vermelho ")+
+       subtitle = "P(-vc < E < vc) = 1-\u03b1 em cinza (nível de confiança) \nP(E \u2264 -vc) = P(E \u2265 vc) = \u03b1/2 em vermelho")+
   geom_segment(aes(x = z_desejado1, y = 0, xend = z_desejado1, yend = d_desejada1), color="blue", lty=2, lwd=0.3)+
   geom_segment(aes(x = z_desejado2, y = 0, xend = z_desejado2, yend = d_desejada2), color="blue", lty=2, lwd=0.3)+
-  annotate(geom="text", x=z_desejado1-0.04, y=d_desejada1+0.01, label="-(valor crítico)", angle=90, vjust=0, hjust=0, color="blue",size=3)+
-  annotate(geom="text", x=z_desejado2+0.1, y=d_desejada2+0.01, label="(valor crítico)", angle=90, vjust=0, hjust=0, color="blue",size=3)+
-  annotate(geom="text", x=z_desejado1-2, y=0.1, label="Região de rejeição\nda hipótese nula \nprobabilidade=\u03b1/2", angle=0, vjust=0, hjust=0, color="blue",size=3)+
-  annotate(geom="text", x=z_desejado2+0.5, y=0.1, label="Região de rejeição\nda hipótese nula \nprobabilidade=\u03b1/2", angle=0, vjust=0, hjust=0, color="blue",size=3)+
-  annotate(geom="text", x=z_desejado1+1.1, y=0.2, label="Região de não rejeição\nda hipótese nula \nprobabilidade= (1-\u03b1)", angle=0, vjust=0, hjust=0, color="blue",size=3)+
+  annotate(geom="text", x=z_desejado1-0.05, y=d_desejada1+0.005, label="-v[c]", parse=TRUE, hjust=1, vjust=0, color="blue", size=5)+
+  annotate(geom="text", x=z_desejado2+0.05, y=d_desejada2+0.005, label="v[c]", parse=TRUE, hjust=0, vjust=0, color="blue", size=5)+
+  annotate(geom="text", x=z_desejado1-2, y=0.2, label="Região de rejeição\nda hipótese nula \nprobabilidade=\u03b1/2", angle=0, vjust=0, hjust=0, color="blue",size=4)+
+  annotate(geom="text", x=z_desejado2+0.5, y=0.2, label="Região de rejeição\nda hipótese nula \nprobabilidade=\u03b1/2", angle=0, vjust=0, hjust=0, color="blue",size=4)+
+  annotate(geom="text", x=0, y=0.1, label="Região de não rejeição\nda hipótese nula \nprobabilidade= (1-\u03b1)", angle=0, vjust=0, hjust=0.5, color="blue",size=4)+
   theme_bw()
 
 
@@ -867,9 +869,9 @@ Na Figura \@ref(fig:fig70) observa-se:
 
 \	
 
-- as regiões de rejeição da hipótese nula (subdivididas nos dois lados) sob a curva da função densidade de probabilidade da distribuição adequada ao teste, cada uma com probabilidade igual a $\alpha/2$, totalizando o nível de significância $\alpha$;   
-- a região de não rejeição da hipótese nula (delimitada à esquerda e à direita) com probabilidade igual ao nível de confiança $(1-\alpha)$; e,   
-- os valores críticos da estatística do teste.
+- as regiões de rejeição da hipótese nula, $]-\infty;\ -v_{c}] \cup [v_{c};\ +\infty[$ (uma em cada cauda), sob a curva da função densidade de probabilidade da distribuição adequada ao teste, cada uma com probabilidade igual a $\alpha/2$, totalizando o nível de significância $\alpha$;
+- a região de não rejeição da hipótese nula, $]-v_{c};\ v_{c}[$ (delimitada à esquerda e à direita), com probabilidade igual ao nível de confiança: $P(-v_{c} < E < v_{c} \mid H_{0}) = (1-\alpha)$; e,
+- os valores críticos da estatística do teste, $-v_{c}$ e $v_{c}$.
 
 
 
@@ -882,22 +884,19 @@ Nesse tipo de teste a _hipótese alternativa_ é proposta como a dizer que o val
 
 $$
 \begin{cases}
-	H_{0}: \text{[parâmetro testado]} \ge \text{[valor inferido]}\\
-	H_{1}: \text{[parâmetro testado]} < \text{[valor inferido]}\\
+	H_{0}: \Theta\text{ (parâmetro testado)} \ge \Theta_0\text{ (valor inferido)}\\
+	H_{1}: \Theta\text{ (parâmetro testado)} < \Theta_0\text{ (valor inferido)}\\
 \end{cases}
 $$
 
 \
 
-em que [valor inferido] é o valor atribuído ao [parâmetro testado] pela hipótese nula.
+em que $\Theta_0$ é o valor atribuído a $\Theta$ pela hipótese nula.
 
 \
 
-Note que a hipótese nula engloba vários valores ([parâmetro testado] $\ge$ [valor inferido]). O teste é construído na fronteira, [parâmetro testado] = [valor inferido], que é o caso mais desfavorável: para qualquer outro valor admitido por $H_{0}$, a probabilidade de se cometer um erro do tipo I é menor que $\alpha$.
+Note que a hipótese nula engloba vários valores ($\Theta \ge \Theta_0$). O teste é construído na fronteira, $\Theta = \Theta_0$, que é o caso mais desfavorável: para qualquer outro valor admitido por $H_{0}$, a probabilidade de se cometer um erro do tipo I é menor que $\alpha$.
 
-\
-
-Note que a hipótese nula engloba vários valores ($\mu \ge \mu_{0}$). O teste é construído na fronteira, $\mu = \mu_{0}$, que é o caso mais desfavorável: para qualquer outro valor admitido por $H_{0}$, a probabilidade de se cometer um erro do tipo I é menor que $\alpha$.
 
 \
 
@@ -926,14 +925,14 @@ ggplot(NULL, aes(c(-4,4))) +
             xlim = c(z_desejado,4),
             colour="black") +
   scale_y_continuous(name="Densidade") +
-  scale_x_continuous(name="Valores da estatística calculada para o teste")  +
+  scale_x_continuous(name="Valores 'E' da estatística do teste")  +
   labs(title= 
          "Região crítica sob a curva da função densidade da \ndistribuição apropriada ao teste", 
-       subtitle = "P((-val. crít.); \U221e)=(1-\u03b1) em cinza (nível de confiança) \nP(-\U221e; (-val. crític.))=\u03b1 em vermelho ")+
+       subtitle = "P(E > -vc) = 1-\u03b1 em cinza (nível de confiança) \nP(E \u2264 -vc) = \u03b1 em vermelho")+
 geom_segment(aes(x = z_desejado, y = 0, xend = z_desejado, yend = d_desejada), color="blue", lty=2, lwd=0.3)+
-annotate(geom="text", x=z_desejado-0.04, y=d_desejada+0.01, label="-(valor crítico)", angle=90, vjust=0, hjust=0, color="blue",size=3)+
-annotate(geom="text", x=z_desejado-2, y=0.1, label="Região de rejeição\nda hipótese nula \nprobabilidade=\u03b1", angle=0, vjust=0, hjust=0, color="blue",size=3)+
-annotate(geom="text", x=z_desejado+1.05, y=0.2, label="Região de não rejeição\nda hipótese nula  \nprobabilidade= (1-\u03b1)", angle=0, vjust=0, hjust=0, color="blue",size=3)+
+annotate(geom="text", x=z_desejado-0.05, y=d_desejada+0.005, label="-v[c]", parse=TRUE, hjust=1, vjust=0, color="blue", size=5)+
+annotate(geom="text", x=z_desejado-2, y=0.2, label="Região de rejeição\nda hipótese nula \nprobabilidade=\u03b1", angle=0, vjust=0, hjust=0, color="blue",size=4)+
+annotate(geom="text", x=0, y=0.1, label="Região de não rejeição\nda hipótese nula  \nprobabilidade= (1-\u03b1)", angle=0, vjust=0, hjust=0.5, color="blue",size=4)+
 theme_bw()
 
 
@@ -944,15 +943,16 @@ Na Figura \@ref(fig:fig71) observa-se:
 
 \	
 
-- a região de rejeição da hipótese nula delimitada sob a curva da função densidade de probabilidade da distribuição adequada ao teste com probabilidade igual ao nível de significância $\alpha$ ;   
-- a região de não rejeição da hipótese nula (delimitada à esquerda) com probabilidade igual ao nível de confiança $(1-\alpha)$; e,   
-- os valores críticos da estatística do teste.
+- a região de rejeição da hipótese nula, $]-\infty;\ -v_{c}]$, sob a curva da função densidade de probabilidade da distribuição adequada ao teste, com probabilidade igual ao nível de significância $\alpha$;
+- a região de não rejeição da hipótese nula, $]-v_{c};\ +\infty[$ (delimitada à esquerda), com probabilidade igual ao nível de confiança: $P(E > -v_{c} \mid H_{0}) = (1-\alpha)$; e,
+- o valor crítico da estatística do teste, $-v_{c}$.
 
-
+\
 
 
 ### Teste de hipóteses Unilateral à direita
 
+\
 
 Nesse tipo de teste a _hipótese alternativa_ é proposta como a dizer que o valor em teste não apenas é diferente, mas é maior do que aquele afirmado pela _hipótese nula_ (conservadora):
 
@@ -961,22 +961,20 @@ Nesse tipo de teste a _hipótese alternativa_ é proposta como a dizer que o val
 
 $$
 \begin{cases}
-	H_{0}: \text{[parâmetro testado]} \le \text{[valor inferido]}\\
-	H_{1}: \text{[parâmetro testado]} > \text{[valor inferido]}\\
+	H_{0}: \Theta\text{ (parâmetro testado)} \le \Theta_0\text{ (valor inferido)}\\
+	H_{1}: \Theta\text{ (parâmetro testado)} > \Theta_0\text{ (valor inferido)}\\
 \end{cases}
 $$
 
 \
 
-em que [valor inferido] é o valor atribuído ao [parâmetro testado] pela hipótese nula.
+em que $\Theta_0$ é o valor atribuído a $\Theta$ pela hipótese nula.
 
 \
 
-Assim como no teste unilateral à esquerda, o teste é construído na fronteira da hipótese nula, [parâmetro testado] = [valor inferido].
+Assim como no teste unilateral à esquerda, o teste é construído na fronteira da hipótese nula, $\Theta = \Theta_0$.
 
-\
 
-Assim como no teste unilateral à esquerda, o teste é construído na fronteira da hipótese nula, $\mu = \mu_{0}$.
 
 \
 
@@ -1004,14 +1002,14 @@ ggplot(NULL, aes(c(-4,4))) +
             xlim = c(z_desejado,4),
             colour="black") +
   scale_y_continuous(name="Densidade") +
-  scale_x_continuous(name="Valores da estatística calculada para o teste")  +
+  scale_x_continuous(name="Valores 'E' da estatística do teste")  +
   labs(title= 
          "Região crítica sob a curva da função densidade da \ndistribuição apropriada ao teste", 
-       subtitle = "P(-\U221e, (val. crít.))=(1-\u03b1) em cinza (nível de confiança) \nP((val.crítc.); \U221e)= \u03b1 em vermelho ")+
+       subtitle = "P(E < vc) = 1-\u03b1 em cinza (nível de confiança) \nP(E \u2265 vc) = \u03b1 em vermelho")+
 geom_segment(aes(x = z_desejado, y = 0, xend = z_desejado, yend = d_desejada), color="blue", lty=2, lwd=0.3)+
-annotate(geom="text", x=z_desejado, y=d_desejada+0.01, label="(valor crítico)", angle=90, vjust=0, hjust=0, color="blue",size=3)+
-annotate(geom="text", x=z_desejado+0.5, y=0.1, label="Região de rejeição\nda hipótese nula \nprobabilidade=\u03b1", angle=0, vjust=0, hjust=0, color="blue",size=3)+
-  annotate(geom="text", x=z_desejado-2.5, y=0.2, label="Região de não rejeição\nda hipótese nula \nprobabilidade= (1-\u03b1)", angle=0, vjust=0, hjust=0, color="blue",size=3)+
+annotate(geom="text", x=z_desejado+0.05, y=d_desejada+0.005, label="v[c]", parse=TRUE, hjust=0, vjust=0, color="blue", size=5)+
+annotate(geom="text", x=z_desejado+0.5, y=0.2, label="Região de rejeição\nda hipótese nula \nprobabilidade=\u03b1", angle=0, vjust=0, hjust=0, color="blue",size=4)+
+  annotate(geom="text", x=0, y=0.1, label="Região de não rejeição\nda hipótese nula \nprobabilidade= (1-\u03b1)", angle=0, vjust=0, hjust=0.5, color="blue",size=4)+
   theme_bw()
 ```
 
@@ -1022,18 +1020,20 @@ Na Figura \@ref(fig:fig72) observa-se:
 
 \	
 
-- a região de rejeição da hipótese nula delimitada sob a curva da função densidade de probabilidade da distribuição adequada ao teste com probabilidade igual ao nível de significância $\alpha$ ;   
-- a região de não rejeição da hipótese nula (delimitada à direita) com probabilidade igual ao nível de confiança $(1-\alpha)$; e,   
-- os valores críticos da estatística do teste.
+- a região de rejeição da hipótese nula, $[v_{c};\ +\infty[$, sob a curva da função densidade de probabilidade da distribuição adequada ao teste, com probabilidade igual ao nível de significância $\alpha$;
+- a região de não rejeição da hipótese nula, $]-\infty;\ v_{c}[$ (delimitada à direita), com probabilidade igual ao nível de confiança: $P(E < v_{c} \mid H_{0}) = (1-\alpha)$; e,
+- o valor crítico da estatística do teste, $v_{c}$.
 
 \
 
 
->Para construir as regiões de rejeição, é preciso conhecer a *distribuição da estatística do teste* quando a hipótese nula é verdadeira. Para testes sobre médias, essa distribuição decorre de dois resultados fundamentais da teoria de probabilidades: a Lei dos grandes números e o Teorema do limite central.
+> Para construir as regiões de rejeição, é preciso conhecer a *distribuição da estatística do teste* quando a hipótese nula é verdadeira. Para testes sobre médias, essa distribuição decorre de dois resultados fundamentais da teoria de probabilidades: a Lei dos grandes números e o Teorema do limite central.
 
 \
 
 Esses resultados foram apresentados no Capítulo \@ref(introducao-a-distribuicao-das-medias-e-diferencas-entre-medias-e-seus-intervalos-de-confianca), na construção dos intervalos de confiança para a média. Recordando o essencial:
+
+\
 
 - $E(\stackrel{-}{X}) = \mu$ e $Var(\stackrel{-}{X}) = \frac{\sigma^{2}}{n}$, qualquer que seja a distribuição da população;
 - se a população é Normal, $\stackrel{-}{X}$ tem distribuição exatamente Normal; caso contrário, pelo Teorema do limite central, aproximadamente Normal para $n$ grande;
@@ -1049,37 +1049,20 @@ As estatísticas de teste a seguir são *as mesmas* usadas na construção dos i
 
 \
 
-### Cenários possíveis
 
-\
-
-- variância populacional ($\sigma^2$) conhecida;  
-- variância populacional ($\sigma^2$) desconhecida, mas o tamanho da amostra ($n$) é grande: $n\ge 30$; e,  
-- variância populacional ($\sigma^2$) desconhecida e população Normal, com amostra de qualquer tamanho (suposição indispensável quando $n < 30$).
+### Cenários possíveis 
 
 \
 
 
-## Teste de hipóteses para a média $\mu$ de uma população Normal
-
-\
-
-### Cenários possíveis
+#### Estatística do teste para o primeiro cenário
 
 \
 
 
-- variância populacional ($\sigma^2$) conhecida;  
-- variância populacional ($\sigma^2$) desconhecida, mas o tamanho da amostra ($n$) é grande: $n\ge 30$; e,  
-- variância populacional ($\sigma^2$) desconhecida e as amostras de tamanho ($n$) reduzido: $n < 30$.
+População Normal, com variância ($\sigma^2$) conhecida e qualquer tamanho amostral ($n$): 
 
 \
-
-Em todos os casos, a distribuição indicada para a estatística do teste é válida *supondo a hipótese nula verdadeira* ($\mu = \mu_{0}$), o que se denota por $\overset{H_{0}}{\sim}$. É essa distribuição que permite construir as regiões de rejeição apresentadas na seção anterior.
-
-\
-
-> Estatística do teste para a primeira situação: variância populacional conhecida
 
 
 $$
@@ -1098,42 +1081,16 @@ em que:
 
 \
 
-Sendo a população Normal, essa distribuição é exata para qualquer $n$; caso contrário, é aproximada, para $n$ grande, pelo Teorema do limite central.
+A distribuição da estatística do teste vale *sob a hipótese nula* ($\mu = \mu_0$), o que se denota por $\overset{H_0}{\sim}$. É essa distribuição que permite construir as regiões de rejeição apresentadas na seção anterior. No caso da estatística $Z$, se a amostra é aleatória, a população tem distribuição normal e a variância populacional é conhecida, então $Z \overset{H_0}{\sim} N(0,1)$. Essa distribuição é *exata*, qualquer que seja o tamanho amostral $n$.
 
 \
 
-Retomando o exemplo das lâmpadas ($\mu_{0}$ = 1.600 h, $\sigma$ = 120 h, $n$ = 140), o erro padrão da média é $120/\sqrt{140} \approx 10{,}14$ h. Os limites da faixa de decisão usada nas simulações, $\bar{X}$ = 1.580 h e $\bar{X}$ = 1.620 h, correspondem a $Z = \pm 20/10{,}14 \approx \pm 1{,}97$: praticamente a região de não rejeição $[-1{,}96; 1{,}96]$ de um teste bilateral com $\alpha$ = 0,05 (Figura \@ref(fig:fig70)).
+#### Estatística do teste para o segundo cenário
 
 \
 
+População Normal, com variância ($\sigma^2$) desconhecida (inferida a partir da variância amostral $S$) e qualquer tamanho amostral ($n\ge2$): 
 
-> Estatística do teste para a segunda situação: variância populacional desconhecida mas amostras grandes: $n\ge30$: $S$ pode ser tomado como estimativa de $\sigma$:
-
-\
-
-$$
-Z = \frac{\bar{X} - \mu_{0}}{\frac{S}{\sqrt{n}}}   \overset{H_{0}}{\approx} \mathcal{N}(0,1)
-$$
-
-\
-
-
-em que:  
-
-\
-
-- $\bar{X}$ é uma média amostral;  
-- $\mu_{0}$ o valor inferido ao parâmetro, a ser testado frente à média amostral observada;    
-- $S$ é o desvio padrão amostral; e,  
-- $n$ é o tamanho da amostra. 
-
-\
-
-A distribuição é aproximada: com amostras grandes, $S$ é uma boa estimativa de $\sigma$ e, pelo Teorema do limite central, $\bar{X}$ tem distribuição aproximadamente Normal mesmo que a população não o seja.
-
-\
-
-> Estatística do teste para a terceira situação: variância populacional desconhecida e amostras pequenas: $n<30$:
 
 \
 
@@ -1155,59 +1112,130 @@ em que:
 
 \
 
-Com amostras pequenas o Teorema do limite central não pode ser invocado: a normalidade da população é, aqui, uma suposição essencial. Satisfeita essa suposição, a distribuição $t_{(n-1)}$ é *exata para qualquer* $n$; o uso de $Z$ no segundo cenário é apenas uma aproximação de conveniência, válida porque, para $n$ grande, $t_{(n-1)} \approx \mathcal{N}(0,1)$. Por essa razão, os programas estatísticos empregam a distribuição $t$ sempre que $\sigma$ é desconhecido.
+No caso da estatística $T$, em que a variância populacional é desconhecida e $\sigma$ é estimado por $S$, se a amostra é aleatória e a população tem distribuição normal, então $T \overset{H_0}{\sim} t_{(n-1)}$, a distribuição $t$ de Student com $n-1$ graus de liberdade. Essa distribuição é exata para qualquer $n \geq 2$.
 
 \
 
-A distribuição $t$ tem caudas mais pesadas que a Normal padronizada, o que produz valores críticos maiores para amostras pequenas; à medida que os graus de liberdade aumentam, ela se aproxima da Normal padronizada.
+
+#### Estatística do teste para o terceiro cenário
 
 \
 
-```{r,   out.width='80%', fig.align='center', fig.cap="Distribuição t sob diferentes graus de liberdade e sua aproximação à Normal padronizada", echo=FALSE, warning = FALSE}
+População aproximadamente Normal, com variância ($\sigma^2$) desconhecida (inferida a partir da variância amostral $S$) e amostra grande ($n\ge30$): 
 
 
-# Definição do eixo x
-x <- seq(-4, 4, length.out = 100)
+\
 
-# Densidade da distribuição normal padrão
-y_norm <- dnorm(x, mean = 0, sd = 1)
 
-# Lista com diferentes graus de liberdade
-df_list=c(1, 2, 4, 8, 20)
 
-# Lista com cores para as curvas da distribuição t
-colors=c("#097aeb", "#a37602", "#e66101", "#9635a1", "#16b533")
+$$
+Z = \frac{\bar{X} - \mu_{0}}{\frac{S}{\sqrt{n}}}   \overset{H_{0}}{\approx} \mathcal{N}(0,1)
+$$
 
-# Criação do data frame com todas as curvas
-data=data.frame()
-for (i in seq_along(df_list)) {
-  df = df_list[i]
-  y_t = dt(x, df)
-  df_data = data.frame(x, y_t, df)
-  data = rbind(data, df_data)
-}
+\
 
-# Plotagem do gráfico
-p = ggplot(data, aes(x = x)) +
-  geom_line(aes(y = y_t, color = factor(df)), linewidth = 0.5) +
-  scale_color_manual(values = colors, name = "Graus de liberdade")+
-  ggtitle("Normal padronizada: linha vermelha tracejada") +
-  xlab("Valores t") +
-  ylab("Densidade") +
-  theme_classic() +
-  stat_function(fun = dnorm, args = list(mean = 0, sd = 1), color = "red", linewidth=1, linetype='dashed')
-print(p)
 
+em que:  
+
+\
+
+- $\bar{X}$ é uma média amostral;  
+- $\mu_{0}$ o valor inferido ao parâmetro, a ser testado frente à média amostral observada;    
+- $S$ é o desvio padrão amostral (estimativa de $\sigma$); e,
+- $n$ é o tamanho da amostra.
+
+\
+
+Quando a população não tem distribuição normal, se a amostra é aleatória e a variância populacional é finita, então $Z \overset{H_0}{\approx} N(0,1)$ para $n$ suficientemente grande. Se a variância for desconhecida, o resultado continua válido substituindo $\sigma$ por $S$ no cálculo de $Z$. Essa aproximação decorre do Teorema Central do Limite e, quando se usa $S$, também da consistência de $S$ como estimador de $\sigma$ (teorema de Slutsky).
+
+\
+
+Trata-se, portanto, de um resultado apenas *aproximado* (assintótico), cuja precisão depende da forma da distribuição populacional: distribuições assimétricas ou de caudas pesadas exigem amostras maiores. O critério $n \geq 30$ é só uma convenção prática, não uma garantia de que a aproximação seja adequada.
+
+
+\
+
+### Distribuição t
+
+\
+
+
+> Em 1904, Gosset publicou um relatório interno intitulado *The application of the ‘Law of Error’ to the work of the brewery* ("A aplicação da 'Lei do Erro' ao trabalho na cervejaria"), no qual descreveu como, "quanto maior o número de observações a partir das quais se calculam as médias, menor é o erro (provável)". 
+>
+> Gosset escreveu a Karl Pearson, da UCL, e ambos se reuniram em 12 de julho de 1905, durante um período em que Gosset passava férias na Inglaterra. Esse encontro resultou em um convite para que Gosset passasse um ano no departamento de Pearson, na UCL, entre 1906 e 1907; lá, ele se dedicou ao seu problema relacionado a amostras pequenas. 
+>
+> Em 1908, Gosset publicou o resultado de seu trabalho em um artigo intitulado *The probable error of a mean* ("O erro provável de uma média"), no periódico *Biometrika* (Student, 1908), do qual Pearson era editor. Contudo, a Guinness mantinha uma política de não divulgar dados da empresa; a companhia permitiu que Gosset publicasse suas observações sob a condição estrita de que o fizesse anonimamente e sem utilizar quaisquer dados da empresa. 
+>
+> Gosset acatou a exigência e publicou sob o pseudônimo "Student" — nome sob o qual viria a publicar 19 de seus 21 trabalhos. A escolha do nome "Student" deveu-se, ao que parece, à capa de um caderno que Gosset utilizava na época: *The Student’s Science Notebook* (Ziliak, 2008). Em 1917, Gosset publicou uma tabela ampliada da distribuição z para n = 2 a 30
+
+\
+
+>"[...] Now in my original paper (Biometrika, Vol. vi. p. 1) I stopped at n = 4 because I had not realised that anyone would be foolish enough to work with probable errors deduced from a smaller number of observations, but now I too will complete my tables which will I think emphasise the moderation of the second quotation from Mr Young's note." [Tables for estimating the Probability that the Mean of a unique Sample of Observations (Student, 1917).](https://www.jstor.org/stable/2331831)
+
+
+\
+
+> "[...] Now any series of experiments is only of value in so far as it enables us to form a judgment as to the statistical constants of the population to which the experiments belong. In a great ntimber of cases the question finally turns on the value of a mean, either directly, or as the mean difference between the two quantities."
+[The Probable Error of a Mean (Student, 1908).](https://www.jstor.org/stable/2331554)
+
+\
+
+
+Se a população não for Normal, a distribuição de $T$ não é, em geral, exatamente $t_{(n-1)}$. Para tamanho amostral suficientemente grande e variância populacional finita, $T$ tem distribuição aproximadamente Normal padrão (como no cenário anterior) e, como a distribuição $t_{(n-1)}$ se aproxima da Normal padrão à medida que $n$ cresce, o uso de $t_{(n-1)}$ como referência continua adequado. Por isso, quando $\sigma$ é desconhecido, os procedimentos usuais para a média adotam a distribuição $t_{(n-1)}$ qualquer que seja o tamanho amostral. Para amostras pequenas de populações claramente não Normais (por exemplo, muito assimétricas), nenhuma das duas distribuições é garantida, e procedimentos não paramétricos são uma alternativa.
+
+\
+
+
+A distribuição $t$ (Figura \@ref(fig:dist-t)) tem caudas mais pesadas que a Normal padrão, o que produz valores críticos maiores para amostras pequenas; à medida que os graus de liberdade aumentam, ela se aproxima da Normal padrão.
+
+
+\
+
+
+```{python dist-t, fig.width=13, fig.height=5, out.width='100%', fig.align='center', fig.cap="Distribuição t sob diferentes graus de liberdade e sua aproximação à Normal padronizada", echo=FALSE, warning = FALSE}
+
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import t, norm
+
+# X-axis range
+x = np.linspace(-5, 5, 1000)
+
+# Standard Normal (Z) Distribution
+z_dist = norm.pdf(x)
+
+# Plotting
+plt.figure(figsize=(14, 6), constrained_layout=True)
+plt.plot(x, z_dist, label='Z (Normal padronizada)', color='black', linewidth=2)
+
+# T-Distributions with different degrees of freedom
+dfs = [1, 3, 5, 10, 30]
+colors = ['red', 'orange', 'green', 'blue', 'purple']
+
+for df, color in zip(dfs, colors):
+    t_dist = t.pdf(x, df)
+    plt.plot(x, t_dist, label=f't (gl = {df})', color=color, linestyle='--')
+
+plt.title('Distribuição T vs Distribuição Z: caudas mais pesadas para amostras pequenas')
+plt.xlabel('x')
+plt.ylabel('Densidade')
+plt.legend(loc='upper left', bbox_to_anchor=(1.01, 1), fontsize=9, handlelength=1.8, title='Distribuições', title_fontsize=9)
+plt.grid(True)
+plt.show()
 
 ```
 
+
+
+
 \
+
 
 ### Probabilidade da região de não rejeição para os testes de hipóteses com o uso da estatística Z ($Z \overset{H_{0}}{\sim} \mathcal{N}(0,1)$):
 
 \
 
-Nas expressões a seguir, $Z_{tab(\alpha)}$ denota o valor *positivo* da distribuição Normal padronizada tal que $P(Z > Z_{tab(\alpha)}) = \alpha$ (analogamente para $Z_{tab(\alpha/2)}$ e para $t_{tab(\alpha; n-1)}$ na distribuição $t$ com $n-1$ graus de liberdade). As probabilidades são calculadas supondo a hipótese nula verdadeira, na sua fronteira ($\mu = \mu_{0}$); na segunda linha de cada bloco essa condição é omitida apenas para simplificar a notação.
+Nas expressões a seguir, $Z_{tab(\alpha)}$ denota o valor *positivo* da distribuição Normal padronizada tal que $P(Z > Z_{tab(\alpha)}) = \alpha$ (analogamente para $Z_{tab(\alpha/2)}$). As probabilidades são calculadas supondo a hipótese nula verdadeira, na sua fronteira ($\mu = \mu_{0}$); na segunda linha de cada bloco essa condição é omitida apenas para simplificar a notação.
 
 \
 
@@ -1250,10 +1278,13 @@ Nos testes unilaterais, para os demais valores admitidos pela hipótese nula ($\
 
 ### Probabilidade da região de não rejeição para os testes de hipóteses com o uso da estatística T ($T \overset{H_{0}}{\sim} t_{(n-1)}$):
 
+\
+
+Analogamente, $t_{tab(\alpha;\, n-1)}$ denota o valor *positivo* da distribuição $t$ com $n-1$ graus de liberdade tal que $P(T > t_{tab(\alpha;\, n-1)}) = \alpha$ (e $t_{tab(\alpha/2;\, n-1)}$, com $\alpha/2$ no lugar de $\alpha$). Como no caso de $Z$, as probabilidades são calculadas supondo a hipótese nula verdadeira, na sua fronteira ($\mu = \mu_{0}$); na segunda linha de cada bloco essa condição é omitida apenas para simplificar a notação.
 
 \
 
-- Teste de hipóteses bilateral: 
+- Teste de hipóteses bilateral:
 
 \
 
@@ -1290,33 +1321,38 @@ P( t_{calc}  \le {t}_{tab\left(\alpha;n-1\right)} ) & = (1-\alpha)
 
 \
 
-### Roteiro geral
+
+### Passos para a Construção de um Teste de Hipóteses
+
+- 1. *Formule as hipóteses* nula ($H_0$) e alternativa ($H_1$), identificando o parâmetro populacional que se pretende investigar (média, proporção, variância etc.). Fixe o nível de significância $\alpha$ antes da coleta e da análise dos dados.
+
+- 2. *Escolha a estatística de teste* apropriada ($Z$, $t$, $\chi^2$, $F$ etc.), utilizando a teoria estatística e as informações disponíveis sobre a população, o tamanho da amostra e a independência das observações. Identifique as propriedades da distribuição amostral dessa estatística (distribuição de probabilidade, média e desvio padrão), sob a hipótese $H_0$.
+
+- 3. *Determine a região crítica* (regra de decisão) na distribuição de probabilidade da estatística de teste, utilizando o nível de significância $\alpha$ previamente estabelecido. A região crítica corresponde ao conjunto de valores da estatística que levam à rejeição de $H_0$, considerando os valores dos parâmetros especificados por essa hipótese.
+
+- 4. *Calcule o valor da estatística de teste* utilizando as observações da amostra e a expressão matemática definida no passo 2.
+
+- 5. *Tome a decisão estatística:* se o valor calculado da estatística pertencer à região crítica (ou, equivalentemente, se o valor-p for menor ou igual a $\alpha$), rejeite $H_0$; caso contrário, não rejeite $H_0$, pois os resultados não apresentam evidências estatisticamente significativas contra essa hipótese, ao nível de significância estabelecido.
 
 \
-
-- formular as hipóteses nula ($H_{0}$) e alternativa ($H_{1}$) e fixar o nível de significância $\alpha$, *antes* da coleta e da análise dos dados;
-- identificar o parâmetro da população sob estudo (média, proporção, variância, ...) e o modelo de probabilidade do seu estimador;
-- identificar a estatística apropriada para o teste ($Z$, $t$, $\chi^{2}$, $F$, ...) em razão do parâmetro e das informações disponíveis acerca da população, do tamanho da amostra e da independência das observações;
-- determinar na curva de densidade de probabilidade do modelo da estatística de teste a(s) região(ões) crítica(s): faixa(s) de valores da estatística que nos levam à rejeição da hipótese $H_{0}$, em função do nível de significância $\alpha$ previamente arbitrado pelo pesquisador;
-- calcular a estatística do teste apropriada para o parâmetro que se pretende inferir com base na amostra extraída;
-- concluir com base nos resultados analisados: se o valor da estatística do teste pertence à(s) região(ões) crítica(s) de sua distribuição teórica (ou, equivalentemente, se o valor p for menor que $\alpha$), rejeitar $H_{0}$; caso contrário, não há evidências estatisticamente significativas para rejeitá-la.
-
-\
-
 
 
 ### Exemplos
 
+\
 
+> Exemplo: Um comprador deseja verificar a afirmação de uma fábrica de que suas lâmpadas fluorescentes têm vida útil média de 1.600 h. Para isso, ensaiou uma amostra aleatória de 100 lâmpadas, obtendo vida útil média de 1.570 h e desvio padrão amostral de 120 h. Seja $\mu$ a vida útil média (populacional) das lâmpadas produzidas pela fábrica.
+>
+> (a) Teste a hipótese $H_{0}: \mu = 1.600$ h contra $H_{1}: \mu \neq 1.600$ h, ao nível de significância $\alpha = 0{,}05$.
+>
+> (b) Calcule, com o auxílio da tabela da distribuição Normal padronizada, o valor p aproximado do teste.
+>
+> (c) Suponde que uma redução de 40 h na vida útil média seja considerada relevante pelo comprador, então **se a vida útil média real** fosse de 1.560 h, qual seria a probabilidade de o teste do item rejeitar $H_{0}$ (rejeitar uma hipótese falsa: poder do teste)?
 
 \
 
-> Exemplo: O tempo de vida útil de uma amostra de 100 lâmpadas fluorescentes produzidas por uma fábrica foi calculado resultando em uma vida útil média de 1570 h sob um desvio padrão de 120 h. Seja $\mu$ o tempo médio de vida útil das lâmpadas produzidas pela empresa. Teste a hipótese de $\mu=1600 h$ contra a hipótese alternativa de $\mu \neq 1600 h$ sob um nível de significância $\alpha=0,05$.
 
-\
-
-
-> O problema nos pede um teste bilateral (tipo: diferente de):
+> (a) O problema nos pede um teste bilateral (tipo: diferente de):
 
 \
 
@@ -1404,19 +1440,19 @@ ggplot(NULL, aes(c(-4,4))) +
             xlim = c(z_desejado2,4),
             colour="black") +
   scale_y_continuous(name="Densidade") +
-  scale_x_continuous(name="Valores de z", breaks = c(z_desejado1,z_desejado2))  +
+  scale_x_continuous(name="Valores da estatística do teste (z)", breaks = c(z_desejado1, z_desejado2), labels = function(x) format(round(x, 2), decimal.mark = ","))  +
   labs(title= 
          "Regiões críticas sob a curva da função densidade da \ndistribuição apropriada ao teste", 
        subtitle = "P(-1,96, 1,96)=(1-\u03b1) em cinza (nível de confiança=0,95) \nP(-\U221e; -1,96)= P(1,96; \U221e)= \u03b1/2 em vermelho (nível de significância/2=0,025) ")+
   geom_segment(aes(x = z_desejado1, y = 0, xend = z_desejado1, yend = d_desejada1), color="blue", lty=2, lwd=0.3)+
   geom_segment(aes(x = z_desejado2, y = 0, xend = z_desejado2, yend = d_desejada2), color="blue", lty=2, lwd=0.3)+
-  annotate(geom="text", x=z_desejado1-0.1, y=d_desejada1, label="valor crítico=-1,96", angle=90, vjust=0, hjust=0, color="blue",size=3)+
-  annotate(geom="text", x=z_desejado2+0.3, y=d_desejada2, label="valor crítico=1,96", angle=90, vjust=0, hjust=0, color="blue",size=3)+
-  annotate(geom="text", x=z_desejado1-2, y=0.1, label="Região de rejeição da hipótese nula \nprobabilidade=\u03b1/2", angle=0, vjust=0, hjust=0, color="blue",size=3)+
-  annotate(geom="text", x=z_desejado2+0.5, y=0.1, label="Região de rejeição da hipótese nula \nprobabilidade=\u03b1/2", angle=0, vjust=0, hjust=0, color="blue",size=3)+
-  annotate(geom="text", x=z_desejado1+1.3, y=0.2, label="Região de não rejeição da hipótese nula \nprobabilidade= (1-\u03b1)", angle=0, vjust=0, hjust=0, color="blue",size=3)+
   geom_segment(aes(x = z_calculado, y = 0, xend = z_calculado, yend = d_calculado), color="blue", lty=2, lwd=0.3)+
-  annotate(geom="text", x=z_calculado-0.1, y=d_calculado, label="valor da estatística do teste=-2,5", angle=90, vjust=0, hjust=0, color="blue",size=3)+
+  annotate("text", x=z_desejado1-0.05, y=d_desejada1+0.005, label='z[c]~"= -1,96"', parse=TRUE, hjust=1, vjust=0, color="blue", size=4.5)+
+  annotate("text", x=z_desejado2+0.05, y=d_desejada2+0.005, label='z[c]~"= 1,96"', parse=TRUE, hjust=0, vjust=0, color="blue", size=4.5)+
+  annotate("text", x=z_calculado-0.05, y=d_calculado+0.005, label='z[calc]~"= -2,50"', parse=TRUE, hjust=1, vjust=0, color="blue", size=4.5)+
+  annotate("text", x=-4, y=0.2, label="Região de rejeição\nda hipótese nula\nprobabilidade=\u03b1/2", hjust=0, vjust=0, color="blue", size=4)+
+  annotate("text", x=4, y=0.2, label="Região de rejeição\nda hipótese nula\nprobabilidade=\u03b1/2", hjust=1, vjust=0, color="blue", size=4)+
+  annotate("text", x=0, y=0.1, label="Região de não rejeição\nda hipótese nula\nprobabilidade=(1-\u03b1)", hjust=0.5, vjust=0, color="blue", size=4)+
   theme_bw()
 
 
@@ -1429,11 +1465,182 @@ Conclusão: Os resultados obtidos na análise estatística realizada nos permite
 
 \
 
+> (b) Aproximação do valor p com o auxílio da tabela da distribuição Normal padronizada:
+
+\
+
+O teste é bilateral e $z_{calc} = -2{,}50$. Como a distribuição Normal padronizada é simétrica, o valor p é o dobro da probabilidade da cauda além de $|z_{calc}|$:
+
+\
+
+$$
+p = 2 \cdot P(Z \ge |z_{calc}|) = 2 \cdot P(Z \ge 2{,}50)
+$$
+
+\
+
+Na tabela, localiza-se $z = 2{,}50$ (linha 2,5 e coluna 0,00). A leitura depende do tipo de tabela:
+
+- se a tabela fornece a área entre 0 e $z$: $P(0 \le Z \le 2{,}50) = 0{,}4938$ e, portanto, $P(Z \ge 2{,}50) = 0{,}5 - 0{,}4938 = 0{,}0062$;
+- se a tabela fornece a área acumulada $\Phi(z) = P(Z \le z)$: $\Phi(2{,}50) = 0{,}9938$ e, portanto, $P(Z \ge 2{,}50) = 1 - 0{,}9938 = 0{,}0062$.
 
 
 \
 
-Podemos ainda realizar testes de hipóteses unilaterais ($\mu<\mu_{0}$ ou $\mu>\mu_{0}$). 
+O valor p é, então, $p = 2 \times 0{,}0062 = 0{,}0124$. Como $p = 0{,}0124 < \alpha = 0{,}05$, rejeita-se $H_{0}$.
+
+\
+
+O valor obtido é uma aproximação porque as tabela têm precisão limitada (algumas casas decimais) e porque $z_{calc}$ precisa ser arredondado para duas casas para ser localizado nela; quando $z_{calc}$ cai entre duas entradas da tabela, pode-se usar a entrada mais próxima ou interpolar entre elas. No R, o valor exato é obtido com `2 * pnorm(-2.5)` $\approx 0{,}01242$.
+
+
+\
+
+> (c) O poder do teste é a probabilidade de se rejeitar $H_{0}$ quando a vida útil média real não é a postulada em $H_{0}$ (1.600 h), mas sim um valor específico $\mu_{1}$, aqui 1.560 h. Para calculá-lo, convém percorrer o caminho de ida e volta entre a escala padronizada ($Z$) e a escala original (horas).
+
+
+\
+
+No item (a), a região de não rejeição foi definida na escala padronizada, entre os valores críticos $-1{,}96$ e $1{,}96$, e a estatística calculada foi $z_{calc} = -2{,}50$ (Figura \@ref(fig:fig73)).
+
+\
+
+Como $z = (\bar{x} - \mu_{0})/(\sigma/\sqrt{n})$, cada valor de $z$ corresponde a uma média amostral $\bar{x} = \mu_{0} + z \cdot \sigma/\sqrt{n}$. Com $\sigma/\sqrt{n} \approx s/\sqrt{n} = 120/\sqrt{100} = 12$ h, os valores críticos correspondem às médias
+
+
+\
+
+$$
+\bar{x}_{inf} = 1.600 - 1{,}96 \cdot 12 = 1.576{,}48 \text{ h}, \qquad \bar{x}_{sup} = 1.600 + 1{,}96 \cdot 12 = 1.623{,}52 \text{ h},
+$$
+
+\
+
+e a estatística calculada corresponde à média observada: $1.600 - 2{,}50 \cdot 12 = 1.570$ h. A decisão é a mesma do item (a): como $1.570 < 1.576{,}48$, rejeita-se $H_{0}$.
+
+\
+
+A Figura \@ref(fig:fig-poder-h0) mostra a distribuição de $\bar{X}$ sob $H_{0}$, centrada em 1.600 h: fora dos limites [1.576,48; 1.623,52] h ficam as regiões de rejeição, com probabilidade total $\alpha = 0{,}05$.
+
+\
+
+```{r fig-poder-h0, echo=FALSE, warning=FALSE, out.width='90%', fig.align='center', fig.cap="Distribuição da média amostral sob $H_{0}$ ($\\mu_{0} = 1.600$ h), na escala original: as regiões de rejeição (em vermelho) têm probabilidade total $\\alpha = 0{,}05$; a linha pontilhada indica a média observada (1.570 h)"}
+
+mu0 = 1600
+mu1 = 1560
+ep = 120/sqrt(100)
+alfa = 0.05
+lim = mu0 + c(-1, 1) * qnorm(1 - alfa/2) * ep
+x.obs = 1570
+
+x = seq(mu1 - 4*ep, mu0 + 4*ep, length.out = 600)
+curvas = data.frame(x = x, f0 = dnorm(x, mu0, ep), f1 = dnorm(x, mu1, ep))
+fmt.lim = format(round(lim, 2), big.mark = ".", decimal.mark = ",")
+
+ggplot(curvas, aes(x)) +
+  geom_area(data = subset(curvas, x <= lim[1]), aes(y = f0), fill = "red", alpha = 0.6) +
+  geom_area(data = subset(curvas, x >= lim[1] & x <= lim[2]), aes(y = f0), fill = "grey80") +
+  geom_area(data = subset(curvas, x >= lim[2]), aes(y = f0), fill = "red", alpha = 0.6) +
+  geom_line(aes(y = f0), color = "blue", linewidth = 0.8) +
+  geom_vline(xintercept = lim, color = "red", linetype = "dashed") +
+  geom_vline(xintercept = x.obs, linetype = "dotted") +
+  annotate("text", x = lim, y = max(curvas$f0)*1.06, label = fmt.lim, color = "red") +
+  annotate("text", x = mu0, y = max(curvas$f0)*1.06, parse = TRUE, color = "blue",
+           label = paste0('mu[0] == "', fmt.h(mu0), '"')) +
+  annotate("text", x = x.obs, y = max(curvas$f0)*0.5, angle = 90, vjust = -0.5,
+           label = paste0("média observada = ", fmt.h(x.obs), " h")) +
+  labs(x = "Média amostral da vida útil (h)", y = "Densidade",
+       title = "Regra de decisão do item (a) na escala original") +
+  theme_bw()
+
+```
+
+\
+
+Supondo agora que a **média real** seja $\mu_{1} = 1.560$ h as médias amostrais seguem uma distribuição centrada em 1.560 h, com o mesmo erro-padrão de 12 h. A regra de decisão, porém, não muda: ela foi construída sob $H_{0}$, e os limites continuam sendo 1.576,48 h e 1.623,52 h. Sob $\mu_{1}$, a probabilidade de a média amostral cair dentro desses limites é $\beta$ (não se rejeita uma $H_{0}$ falsa), e a de cair fora deles é o poder, $1-\beta$ (Figura \@ref(fig:fig-poder-exemplo)).
+
+\
+
+```{r fig-poder-exemplo, echo=FALSE, out.width='90%', fig.align='center', fig.cap="Distribuições da média amostral sob $H_{0}$ (azul) e sob $\\mu_{1} = 1.560$ h (verde), com a mesma regra de decisão: a área cinza sob a curva verde é $\\beta$ e a área verde é o poder $(1-\\beta)$"}
+
+poder = 1 - (pnorm(lim[2], mu1, ep) - pnorm(lim[1], mu1, ep))
+
+ggplot(curvas, aes(x)) +
+  geom_area(data = subset(curvas, x >= lim[1] & x <= lim[2]), aes(y = f1), fill = "grey70") +
+  geom_area(data = subset(curvas, x <= lim[1]), aes(y = f1), fill = "darkgreen", alpha = 0.5) +
+  geom_area(data = subset(curvas, x >= lim[2]), aes(y = f1), fill = "darkgreen", alpha = 0.5) +
+  geom_line(aes(y = f0), color = "blue", linewidth = 0.8) +
+  geom_line(aes(y = f1), color = "darkgreen", linewidth = 0.8) +
+  geom_vline(xintercept = lim, color = "red", linetype = "dashed") +
+  annotate("text", x = lim, y = max(curvas$f0)*1.06, label = fmt.lim, color = "red") +
+  annotate("text", x = mu0, y = max(curvas$f0)*1.06, parse = TRUE, color = "blue",
+           label = paste0('mu[0] == "', fmt.h(mu0), '"')) +
+  annotate("text", x = mu1, y = max(curvas$f1)*1.06, parse = TRUE, color = "darkgreen",
+           label = paste0('mu[1] == "', fmt.h(mu1), '"')) +
+  annotate("text", x = min(x), y = 0.02, hjust = 0, color = "darkgreen", size = 4,
+           label = paste0("poder \u2248 ", format(round(poder, 3), decimal.mark = ","))) +
+  labs(x = "Média amostral da vida útil (h)", y = "Densidade",
+       title = "Mesma regra de decisão, supondo a média real igual a 1.560 h") +
+  theme_bw()
+
+```
+
+\
+
+```{r, echo=FALSE}
+f2 = function(x) format(round(x, 2), nsmall = 2, big.mark = ".", decimal.mark = ",")
+f4 = function(x) format(round(x, 4), nsmall = 4, decimal.mark = ",")
+m2 = function(x) gsub(",", "{,}", f2(x), fixed = TRUE)
+m4 = function(x) gsub(",", "{,}", f4(x), fixed = TRUE)
+z.inf = (lim[1] - mu1)/ep
+z.sup = (lim[2] - mu1)/ep
+area.0z = round(pnorm(round(z.inf, 2)) - 0.5, 4)
+p.sup = round(1 - pnorm(round(z.sup, 2)), 4)
+poder.tab = 0.5 + area.0z + p.sup
+beta.tab = 1 - poder.tab
+
+```
+
+
+\
+
+Para usar a tabela, retorna-se à escala $Z$, agora centrada em $\mu_{1}$: padronizam-se os dois limites da região de não rejeição, mas com $\mu_{1}$ no lugar de $\mu_{0}$:
+
+\
+
+
+$$
+z_{inf} = \frac{`r m2(lim[1])` - `r fmt.h(mu1)`}{`r fmt.h(ep)`} \approx `r m2(z.inf)`, \qquad z_{sup} = \frac{`r m2(lim[2])` - `r fmt.h(mu1)`}{`r fmt.h(ep)`} \approx `r m2(z.sup)`
+$$
+
+
+\
+
+O poder é a probabilidade de a média amostral cair em qualquer uma das duas regiões de rejeição, isto é, abaixo do limite inferior ou acima do limite superior:
+
+\
+
+$$
+1-\beta = P(Z < `r m2(z.inf)`) + P(Z > `r m2(z.sup)`)
+$$
+
+\
+
+O primeiro termo é obtido na tabela somando à área entre 0 e `r f2(z.inf)` a metade da distribuição abaixo de zero (0,5); o segundo é praticamente nulo, pois `r f2(z.sup)` está muito além dos valores da tabela:
+
+\
+
+$$
+1-\beta \approx (0{,}5 + `r m4(area.0z)`) + `r m4(p.sup)` = `r m4(poder.tab)` \quad \Rightarrow \quad \beta \approx `r m4(beta.tab)`
+$$
+
+\
+
+> Conclusão unificada:
+>
+> a) Ao nível de significância de 5% ($\alpha$, a probabilidade do erro do tipo I: rejeitar uma afirmação verdadeira), rejeitamos a afirmação do fabricante de que a vida útil média das lâmpadas seja de 1.600 h: os dados indicam que ela é diferente desse valor (e, pela média amostral observada, menor).
+>
+> b) Se a vida útil média real for de 1.560 h, o teste realizado rejeita a afirmação do fabricante com probabilidade de 91,47% (poder do teste, $(1-\beta)$: a probabilidade de se rejeitar uma afirmação falsa).
 
 \
 
@@ -1441,7 +1648,7 @@ Podemos ainda realizar testes de hipóteses unilaterais ($\mu<\mu_{0}$ ou $\mu>\
 
 \
 
-> Teste unilateral à esquerda
+> (a) Teste unilateral à esquerda (tipo: menor que):
 
 \
 
@@ -1495,16 +1702,16 @@ ggplot(NULL, aes(c(-4,4))) +
             xlim = c(z_desejado,4),
             colour="black") +
   scale_y_continuous(name="Densidade") +
-  scale_x_continuous(name="Valores da estatística calculada para o teste")  +
+  scale_x_continuous(name="Valores da estatística do teste (z)", breaks = c(z_desejado), labels = function(x) format(round(x, 2), decimal.mark = ","))  +
   labs(title= 
          "Região crítica sob a curva da função densidade da \ndistribuição apropriada ao teste", 
        subtitle = "P(-1,64; \U221e)=(1-\u03b1) em cinza (nível de confiança=0,95) \nP(-\U221e; -1,64)=\u03b1 em vermelho (nível de significância=0,05) ")+
 geom_segment(aes(x = z_desejado, y = 0, xend = z_desejado, yend = d_desejada), color="blue", lty=2, lwd=0.3)+
-annotate(geom="text", x=z_desejado-0.1, y=d_desejada, label="valor crítico=-1,64", angle=90, vjust=0, hjust=0, color="blue",size=3)+
-annotate(geom="text", x=z_desejado-2.5, y=0.1, label="Região de rejeição da hipótese nula \nprobabilidade=\u03b1", angle=0, vjust=0, hjust=0, color="blue",size=3)+
-annotate(geom="text", x=z_desejado+1, y=0.2, label="Região de não rejeição da hipótese nula  \nprobabilidade= (1-\u03b1)", angle=0, vjust=0, hjust=0, color="blue",size=3)+
   geom_segment(aes(x = z_calculado, y = 0, xend = z_calculado, yend = d_calculado), color="blue", lty=2, lwd=0.3)+
-  annotate(geom="text", x=z_calculado-0.1, y=d_calculado, label="valor da estatística do teste=-2,5", angle=90, vjust=0, hjust=0, color="blue",size=3)+
+  annotate("text", x=z_desejado-0.05, y=d_desejada+0.005, label='z[c]~"= -1,64"', parse=TRUE, hjust=1, vjust=0, color="blue", size=4.5)+
+  annotate("text", x=z_calculado-0.05, y=d_calculado+0.005, label='z[calc]~"= -2,50"', parse=TRUE, hjust=1, vjust=0, color="blue", size=4.5)+
+  annotate("text", x=-4, y=0.2, label="Região de rejeição\nda hipótese nula\nprobabilidade=\u03b1", hjust=0, vjust=0, color="blue", size=4)+
+  annotate("text", x=0, y=0.1, label="Região de não rejeição\nda hipótese nula\nprobabilidade=(1-\u03b1)", hjust=0.5, vjust=0, color="blue", size=4)+
   theme_bw()
 
 ```
@@ -1514,12 +1721,173 @@ annotate(geom="text", x=z_desejado+1, y=0.2, label="Região de não rejeição d
 
 Conclusão: Os resultados obtidos na análise estatística realizada nos permitem rejeitar a hipótese de que a duração média populacional das lâmpadas seja igual ou superior a 1600h sob um nível de confiança de 95\% (valor p = $P(Z \le -2,50) \approx 0,0062 < 0,05$). Há evidências de que a vida útil média seja **menor que** 1600h  (Figura \@ref(fig:fig74)).  
 
+\
+
+> (b) Aproximação do valor p com o auxílio da tabela da distribuição Normal padronizada:
+
+\
+
+O teste é unilateral à esquerda e $z_{calc} = -2{,}50$. O valor p é a probabilidade da cauda à esquerda de $z_{calc}$; pela simetria da distribuição Normal padronizada:
+
+\
+
+$$
+p = P(Z \le z_{calc}) = P(Z \le -2{,}50) = P(Z \ge 2{,}50)
+$$
+
+\
+
+Na tabela, localiza-se $z = 2{,}50$ (linha 2,5 e coluna 0,00). A leitura depende do tipo de tabela:
+
+- se a tabela fornece a área entre 0 e $z$: $P(0 \le Z \le 2{,}50) = 0{,}4938$ e, portanto, $P(Z \ge 2{,}50) = 0{,}5 - 0{,}4938 = 0{,}0062$;
+- se a tabela fornece a área acumulada $\Phi(z) = P(Z \le z)$: $\Phi(2{,}50) = 0{,}9938$ e, portanto, $P(Z \ge 2{,}50) = 1 - 0{,}9938 = 0{,}0062$.
+
+\
+
+O valor p é, então, $p = 0{,}0062$. Como $p = 0{,}0062 < \alpha = 0{,}05$, rejeita-se $H_{0}$.
+
+\
+
+O valor obtido é uma aproximação pelas mesmas razões apontadas no teste bilateral. No R, o valor exato é obtido com `pnorm(-2.5)` $\approx 0{,}00621$.
+
+\
+
+> (c) O poder do teste é a probabilidade de se rejeitar $H_{0}$ quando a vida útil média real não é a postulada em $H_{0}$ ($\mu \ge 1.600$ h), mas é um valor específico $\mu_{1}$ menor que 1.600 h, aqui 1.560 h. Para calculá-lo, convém percorrer o caminho de ida e volta entre a escala padronizada ($Z$) e a escala original (horas).
+
+\
+
+No item (a), a região de não rejeição foi definida na escala padronizada, à direita do valor crítico $-1{,}64$ (mais precisamente, $-1{,}645$), e a estatística calculada foi $z_{calc} = -2{,}50$ (Figura \@ref(fig:fig74)).
+
+\
+
+Como $z = (\bar{x} - \mu_{0})/(\sigma/\sqrt{n})$, cada valor de $z$ corresponde a uma média amostral $\bar{x} = \mu_{0} + z \cdot \sigma/\sqrt{n}$. Com $\sigma/\sqrt{n} \approx s/\sqrt{n} = 120/\sqrt{100} = 12$ h, o valor crítico corresponde à média
+
+\
+
+$$
+\bar{x}_{c} = 1.600 - 1{,}645 \cdot 12 = 1.580{,}26 \text{ h},
+$$
+
+\
+
+e a estatística calculada corresponde à média observada: $1.600 - 2{,}50 \cdot 12 = 1.570$ h. A decisão é a mesma do item (a): como $1.570 < 1.580{,}26$, rejeita-se $H_{0}$.
+
+\
+
+A Figura \@ref(fig:fig-poder-h0-esq) mostra a distribuição de $\bar{X}$ sob $H_{0}$, na sua fronteira (1.600 h): abaixo do limite 1.580,26 h fica a região de rejeição, com probabilidade $\alpha = 0{,}05$.
+
+\
+
+```{r fig-poder-h0-esq, echo=FALSE, warning=FALSE, out.width='90%', fig.align='center', fig.cap="Distribuição da média amostral sob $H_{0}$, na sua fronteira ($\\mu_{0} = 1.600$ h), na escala original: a região de rejeição do teste unilateral à esquerda (em vermelho) tem probabilidade $\\alpha = 0{,}05$; a linha pontilhada indica a média observada (1.570 h)"}
+
+mu1.e = 1560
+lim.e = mu0 + qnorm(alfa) * ep
+fmt.lim.e = format(round(lim.e, 2), big.mark = ".", decimal.mark = ",")
+
+x.e = seq(mu1.e - 4*ep, mu0 + 4*ep, length.out = 600)
+curvas.e = data.frame(x = x.e, f0 = dnorm(x.e, mu0, ep), f1 = dnorm(x.e, mu1.e, ep))
+
+ggplot(curvas.e, aes(x)) +
+  geom_area(data = subset(curvas.e, x <= lim.e), aes(y = f0), fill = "red", alpha = 0.6) +
+  geom_area(data = subset(curvas.e, x >= lim.e), aes(y = f0), fill = "grey80") +
+  geom_line(aes(y = f0), color = "blue", linewidth = 0.8) +
+  geom_vline(xintercept = lim.e, color = "red", linetype = "dashed") +
+  geom_vline(xintercept = x.obs, linetype = "dotted") +
+  annotate("text", x = lim.e, y = max(curvas.e$f0)*1.06, label = fmt.lim.e, color = "red") +
+  annotate("text", x = mu0, y = max(curvas.e$f0)*1.06, parse = TRUE, color = "blue",
+           label = paste0('mu[0] == "', fmt.h(mu0), '"')) +
+  annotate("text", x = x.obs, y = max(curvas.e$f0)*0.5, angle = 90, vjust = -0.5,
+           label = paste0("média observada = ", fmt.h(x.obs), " h")) +
+  labs(x = "Média amostral da vida útil (h)", y = "Densidade",
+       title = "Regra de decisão do teste unilateral à esquerda na escala original") +
+  theme_bw()
+
+```
+
+\
+
+Supondo agora que a **média real** seja $\mu_{1} = 1.560$ h as médias amostrais seguem uma distribuição centrada em 1.560 h, com o mesmo erro-padrão de 12 h. A regra de decisão, porém, não muda: ela foi construída sob $H_{0}$, e o limite continua sendo 1.580,26 h. Sob $\mu_{1}$, a probabilidade de a média amostral cair acima desse limite é $\beta$ (não se rejeita uma $H_{0}$ falsa), e a de cair abaixo dele é o poder, $1-\beta$ (Figura \@ref(fig:fig-poder-esq)).
+
+\
+
+```{r fig-poder-esq, echo=FALSE, out.width='90%', fig.align='center', fig.cap="Distribuições da média amostral sob $H_{0}$ (azul) e sob $\\mu_{1} = 1.560$ h (verde), com a mesma regra de decisão do teste unilateral à esquerda: a área cinza sob a curva verde é $\\beta$ e a área verde é o poder $(1-\\beta)$"}
+
+poder.e = pnorm(lim.e, mu1.e, ep)
+
+ggplot(curvas.e, aes(x)) +
+  geom_area(data = subset(curvas.e, x >= lim.e), aes(y = f1), fill = "grey70") +
+  geom_area(data = subset(curvas.e, x <= lim.e), aes(y = f1), fill = "darkgreen", alpha = 0.5) +
+  geom_line(aes(y = f0), color = "blue", linewidth = 0.8) +
+  geom_line(aes(y = f1), color = "darkgreen", linewidth = 0.8) +
+  geom_vline(xintercept = lim.e, color = "red", linetype = "dashed") +
+  annotate("text", x = lim.e, y = max(curvas.e$f0)*1.06, label = fmt.lim.e, color = "red") +
+  annotate("text", x = mu0, y = max(curvas.e$f0)*1.06, parse = TRUE, color = "blue",
+           label = paste0('mu[0] == "', fmt.h(mu0), '"')) +
+  annotate("text", x = mu1.e, y = max(curvas.e$f1)*1.06, parse = TRUE, color = "darkgreen",
+           label = paste0('mu[1] == "', fmt.h(mu1.e), '"')) +
+  annotate("text", x = min(x.e), y = 0.02, hjust = 0, color = "darkgreen", size = 4,
+           label = paste0("poder \u2248 ", format(round(poder.e, 3), decimal.mark = ","))) +
+  labs(x = "Média amostral da vida útil (h)", y = "Densidade",
+       title = "Mesma regra de decisão, supondo a média real igual a 1.560 h") +
+  theme_bw()
+
+```
+
+\
+
+```{r, echo=FALSE}
+z.e = (lim.e - mu1.e)/ep
+area.0z.e = round(pnorm(round(z.e, 2)) - 0.5, 4)
+poder.tab.e = 0.5 + area.0z.e
+beta.tab.e = 1 - poder.tab.e
+pct = function(p) format(round(100*p, 2), nsmall = 2, decimal.mark = ",")
+
+```
+
+\
+
+Para usar a tabela, retorna-se à escala $Z$, agora centrada em $\mu_{1}$: padroniza-se o limite da região de não rejeição, mas com $\mu_{1}$ no lugar de $\mu_{0}$:
+
+\
+
+$$
+z = \frac{`r m2(lim.e)` - `r fmt.h(mu1.e)`}{`r fmt.h(ep)`} \approx `r m2(z.e)`
+$$
+
+\
+
+O poder é a probabilidade de a média amostral cair na única região de rejeição, abaixo desse limite:
+
+\
+
+$$
+1-\beta = P(Z < `r m2(z.e)`)
+$$
+
+\
+
+Esse valor é obtido na tabela somando à área entre 0 e `r f2(z.e)` a metade da distribuição abaixo de zero (0,5):
+
+\
+
+$$
+1-\beta \approx 0{,}5 + `r m4(area.0z.e)` = `r m4(poder.tab.e)` \quad \Rightarrow \quad \beta \approx `r m4(beta.tab.e)`
+$$
+
+\
+
+> Conclusão unificada:
+>
+> a) Ao nível de significância de 5% ($\alpha$, a probabilidade do erro do tipo I: rejeitar uma afirmação verdadeira), rejeitamos a afirmação de que a vida útil média das lâmpadas seja igual ou superior a 1.600 h: os dados indicam que ela é menor que esse valor.
+>
+> b) Se a vida útil média real for de `r fmt.h(mu1.e)` h, o teste realizado rejeita essa afirmação com probabilidade de `r pct(poder.tab.e)`% (poder do teste, $(1-\beta)$: a probabilidade de se rejeitar uma afirmação falsa).
+
 
 \
 
 
 
-> Teste unilateral à direita 
+> (a) Teste unilateral à direita (tipo: maior que):
 
 \
 
@@ -1570,16 +1938,16 @@ ggplot(NULL, aes(c(-4,4))) +
             xlim = c(z_desejado,4),
             colour="black") +
   scale_y_continuous(name="Densidade") +
-  scale_x_continuous(name="Valores da estatística calculada para o teste")  +
+  scale_x_continuous(name="Valores da estatística do teste (z)", breaks = c(z_desejado), labels = function(x) format(round(x, 2), decimal.mark = ","))  +
   labs(title= 
          "Região crítica sob a curva da função densidade da \ndistribuição apropriada ao teste", 
        subtitle = "P(-\U221e; 1,64)=(1-\u03b1) em cinza (nível de confiança=0,95) \nP(1,64; \U221e)=\u03b1 em vermelho (nível de significância=0,05) ")+
 geom_segment(aes(x = z_desejado, y = 0, xend = z_desejado, yend = d_desejada), color="blue", lty=2, lwd=0.3)+
-annotate(geom="text", x=z_desejado+0.3, y=d_desejada, label="valor crítico=1,64", angle=90, vjust=0, hjust=0, color="blue",size=3)+
-annotate(geom="text", x=z_desejado+0.5, y=0.1, label="Região de rejeição da hipótese nula \nprobabilidade=\u03b1", angle=0, vjust=0, hjust=0, color="blue",size=3)+
-annotate(geom="text", x=z_desejado-2.5, y=0.2, label="Região de não rejeição da hipótese nula  \nprobabilidade= (1-\u03b1)", angle=0, vjust=0, hjust=0, color="blue",size=3)+
   geom_segment(aes(x = z_calculado, y = 0, xend = z_calculado, yend = d_calculado), color="blue", lty=2, lwd=0.3)+
-  annotate(geom="text", x=z_calculado-0.1, y=d_calculado, label="valor da estatística do teste=-2,5", angle=90, vjust=0, hjust=0, color="blue",size=3)+
+  annotate("text", x=z_desejado+0.05, y=d_desejada+0.005, label='z[c]~"= 1,64"', parse=TRUE, hjust=0, vjust=0, color="blue", size=4.5)+
+  annotate("text", x=z_calculado-0.05, y=d_calculado+0.005, label='z[calc]~"= -2,50"', parse=TRUE, hjust=1, vjust=0, color="blue", size=4.5)+
+  annotate("text", x=4, y=0.2, label="Região de rejeição\nda hipótese nula\nprobabilidade=\u03b1", hjust=1, vjust=0, color="blue", size=4)+
+  annotate("text", x=0, y=0.1, label="Região de não rejeição\nda hipótese nula\nprobabilidade=(1-\u03b1)", hjust=0.5, vjust=0, color="blue", size=4)+
   theme_bw()
 ```
 
@@ -1588,8 +1956,188 @@ annotate(geom="text", x=z_desejado-2.5, y=0.2, label="Região de não rejeição
 
 Conclusão: Os resultados obtidos na análise estatística realizada não nos permitem rejeitar a hipótese de que a duração média populacional das lâmpadas seja igual ou inferior a 1600h sob um nível de confiança de 95\% (valor p = $P(Z \ge -2,50) \approx 0,9938$). Não há evidência de que a vida útil média seja maior que 1600h; ao contrário, a média amostral está abaixo desse valor (Figura \@ref(fig:fig75)).  
 
+\
+
+> (b) Aproximação do valor p com o auxílio da tabela da distribuição Normal padronizada:
 
 \
+
+O teste é unilateral à direita e $z_{calc} = -2{,}50$. O valor p é a probabilidade da cauda à direita de $z_{calc}$, que aqui inclui toda a metade superior da distribuição:
+
+\
+
+$$
+p = P(Z \ge z_{calc}) = P(Z \ge -2{,}50) = P(Z \le 2{,}50)
+$$
+
+\
+
+Na tabela, localiza-se $z = 2{,}50$ (linha 2,5 e coluna 0,00). A leitura depende do tipo de tabela:
+
+- se a tabela fornece a área entre 0 e $z$: $P(0 \le Z \le 2{,}50) = 0{,}4938$ e, portanto, $P(Z \le 2{,}50) = 0{,}5 + 0{,}4938 = 0{,}9938$;
+- se a tabela fornece a área acumulada $\Phi(z) = P(Z \le z)$: $\Phi(2{,}50) = 0{,}9938$.
+
+\
+
+O valor p é, então, $p = 0{,}9938$. Como $p = 0{,}9938 > \alpha = 0{,}05$, não se rejeita $H_{0}$.
+
+\
+
+O valor obtido é uma aproximação pelas mesmas razões apontadas no teste bilateral. No R, o valor exato é obtido com `1 - pnorm(-2.5)` $\approx 0{,}99379$.
+
+\
+
+> (c) Neste teste, a hipótese alternativa é a de aumento da vida útil média, o que interessaria, por exemplo, ao fabricante, que deseja mostrar que suas lâmpadas duram mais que 1.600 h. O poder do teste é a probabilidade de se rejeitar $H_{0}$ quando a vida útil média real não satisfaz $H_{0}$ ($\mu \le 1.600$ h), mas é um valor específico $\mu_{1}$ maior que 1.600 h, aqui 1.640 h. Um valor como 1.560 h não serviria: ele satisfaz $H_{0}$, e rejeitá-la nesse caso seria um erro do tipo I. Para calcular o poder, convém percorrer o caminho de ida e volta entre a escala padronizada ($Z$) e a escala original (horas).
+
+\
+
+No item (a), a região de não rejeição foi definida na escala padronizada, à esquerda do valor crítico $1{,}64$ (mais precisamente, $1{,}645$), e a estatística calculada foi $z_{calc} = -2{,}50$ (Figura \@ref(fig:fig75)).
+
+\
+
+Como $z = (\bar{x} - \mu_{0})/(\sigma/\sqrt{n})$, cada valor de $z$ corresponde a uma média amostral $\bar{x} = \mu_{0} + z \cdot \sigma/\sqrt{n}$. Com $\sigma/\sqrt{n} \approx s/\sqrt{n} = 120/\sqrt{100} = 12$ h, o valor crítico corresponde à média
+
+\
+
+$$
+\bar{x}_{c} = 1.600 + 1{,}645 \cdot 12 = 1.619{,}74 \text{ h},
+$$
+
+\
+
+e a estatística calculada corresponde à média observada: $1.600 - 2{,}50 \cdot 12 = 1.570$ h. A decisão é a mesma do item (a): como $1.570 < 1.619{,}74$, não se rejeita $H_{0}$.
+
+\
+
+A Figura \@ref(fig:fig-poder-h0-dir) mostra a distribuição de $\bar{X}$ sob $H_{0}$, na sua fronteira (1.600 h): acima do limite 1.619,74 h fica a região de rejeição, com probabilidade $\alpha = 0{,}05$.
+
+\
+
+```{r fig-poder-h0-dir, echo=FALSE, warning=FALSE, out.width='90%', fig.align='center', fig.cap="Distribuição da média amostral sob $H_{0}$, na sua fronteira ($\\mu_{0} = 1.600$ h), na escala original: a região de rejeição do teste unilateral à direita (em vermelho) tem probabilidade $\\alpha = 0{,}05$; a linha pontilhada indica a média observada (1.570 h)"}
+
+mu1.d = 1640
+lim.d = mu0 + qnorm(1 - alfa) * ep
+fmt.lim.d = format(round(lim.d, 2), big.mark = ".", decimal.mark = ",")
+
+x.d = seq(mu0 - 4*ep, mu1.d + 4*ep, length.out = 600)
+curvas.d = data.frame(x = x.d, f0 = dnorm(x.d, mu0, ep), f1 = dnorm(x.d, mu1.d, ep))
+
+ggplot(curvas.d, aes(x)) +
+  geom_area(data = subset(curvas.d, x <= lim.d), aes(y = f0), fill = "grey80") +
+  geom_area(data = subset(curvas.d, x >= lim.d), aes(y = f0), fill = "red", alpha = 0.6) +
+  geom_line(aes(y = f0), color = "blue", linewidth = 0.8) +
+  geom_vline(xintercept = lim.d, color = "red", linetype = "dashed") +
+  geom_vline(xintercept = x.obs, linetype = "dotted") +
+  annotate("text", x = lim.d, y = max(curvas.d$f0)*1.06, label = fmt.lim.d, color = "red") +
+  annotate("text", x = mu0, y = max(curvas.d$f0)*1.06, parse = TRUE, color = "blue",
+           label = paste0('mu[0] == "', fmt.h(mu0), '"')) +
+  annotate("text", x = x.obs, y = max(curvas.d$f0)*0.5, angle = 90, vjust = -0.5,
+           label = paste0("média observada = ", fmt.h(x.obs), " h")) +
+  labs(x = "Média amostral da vida útil (h)", y = "Densidade",
+       title = "Regra de decisão do teste unilateral à direita na escala original") +
+  theme_bw()
+
+```
+
+\
+
+Supondo agora que a **média real** seja $\mu_{1} = 1.640$ h as médias amostrais seguem uma distribuição centrada em 1.640 h, com o mesmo erro-padrão de 12 h. A regra de decisão, porém, não muda: ela foi construída sob $H_{0}$, e o limite continua sendo 1.619,74 h. Sob $\mu_{1}$, a probabilidade de a média amostral cair abaixo desse limite é $\beta$ (não se rejeita uma $H_{0}$ falsa), e a de cair acima dele é o poder, $1-\beta$ (Figura \@ref(fig:fig-poder-dir)).
+
+\
+
+```{r fig-poder-dir, echo=FALSE, out.width='90%', fig.align='center', fig.cap="Distribuições da média amostral sob $H_{0}$ (azul) e sob $\\mu_{1} = 1.640$ h (verde), com a mesma regra de decisão do teste unilateral à direita: a área cinza sob a curva verde é $\\beta$ e a área verde é o poder $(1-\\beta)$"}
+
+poder.d = 1 - pnorm(lim.d, mu1.d, ep)
+
+ggplot(curvas.d, aes(x)) +
+  geom_area(data = subset(curvas.d, x <= lim.d), aes(y = f1), fill = "grey70") +
+  geom_area(data = subset(curvas.d, x >= lim.d), aes(y = f1), fill = "darkgreen", alpha = 0.5) +
+  geom_line(aes(y = f0), color = "blue", linewidth = 0.8) +
+  geom_line(aes(y = f1), color = "darkgreen", linewidth = 0.8) +
+  geom_vline(xintercept = lim.d, color = "red", linetype = "dashed") +
+  annotate("text", x = lim.d, y = max(curvas.d$f0)*1.06, label = fmt.lim.d, color = "red") +
+  annotate("text", x = mu0, y = max(curvas.d$f0)*1.06, parse = TRUE, color = "blue",
+           label = paste0('mu[0] == "', fmt.h(mu0), '"')) +
+  annotate("text", x = mu1.d, y = max(curvas.d$f1)*1.06, parse = TRUE, color = "darkgreen",
+           label = paste0('mu[1] == "', fmt.h(mu1.d), '"')) +
+  annotate("text", x = max(x.d), y = 0.02, hjust = 1, color = "darkgreen", size = 4,
+           label = paste0("poder \u2248 ", format(round(poder.d, 3), decimal.mark = ","))) +
+  labs(x = "Média amostral da vida útil (h)", y = "Densidade",
+       title = "Mesma regra de decisão, supondo a média real igual a 1.640 h") +
+  theme_bw()
+
+```
+
+\
+
+```{r, echo=FALSE}
+z.d = (lim.d - mu1.d)/ep
+area.0z.d = round(0.5 - pnorm(round(z.d, 2)), 4)
+poder.tab.d = 0.5 + area.0z.d
+beta.tab.d = 1 - poder.tab.d
+
+```
+
+\
+
+Para usar a tabela, retorna-se à escala $Z$, agora centrada em $\mu_{1}$: padroniza-se o limite da região de não rejeição, mas com $\mu_{1}$ no lugar de $\mu_{0}$:
+
+\
+
+$$
+z = \frac{`r m2(lim.d)` - `r fmt.h(mu1.d)`}{`r fmt.h(ep)`} \approx `r m2(z.d)`
+$$
+
+\
+
+O poder é a probabilidade de a média amostral cair na única região de rejeição, acima desse limite:
+
+\
+
+$$
+1-\beta = P(Z > `r m2(z.d)`)
+$$
+
+\
+
+Esse valor é obtido na tabela somando à área entre `r f2(z.d)` e 0 (que, pela simetria, é igual à área entre 0 e `r f2(abs(z.d))`) a metade da distribuição acima de zero (0,5):
+
+\
+
+$$
+1-\beta \approx 0{,}5 + `r m4(area.0z.d)` = `r m4(poder.tab.d)` \quad \Rightarrow \quad \beta \approx `r m4(beta.tab.d)`
+$$
+
+\
+
+> Conclusão unificada:
+>
+> a) Ao nível de significância de 5% ($\alpha$, a probabilidade do erro do tipo I: rejeitar uma afirmação verdadeira), não rejeitamos a afirmação de que a vida útil média das lâmpadas seja igual ou inferior a 1.600 h: os dados não indicam que ela seja maior que esse valor (a média amostral observada, aliás, está abaixo dele).
+>
+> b) Se a vida útil média real for de `r fmt.h(mu1.d)` h, o teste realizado rejeita essa afirmação com probabilidade de `r pct(poder.tab.d)`% (poder do teste, $(1-\beta)$: a probabilidade de se rejeitar uma afirmação falsa).
+
+
+\
+
+
+O cálculo feito no item (c) pode ser repetido para todos os valores possíveis da vida útil média real. O resultado é a *curva de poder* do teste: o poder $(1-\beta)$ em função de $\mu_{1}$ (Figura \@ref(fig:poder)). Todas as curvas valem $\alpha$ em $\mu_{1} = 1.600$ h, pois nesse ponto $H_{0}$ é verdadeira e rejeitá-la é um erro do tipo I, e se aproximam de 1 à medida que a média real se afasta do valor afirmado. Quanto maior o tamanho da amostra, mais rapidamente o poder cresce, isto é, menores são as diferenças que o teste consegue detectar com alta probabilidade. O complemento da curva de poder, $\beta$ em função de $\mu_{1}$, é conhecido como *curva característica de operação*.
+
+
+\
+
+
+```{r poder, echo=FALSE, out.width='80%', fig.align='center', fig.cap='Curva do poder do teste'}
+
+knitr::include_graphics("images11/curva_poder.png")
+```
+
+
+
+
+\
+
+
+
 
 
 
@@ -1699,18 +2247,18 @@ ggplot(NULL, aes(c(-4,4))) +
             xlim = c(t_desejado2,4),
             colour="black") +
   scale_y_continuous(name="Densidade") +
-  scale_x_continuous(name="Valores de t", breaks = c(t_desejado1, t_desejado2))  +
+  scale_x_continuous(name="Valores da estatística do teste (t)", breaks = c(t_desejado1, t_desejado2), labels = function(x) format(round(x, 3), decimal.mark = ","))  +
   labs(title= 
          "Regiões críticas sob a curva da função densidade da \ndistribuição apropriada ao teste", 
        subtitle = "P(-2,306, 2,306)=(1-\u03b1) em cinza (nível de confiança=0,95) \nP(-\U221e; -2,306)= P(2,306; \U221e)= \u03b1/2 em vermelho (nível de significância/2=0,025) ")+ geom_segment(aes(x = t_desejado1, y = 0, xend = t_desejado1, yend = d_desejada1), color="blue", lty=2, lwd=0.3)+
  geom_segment(aes(x = t_desejado2, y = 0, xend = t_desejado2, yend = d_desejada2), color="blue", lty=2, lwd=0.3)+
-  annotate(geom="text", x=t_desejado1-0.1, y=d_desejada1, label="valor crítico=-2,306", angle=90, vjust=0, hjust=0, color="blue",size=3)+
-  annotate(geom="text", x=t_desejado2+0.3, y=d_desejada2, label="valor crítico=2,306", angle=90, vjust=0, hjust=0, color="blue",size=3)+
- annotate(geom="text", x=t_desejado1-2, y=0.1, label="Região de rejeição da hipótese nula \nprobabilidade=\u03b1/2", angle=0, vjust=0, hjust=0, color="blue",size=3)+
- annotate(geom="text", x=t_desejado2+0.5, y=0.1, label="Região de rejeição da hipótese nula \nprobabilidade=\u03b1/2", angle=0, vjust=0, hjust=0, color="blue",size=3)+
- annotate(geom="text", x=t_desejado1+2, y=0.2, label="Região de não rejeição da hipótese nula \nprobabilidade= (1-\u03b1)", angle=0, vjust=0, hjust=0, color="blue",size=3)+
  geom_segment(aes(x = t_calculado, y = 0, xend = t_calculado, yend = d_calculado), color="blue", lty=2, lwd=0.3)+
- annotate(geom="text", x=t_calculado-0.1, y=d_calculado, label="valor da estatística do teste=-2,02", angle=90, vjust=0, hjust=0, color="blue",size=3)+
+  annotate("text", x=t_desejado1-0.05, y=d_desejada1+0.005, label='t[c]~"= -2,306"', parse=TRUE, hjust=1, vjust=0, color="blue", size=4.5)+
+  annotate("text", x=t_desejado2+0.05, y=d_desejada2+0.005, label='t[c]~"= 2,306"', parse=TRUE, hjust=0, vjust=0, color="blue", size=4.5)+
+  annotate("text", x=t_calculado+0.05, y=0.01, label='t[calc]~"= -2,02"', parse=TRUE, hjust=0, vjust=0, color="blue", size=4.5)+
+  annotate("text", x=-4, y=0.2, label="Região de rejeição\nda hipótese nula\nprobabilidade=\u03b1/2", hjust=0, vjust=0, color="blue", size=4)+
+  annotate("text", x=4, y=0.2, label="Região de rejeição\nda hipótese nula\nprobabilidade=\u03b1/2", hjust=1, vjust=0, color="blue", size=4)+
+  annotate("text", x=0, y=0.1, label="Região de não rejeição\nda hipótese nula\nprobabilidade=(1-\u03b1)", hjust=0.5, vjust=0, color="blue", size=4)+
   theme_bw()
 
 ```
@@ -1812,16 +2360,16 @@ ggplot(NULL, aes(c(-4,4))) +
             xlim = c(t_desejado,4),
             colour="black") +
   scale_y_continuous(name="Densidade") +
-  scale_x_continuous(name="Valores de t", breaks = c(t_desejado))  +
+  scale_x_continuous(name="Valores da estatística do teste (t)", breaks = c(t_desejado), labels = function(x) format(round(x, 2), decimal.mark = ","))  +
   labs(title= 
          "Regiões críticas sob a curva da função densidade da \ndistribuição apropriada ao teste", 
        subtitle = "P(-1,86, \U221e)=(1-\u03b1) em cinza (nível de confiança=0,95) \nP(-\U221e; -1,86)= \u03b1 em vermelho (nível de significância=0,05) ")+ 
   geom_segment(aes(x = t_desejado, y = 0, xend = t_desejado, yend = d_desejada), color="blue", lty=2, lwd=0.3)+
- annotate(geom="text", x=t_desejado-0.1, y=d_desejada, label="valor crítico=-1,86", angle=90, vjust=0, hjust=0, color="blue",size=3)+
-  annotate(geom="text", x=t_desejado-2, y=0.1, label="Região de rejeição da hipótese nula \nprobabilidade=\u03b1", angle=0, vjust=0, hjust=0, color="blue",size=3)+
- annotate(geom="text", x=t_desejado+1.5, y=0.2, label="Região de não rejeição da hipótese nula \nprobabilidade= (1-\u03b1)", angle=0, vjust=0, hjust=0, color="blue",size=3)+
  geom_segment(aes(x = t_calculado, y = 0, xend = t_calculado, yend = d_calculado), color="blue", lty=2, lwd=0.3)+
- annotate(geom="text", x=t_calculado-0.1, y=d_calculado, label="valor da estatística do teste=-2,02", angle=90, vjust=0, hjust=0, color="blue",size=3)+
+  annotate("text", x=t_desejado+0.05, y=0.01, label='t[c]~"= -1,86"', parse=TRUE, hjust=0, vjust=0, color="blue", size=4.5)+
+  annotate("text", x=t_calculado-0.05, y=d_calculado+0.005, label='t[calc]~"= -2,02"', parse=TRUE, hjust=1, vjust=0, color="blue", size=4.5)+
+  annotate("text", x=-4, y=0.2, label="Região de rejeição\nda hipótese nula\nprobabilidade=\u03b1", hjust=0, vjust=0, color="blue", size=4)+
+  annotate("text", x=0, y=0.1, label="Região de não rejeição\nda hipótese nula\nprobabilidade=(1-\u03b1)", hjust=0.5, vjust=0, color="blue", size=4)+
   theme_bw()
 
 ```
@@ -1922,16 +2470,16 @@ ggplot(NULL, aes(c(-4,4))) +
             xlim = c(t_desejado,4),
             colour="black") +
   scale_y_continuous(name="Densidade") +
-  scale_x_continuous(name="Valores de t", breaks = c(t_desejado))  +
+  scale_x_continuous(name="Valores da estatística do teste (t)", breaks = c(t_desejado), labels = function(x) format(round(x, 2), decimal.mark = ","))  +
   labs(title= 
          "Regiões críticas sob a curva da função densidade da \ndistribuição apropriada ao teste", 
        subtitle = "P(-\U221e; 1,86)=(1-\u03b1) em cinza (nível de confiança=0,95) \nP(1,86; \U221e)= \u03b1 em vermelho (nível de significância=0,05) ")+ 
   geom_segment(aes(x = t_desejado, y = 0, xend = t_desejado, yend = d_desejada), color="blue", lty=2, lwd=0.3)+
-  annotate(geom="text", x=t_desejado+0.3, y=d_desejada, label="valor crítico=1,86", angle=90, vjust=0, hjust=0, color="blue",size=3)+
-  annotate(geom="text", x=t_desejado-3, y=0.2, label="Região de não rejeição da hipótese nula \nprobabilidade= (1-\u03b1)", angle=0, vjust=0, hjust=0, color="blue",size=3)+
- annotate(geom="text", x=t_desejado+0.3, y=0.1, label="Região de rejeição da hipótese nula \nprobabilidade=\u03b1", angle=0, vjust=0, hjust=0, color="blue",size=3)+
  geom_segment(aes(x = t_calculado, y = 0, xend = t_calculado, yend = d_calculado), color="blue", lty=2, lwd=0.3)+
- annotate(geom="text", x=t_calculado-0.1, y=d_calculado, label="valor da estatística do teste=-2,02", angle=90, vjust=0, hjust=0, color="blue",size=3)+
+  annotate("text", x=t_desejado+0.05, y=d_desejada+0.015, label='t[c]~"= 1,86"', parse=TRUE, hjust=0, vjust=0, color="blue", size=4.5)+
+  annotate("text", x=t_calculado-0.05, y=d_calculado+0.005, label='t[calc]~"= -2,02"', parse=TRUE, hjust=1, vjust=0, color="blue", size=4.5)+
+  annotate("text", x=4, y=0.2, label="Região de rejeição\nda hipótese nula\nprobabilidade=\u03b1", hjust=1, vjust=0, color="blue", size=4)+
+  annotate("text", x=0, y=0.1, label="Região de não rejeição\nda hipótese nula\nprobabilidade=(1-\u03b1)", hjust=0.5, vjust=0, color="blue", size=4)+
   theme_bw()
 
 ```
@@ -1981,299 +2529,17 @@ if (p_valor < alfa) {
 
 
 
-## Teste de hipóteses para a razão de duas variâncias ($\frac{\sigma_{1}^{2}}{\sigma_{2}^{2}}$)
+### Fluxograma auxiliar: média populacional
 
 \
 
-Para se verificar se a consideração de igualdade das variâncias é estatisticamente sustentável pode-se recorrer ao teste "F" de sua razão. Estrutura do teste: 
- 
-\
+```{r , echo=FALSE, out.width='100%', fig.align='center', fig.cap='Fluxograma auxiliar para a escolha da estatística do teste de hipóteses para $\\mu$.'}
 
-
-$$
-\begin{cases}
-    H_{0}: \frac{\sigma_{1}^{2}}{\sigma_{2}^{2}}=1 \\
-    H_{1}: \frac{\sigma_{1}^{2}}{\sigma_{2}^{2}} \ne 1
-\end{cases}
-$$
-\
-
-em que a razão igual a 1 corresponde à igualdade das variâncias ($\sigma_{1}^{2}=\sigma_{2}^{2}$), a fim de se testar se as variâncias podem ou não ser admitidas iguais. A estatística do teste, $F$, será dada por:
-
-\
-
-$$
-F =  \left(\frac{{S}_{1}^{2}}{{S}_{2}^{2}}\right)\cdot \left(\frac{{\sigma }_{2}^{2}}{{\sigma }_{1}^2}\right ) \overset{H_{0}}{=}\left(\frac{{S}_{1}^{2}}{{S}_{2}^{2}}\right)  \overset{H_{0}}{\sim} F_{[(n_{1} -1), (n_{2} -1)]},
-$$
-
-\
-
-sendo $f_{calc}$ o valor de $F$ calculado com as amostras e lembrando que a pressuposição da igualdade estabelecida na hipótese nula ($H_{0}$) leva a $\left(\frac{{\sigma }_{1}^{2}}{{\sigma}_{2}^2}\right)=1$.
-
-\
-
-
-A Hipótese nula será rejeitada se:
-
-\
-$$
-f_{calc} \ge f_{[(n_{1} -1), (n_{2} -1), (1-\frac{\alpha}{2})]} 
-$$
-
-\
-
-ou
-
-\
-
-$$
-f_{calc} \le f_{[(n_{1} -1), (n_{2} -1), (\frac{\alpha}{2})]}
-$$
-
-\
-
-em que $f_{[(n_{1} -1), (n_{2} -1), (\frac{\alpha}{2})]}$ e $f_{[(n_{1} -1), (n_{2} -1), (1-\frac{\alpha}{2})]}$ são os quantis de ordem $\frac{\alpha}{2}$ e $(1-\frac{\alpha}{2})$, respectivamente os valores limite pelo lado esquerdo e pelo lado direito da curva da função densidade da Distribuição "F" (Ronald Fisher e George Waddel Snedecor) com graus de liberdade: $(n_{1}-1)$ são os graus de liberdade (GL) no numerador e $(n_{2}-1)$ são os graus de liberdade (GL) no denominador (em concordância com a razão adotada: $\frac{S_{1}^{2}}{S_{2}^{2}}$).
-
-
-\
-
-
-Como as tabelas costumam mostrar apenas $f_{[(n_{1} -1), (n_{2} -1), ( 1-\frac{\alpha}{2})]}$ (o valor limite superior do intervalo), para a determinação do valor limite inferior ($f_{[(n_{1} -1), (n_{2} -1), (\frac{\alpha}{2})]}$) torna-se interessante relembrar a propriedade:
-
-\
-
-$$
-{f}_{[({n}_{1}-1),({n}_{2}-1), (\frac{\alpha}{2})]} = \frac{1}{ {f}_{[({n}_{2}-1),({n}_{1}-1), (1-\frac{\alpha}{2})]}  }.
-$$
-\
-
-Considere o exemplo:
-
-\
-
--vamos fazer o teste de hipóteses bilateral (pois estamos testando se são iguais ou não) a um nível de significância $\alpha=0,05$ (assim, teremos $\frac{\alpha}{2}=0,025$ à esquerda e $\frac{\alpha}{2}=0,025$ à direita);  
--admitamos que a razão das variâncias amostrais seja feita na ordem $\frac{S_{1}^{2}}{S_{2}^{2}}$ e que as mesmas tenham sido calculadas a partir das amostras $n_{1}=10$ e $n_{2}=9$;  
--assim, os graus de liberdade do numerador são: $GL_{numerador}=9$ e $GL_{denominador}=8$;  
--na tabela para $\alpha=0,025$, temos o valor de 4,357;  
--esse é o valor $f_{[9; 8; 0,975]}$ (o limite superior da região de não rejeição);
--para achar o valor ${f}_{[9; 8; 0,025]}$ (o limite inferior da região de não rejeição) tomemos o valor de $f_{[8; 9; 0,975]}=4,102$ e o seu inverso será ${f}_{[9; 8; 0,025]}=\frac{1}{4,102}=0,243$.
-
-\
-
-Regiões de rejeição da hipótese nula (Figura \@ref(fig:fig86)):
- 
-\
- 
- 
-```{r fig86,  echo=FALSE,  out.width='80%', fig.align='center', fig.cap='Regiões de rejeição da hipótese nula para o teste bilateral realizado: a região de não rejeição da hipótese nula (região de não significância do teste) está delimitada pelos valores críticos da estatística do teste: $f_{crit1}$ e $f_{crit2}$ para o nível de significância pretendido ($\\alpha$ dividido em ambas as caudas) e ($df_{1}; df_{2}$) graus de liberdade. A curva não é simétrica e assim, os valores críticos são diferentes', warning = FALSE}
-
-
-# Parâmetros
-prob_desejada1 = 0.025
-prob_desejada2 = 0.975
-
-df1 = 9
-df2 = 8  
-
-# Cálculo dos valores críticos
-f_desejado1 = round(qf(prob_desejada1, df1, df2), 4)
-f_desejado2 = round(qf(prob_desejada2, df1, df2), 4)
-
-# Densidades nos valores críticos
-d_desejada1 = df(f_desejado1, df1, df2)
-d_desejada2 = df(f_desejado2, df1, df2)
-
-# Gráfico
-plot = ggplot(data.frame(x = c(0, 6)), aes(x)) +
-  
-  # Curva da distribuição F
-  stat_function(fun = function(x) df(x, df1, df2),
-                geom = "line",
-                color = "black") +
-  
-  # Região de rejeição à esquerda (Vermelha)
-  stat_function(fun = function(x) df(x, df1, df2),
-                geom = "area",
-                fill = "red",
-                alpha = 0.5,
-                xlim = c(0, f_desejado1)) +
-  
-  # Região de não rejeição (Cinza)
-  stat_function(fun = function(x) df(x, df1, df2),
-                geom = "area",
-                fill = "lightgrey",
-                alpha = 0.5,
-                xlim = c(f_desejado1, f_desejado2)) +
-  
-  # Região de rejeição à direita (Vermelha)
-  stat_function(fun = function(x) df(x, df1, df2),
-                geom = "area",
-                fill = "red",
-                alpha = 0.5,
-                xlim = c(f_desejado2, 6)) +
-  
-  # Linhas verticais nos valores críticos
-  annotate("segment", x = f_desejado1, y = 0, xend = f_desejado1, yend = d_desejada1, 
-           color = "blue", linetype = "dashed", linewidth = 0.5) +
-  
-  annotate("segment", x = f_desejado2, y = 0, xend = f_desejado2, yend = d_desejada2, 
-           color = "blue", linetype = "dashed", linewidth = 0.5) +
-  
-  # Rótulos nos valores críticos
-  annotate("text", x = f_desejado1 + 0.2, y = 0.2, label = "f crítico 1", 
-           angle = 90, vjust = 0, hjust = 0, color = "blue", size = 4) +
-  
-  annotate("text", x = f_desejado2 - 0.2, y = 0.2, label = "f crítico 2", 
-           angle = 90, vjust = 0, hjust = 0, color = "blue", size = 4) +
-  
-  # Rótulos das zonas de rejeição e não rejeição
-  annotate("text", x = f_desejado1 + 1, y = 0.4, label = "Zona de não rejeição\n(para f calculado)", 
-           vjust = 0, hjust = 0, color = "blue", size = 3) +
-  
-  annotate("text", x = f_desejado2 + 1, y = 0.2, label = "Zona de rejeição\n(para f calculado)", 
-           vjust = 0, hjust = 0, color = "blue", size = 3) +
-  
-  annotate("text", x = f_desejado1 + 0.4, y = 0.05, label = "Zona de rejeição\n(para f calculado)",
-           vjust = 0, hjust = 0, color = "blue", size = 3) +
-
-  annotate("segment", x = f_desejado1 + 0.38, y = 0.07, xend = f_desejado1 - 0.06, yend = 0.04,
-           color = "blue", linewidth = 0.4, arrow = arrow(length = unit(0.15, "cm"))) +
-  
-  # Ajuste dos eixos
-  scale_y_continuous(name = "Densidade") +
-  scale_x_continuous(name = "Valores score (f)", limits = c(0, 6)) +  
-  
-  # Títulos e tema
-  labs(title = "Curva da função densidade \nDistribuição F", 
-       subtitle = "P(f crítico 1, f crítico 2)=(1-\u03b1) em cinza (nível de confiança) \nP(0; f crítico 1)= P(f crítico 2; ∞)= \u03b1/2 em vermelho (nível de significância/2)") +
-  theme_bw()
-
-# Exibir gráfico
-print(plot)
-
-
-
-
-```
-\
-
-
-
-
-Uma regra prática permite reverter o teste bilateral em um teste unilateral à direita se tomarmos o maior valor ($f_{calc}$ maior que 1, portanto) de $f_{calc}$ dentre as possíveis razões: 
-
-\
-
-$$
-F =  \left(\frac{{S}_{1}^{2}}{{S}_{2}^{2}}\right)\cdot \left(\frac{{\sigma }_{2}^{2}}{{\sigma }_{1}^2}\right ) \overset{H_{0}}{=}\left(\frac{{S}_{1}^{2}}{{S}_{2}^{2}}\right)  \overset{H_{0}}{\sim} F_{[(n_{1} -1), (n_{2} -1)]}
-$$
-
-ou
-
-$$
-F =  \left(\frac{{S}_{2}^{2}}{{S}_{1}^{2}}\right)\cdot \left(\frac{{\sigma }_{1}^{2}}{{\sigma }_{2}^2}\right ) \overset{H_{0}}{=}\left(\frac{{S}_{2}^{2}}{{S}_{1}^{2}}\right)  \overset{H_{0}}{\sim} F_{[(n_{2} -1), (n_{1} -1)]}
-$$
-
-\
-
-A hipótese nula será rejeitada se:
-
-\
-
-$$
-f_{calc} \ge f_{[(n_{1} -1), (n_{2} -1), (1-\frac{\alpha}{2})]} \quad \text{ou} \quad f_{calc} \ge f_{[(n_{2} -1), (n_{1} -1), (1-\frac{\alpha}{2})]},
-$$
-
-\
-
-em que:
-
-\
-
-- $f_{[(n_{1} -1), (n_{2} -1), (1-\frac{\alpha}{2})]}$ é o quantil de ordem $(1-\frac{\alpha}{2})$ da Distribuição "F" (Ronald Fisher e George Waddel Snedecor) com graus de liberdade $(n_{1}-1)$ no numerador e $(n_{2}-1)$ no denominador (em concordância com a razão utilizada: $\frac{S_{1}^{2}}{S_{2}^{2}}$); ou,
-- $f_{[(n_{2} -1), (n_{1} -1), (1-\frac{\alpha}{2})]}$ é o quantil de ordem $(1-\frac{\alpha}{2})$ da Distribuição "F" com graus de liberdade $(n_{2}-1)$ no numerador e $(n_{1}-1)$ no denominador (em concordância com a razão utilizada: $\frac{S_{2}^{2}}{S_{1}^{2}}$).
-
-\
-
-O nível de significância continua dividido ($\frac{\alpha}{2}$ na cauda direita) porque a escolha da maior razão é feita após a observação dos dados: o teste continua sendo bilateral. Usar o quantil de ordem $(1-\alpha)$ dobraria, aproximadamente, o nível de significância real do teste.
-
-
-\
-
-
-
-
-Região de rejeição da hipótese nula (Figura \@ref(fig:fig87)):
- 
- 
-\
- 
-```{r fig87,echo=FALSE,    out.width='80%', fig.align='center', fig.cap="Região de rejeição da hipótese nula pela regra prática (maior razão no numerador): a região de não rejeição da hipótese nula (região de não significância do teste) está delimitada pelo valor crítico da estatística do teste: $f_{crit}$ para o nível de significância pretendido ($\\frac{\\alpha}{2}$ na cauda direita, pois o teste continua sendo bilateral) e ($df_{1}; df_{2}$) graus de liberdade.", warning = FALSE}
-
-# Parâmetros
-prob_desejada1 = 0.975
-
-df1 = 9
-df2 = 8
-
-# Cálculo do valor crítico
-f_desejado1 = round(qf(prob_desejada1, df1, df2), 4)
-
-# Densidade no valor crítico
-d_desejada1 = df(f_desejado1, df1, df2)
-
-# Gráfico
-plot = ggplot(data.frame(x = c(0, 6)), aes(x)) +
-
-# Curva da distribuição F
-stat_function(fun = function(x) df(x, df1, df2),
-            geom = "line",
-            color = "black") +
-
-# Região de não rejeição à esquerda (Cinza)
-stat_function(fun = function(x) df(x, df1, df2),
-            geom = "area",
-            fill = "lightgray",
-            alpha = 0.5,
-            xlim = c(0, f_desejado1)) +
-# Região de rejeição à direita (Vermelha)
-stat_function(fun = function(x) df(x, df1, df2),
-            geom = "area",
-            fill = "red",
-            alpha = 0.5,
-            xlim = c(f_desejado1, 6)) +
-
-# Linhas verticais nos valores críticos
-annotate("segment", x = f_desejado1, y = 0, xend = f_desejado1, yend = d_desejada1, 
-       color = "blue", linetype = "dashed", linewidth = 0.5) +
-
-# Rótulos nos valores críticos
-annotate("text", x = f_desejado1 + 0.2, y = 0.2, label = "f crítico",
-       angle = 90, vjust = 0, hjust = 0, color = "blue", size = 4)+
-
-# Rótulos das zonas de rejeição e não rejeição
-annotate("text", x = f_desejado1 + 1, y = 0.4, label = "Zona de rejeição\n(para f calculado)", 
-       vjust = 0, hjust = 0, color = "blue", size = 3) +
-annotate("text", x = f_desejado1 - 1, y = 0.2, label = "Zona de não rejeição\n(para f calculado)", 
-       vjust = 0, hjust = 0, color = "blue", size = 3) +
-
-# Ajuste dos eixos
-scale_y_continuous(name = "Densidade") +
-scale_x_continuous(name = "Valores score (f)", limits = c(0, 6)) +  
-
-# Títulos e tema
-labs(title = "Curva da função densidade \nDistribuição F", 
-   subtitle = "P(0; f crítico)=(1-\u03b1/2) em cinza \nP(f crítico; ∞)= \u03b1/2 em vermelho (nível de significância/2)") +
-theme_bw()
-
-# Exibir gráfico
-print(plot)
-
+knitr::include_graphics("images11/fluxograma_teste_media.png")
 
 ```
 
 \
-
 
 
 ## Teste de hipóteses para as médias ($\mu_{1};\mu_{2}$) de duas  populações Normais independentes 
@@ -2310,10 +2576,11 @@ Pelo Teorema Limite Central, para tamanhos amostrais $n$ suficientemente grandes
 \
 
 
-- Variâncias populacionais conhecidas ou não conhecidas mas com amostras de grande tamanho;  
-- Variâncias populacionais desconhecidas: 
-  - Variâncias populacionais admitidas iguais; ou,  
-  - Variâncias populacionais quaisquer.
+- Populações Normais com variâncias conhecidas (estatística $Z$, distribuição exata);
+- Populações Normais com variâncias desconhecidas (estatística $T$):
+  - variâncias populacionais admitidas iguais (teste $t$ homocedástico); ou,
+  - variâncias populacionais desiguais (teste $t$-Welch heterocedástico);
+- Variâncias populacionais desconhecidas e amostras grandes ($n_{1}, n_{2} \ge 30$) (estatística $Z$, distribuição aproximada, em que a normalidade das populações não é uma suposição essencial).
 
 
 \
@@ -2374,184 +2641,7 @@ $$
 
 \
 
-### Recomendação: não utilizar um teste de variâncias para escolher entre os testes \(t\)
-
-
-\
-
-O teste \(F\) da razão de variâncias é apropriado, sob a hipótese de
-normalidade, quando o interesse científico recai sobre as próprias
-variâncias — por exemplo, na comparação da precisão de dois processos ou
-instrumentos de medida. Entretanto, não se recomenda utilizá-lo como teste
-preliminar para decidir, com base nos mesmos dados, entre o teste \(t\)
-homocedástico de Student e o teste \(t\) heterocedástico de Welch.
-
-\
-
-Essa recomendação decorre dos seguintes fatos:
-
-\
-
-- Em amostras pequenas, o teste \(F\) pode apresentar baixo poder. Portanto,
-  não rejeitar
-  \[
-  H_0:\sigma_1^2=\sigma_2^2
-  \]
-  não demonstra que as variâncias sejam iguais ou suficientemente próximas
-  para justificar o modelo homocedástico. A ausência de evidência contra
-  \(H_0\) não constitui evidência de equivalência entre as variâncias.
-
-- A distribuição nula exata do teste \(F\) depende da normalidade das
-  populações. O teste é sensível a assimetria, caudas pesadas e observações
-  extremas, de modo que uma rejeição pode refletir afastamentos da
-  normalidade, e não apenas uma diferença entre as variâncias. Quando a
-  igualdade de dispersões é a própria hipótese de interesse, os testes de
-  Levene e, especialmente, de Brown--Forsythe constituem alternativas mais
-  robustas à não normalidade.
-
-- O procedimento em duas etapas — testar inicialmente a igualdade das
-  variâncias e, em seguida, escolher entre Student e Welch conforme o
-  resultado — não garante a manutenção do nível de significância nominal
-  do teste das médias. Isso ocorre porque tanto o teste preliminar quanto o
-  teste final dependem das mesmas variâncias amostrais. Consequentemente, as
-  propriedades dos testes de Student e de Welch, estabelecidas para sua
-  aplicação incondicional, não são necessariamente preservadas depois
-  dessa seleção.
-
-\
-
-Para comparar as médias de duas amostras independentes, recomenda-se, em
-geral, empregar diretamente o teste \(t\) de Welch:
-
-\
-
-\[
-T_W=
-\frac{\bar X_1-\bar X_2}
-{\sqrt{\dfrac{S_1^2}{n_1}+\dfrac{S_2^2}{n_2}}},
-\]
-
-\
-
-com os graus de liberdade aproximados pela fórmula de
-Welch--Satterthwaite:
-
-\
-
-\[
-\nu=
-\frac{
-\left(\dfrac{S_1^2}{n_1}+\dfrac{S_2^2}{n_2}\right)^2
-}{
-\dfrac{S_1^4}{n_1^2(n_1-1)}
-+
-\dfrac{S_2^4}{n_2^2(n_2-1)}
-}.
-\]
-
-\
-
-O teste de Welch não exige a igualdade das variâncias e permanece
-adequadamente calibrado quando elas são iguais, sob normalidade ou, para
-amostras suficientemente grandes, sob as condições usuais do teorema
-central do limite. Quando a homocedasticidade é verdadeira, sua eventual
-perda de poder em relação ao teste de Student costuma ser pequena. Em
-contrapartida, quando as variâncias e os tamanhos amostrais são diferentes,
-o teste de Student pode apresentar distorções importantes no erro do tipo I.
-
-\
-
-O teste \(t\) homocedástico pode ser empregado quando a igualdade das
-variâncias estiver fundamentada por razões externas aos dados analisados,
-como o delineamento experimental, o processo de mensuração ou conhecimento
-substantivo prévio, e essa hipótese tiver sido estabelecida antes da
-análise. Delineamentos balanceados também tornam o teste de Student
-relativamente resistente a diferenças moderadas entre as variâncias, mas
-não transformam a igualdade de variâncias em uma conclusão obtida pela não
-rejeição de um teste preliminar.
-
-\
-
-Quando \(n_1=n_2=n\), as estatísticas de Student e de Welch são
-numericamente idênticas. De fato,
-
-\
-
-\[
-S_p^2
-=
-\frac{(n-1)S_1^2+(n-1)S_2^2}{2n-2}
-=
-\frac{S_1^2+S_2^2}{2},
-\]
-
-\
-
-e, portanto,
-
-\
-
-\[
-S_p^2\left(\frac1n+\frac1n\right)
-=
-\frac{S_1^2}{n}+\frac{S_2^2}{n}.
-\]
-
-\
-
-Os testes podem, contudo, produzir valores-\(p\) diferentes, pois Student
-utiliza \(2n-2\) graus de liberdade, enquanto Welch utiliza
-
-\
-
-\[
-\nu=
-(n-1)\frac{(S_1^2+S_2^2)^2}{S_1^4+S_2^4},
-\qquad
-n-1\leq \nu\leq 2n-2.
-\]
-
-\
-
-Os graus de liberdade — e, consequentemente, os valores-\(p\) — coincidem
-somente quando \(S_1^2=S_2^2\).
-
-\
-
-#### Referências
-
-\
-
-BROWN, Morton B.; FORSYTHE, Alan B. Robust tests for the equality of
-variances. *Journal of the American Statistical Association*, v. 69,
-n. 346, p. 364--367, 1974.
-doi: [10.1080/01621459.1974.10482955](https://doi.org/10.1080/01621459.1974.10482955).
-
-DELACRE, Marie; LAKENS, Daniël; LEYS, Christophe. Why psychologists
-should by default use Welch's \(t\)-test instead of Student's \(t\)-test.
-*International Review of Social Psychology*, v. 30, n. 1, p. 92--101,
-2017.
-doi: [10.5334/irsp.82](https://doi.org/10.5334/irsp.82).
-
-LEVENE, Howard. Robust tests for equality of variances. In: OLKIN,
-Ingram et al. (ed.). *Contributions to probability and statistics:
-essays in honor of Harold Hotelling*. Stanford: Stanford University
-Press, 1960. p. 278--292.
-
-WELCH, Bernard L. The generalization of ``Student's'' problem when
-several different population variances are involved. *Biometrika*,
-v. 34, n. 1--2, p. 28--35, 1947.
-doi: [10.1093/biomet/34.1-2.28](https://doi.org/10.1093/biomet/34.1-2.28).
-
-ZIMMERMAN, Donald W. A note on preliminary tests of equality of
-variances. *British Journal of Mathematical and Statistical Psychology*,
-v. 57, n. 1, p. 173--181, 2004.
-doi: [10.1348/000711004849222](https://doi.org/10.1348/000711004849222).
-
-\
-
-
-### As estruturas possíveis dos testes de hipóteses relacionados às suas médias serão:
+### As estruturas possíveis dos testes de hipóteses relacionados à diferença das médias
 
 \
 
@@ -2607,18 +2697,11 @@ $$
 
 \
 
-para
+quando as populações são Normais, quaisquer que sejam $n_{1}$ e $n_{2}$. A estatística do teste dessa estrutura geral depende do que se conhece sobre as variâncias populacionais, conforme os cenários apresentados nas seções seguintes.
 
 \
 
-- amostras Normais: $n_{1}$ e $n_{2}$ quaisquer;
-- amostras sob outras distribuições, desde que: $n_{1}$ e $n_{2} \ge 30$:  
-- ${Z}_{tab\left(\frac{\alpha }{2}\right)}$ ou ${Z}_{tab\left(\alpha \right)}$: valores da distribuição Normal padronizada para o nível de significância pretendido no teste (bilateral ou unilateral); e,  
-- $Z =   \frac{(\stackrel{-}{X}_{1} - \stackrel{-}{X}_{2})-\Delta_{0}}{\sqrt{\frac{\sigma^{2}_{1}}{n_{1}}+\frac{\sigma^{2}_{2}}{n_{2}}}} \overset{H_{0}}{\sim} \mathcal{N}(0,1)$, cujo valor calculado com as amostras é $Z_{calc}$
-
-\
-
-em que: 
+em que:
 
 \
 
@@ -2632,7 +2715,21 @@ em que:
 
 
 
-### Testes de hipóteses para as médias de duas populações Normais com variâncias conhecidas (ou não conhecidas mas o tamanho das amostras é grande: $n\ge30$: $S^{2}\approx\sigma^{2}$)
+### Testes de hipóteses para as médias de duas populações Normais com variâncias conhecidas
+
+\
+
+Populações Normais, com variâncias ($\sigma_{1}^{2}$ e $\sigma_{2}^{2}$) conhecidas e quaisquer tamanhos amostrais ($n_{1}$ e $n_{2}$):
+
+\
+
+$$
+Z =   \frac{(\stackrel{-}{X}_{1} - \stackrel{-}{X}_{2})-\Delta_{0}}{\sqrt{\frac{\sigma^{2}_{1}}{n_{1}}+\frac{\sigma^{2}_{2}}{n_{2}}}} \overset{H_{0}}{\sim} \mathcal{N}(0,1)
+$$
+
+\
+
+cujo valor calculado com as amostras é $Z_{calc}$, a ser comparado com ${Z}_{tab\left(\frac{\alpha }{2}\right)}$ ou ${Z}_{tab\left(\alpha \right)}$, valores da distribuição Normal padronizada para o nível de significância pretendido no teste (bilateral ou unilateral). Se as amostras são aleatórias e independentes, as populações têm distribuição Normal e as variâncias populacionais são conhecidas, essa distribuição é *exata*, quaisquer que sejam $n_{1}$ e $n_{2}$.
 
 \
 
@@ -3038,6 +3135,14 @@ Nenhum dos testes realizados (bilateral ou unilaterais) permitiu rejeitar a hip�
 
 \
 
+A escolha entre este teste e o da seção seguinte (teste $t$-Welch, para variâncias desiguais) depende de ser razoável admitir $\sigma_{1}^{2}=\sigma_{2}^{2}$. Essa suposição deve apoiar-se em razões externas aos dados analisados (o delineamento, o processo de mensuração ou conhecimento prévio) e ser estabelecida antes da análise. Na ausência dessas razões, recomenda-se o teste $t$-Welch, que não exige a igualdade e perde pouco poder quando ela é verdadeira.
+
+\
+
+Uma regra prática encontrada em vários livros-texto admite variâncias iguais quando a razão entre a maior e a menor variância amostral não excede cerca de 4. Ela deve ser tomada apenas como um indicativo descritivo, e não como critério de decisão: escolher o teste com base nas variâncias das mesmas amostras usadas para testar as médias compromete o nível de significância nominal. Pelo mesmo motivo, não se recomenda usar o teste $F$ da razão de variâncias como etapa preliminar para essa escolha (Seção \@ref(recomendacao-teste-t)).
+
+\
+
 
 > Probabilidade dos intervalos de confiança para os testes de hipóteses com o uso da estatística t ($T \overset{H_{0}}{\sim} t_{(n_{1} + n_{2} - 2)}$). Os valores assumidos pelas diferenças amostrais são tais que
 
@@ -3136,7 +3241,7 @@ Nas figuras \@ref(fig:fig70), \@ref(fig:fig71) e  \@ref(fig:fig72) observam-se:
 
 
 
-> Exemplo: A Secretaria de Educação de um município deseja saber se o desempenho dos alunos de duas diferentes escolas municipais na disciplina de matemática pode ser considerado igual a um nível de significância de $\alpha=0,05$ (verifique antes se as variâncias podem ser admitidas como iguais). Para tanto ministrou um mesmo teste a 10 alunos de cada uma delas e obteve as seguintes notas:  
+> Exemplo: A Secretaria de Educação de um município deseja saber se o desempenho dos alunos de duas diferentes escolas municipais na disciplina de matemática pode ser considerado igual a um nível de significância de $\alpha=0,05$ Para tanto ministrou um mesmo teste a 10 alunos de cada uma delas e obteve as seguintes notas. Admita que, *antes da coleta*, a Secretaria dispunha de razões externas a esses dados para considerar iguais as variâncias das notas nas duas escolas: as escolas pertencem à mesma rede, seguem o mesmo currículo e, em avaliações anteriores, apresentaram dispersões de notas semelhantes.  
 \
 
 
@@ -3204,96 +3309,21 @@ tex2markdown(textable)
 
 \
 
-- Teste de hipóteses para a igualdade das variâncias:
-
-$$
-\begin{cases}
-H_{0}: \frac{\sigma_{1}^{2}}{\sigma_{2}^{2}}=1 \\
-H_{1}: \frac{\sigma_{1}^{2}}{\sigma_{2}^{2}} \ne 1
-\end{cases}
-$$
-\
-
-em que a razão igual a 1 corresponde à igualdade das variâncias ($\sigma_{1}^{2}=\sigma_{2}^{2}$). Pela regra prática, a maior variância amostral ($S_{2}^{2}$) é colocada no numerador:
-
-\
-
-$$
-F=\frac{{S}_{2}^{2}}{{S}_{1}^{2}}\cdot \frac{{\sigma }_{1}^{2}}{{\sigma }_{2}^2} \overset{H_{0}}{=} \frac{{S}_{2}^{2}}{{S}_{1}^{2}} \overset{H_{0}}{\sim} F_{[(n_{2}-1), (n_{1}-1)]}, \qquad f_{calc}=2,56
-$$
-
-\
-
-e o valor crítico (o teste continua bilateral: $\frac{\alpha}{2}$ na cauda direita) é
-
-\
-
-$$
-f_{[(n_{2}-1), (n_{1}-1), (1-\frac{\alpha}{2})]} = f_{[9; 9; 0,975]} = 4,03
-$$
-
-\
-
-
-
-```{r fig88, echo=FALSE,   out.width='80%', fig.align='center', fig.cap="O valor calculado da estatística de teste ($f_{calc}=2,56$) situa-se na região não significante do teste, não permitindo a rejeição da hipótese nula de que as variâncias são iguais sob o nível de confiança estabelecido.", warning = FALSE}
-
-
-prob_desejada1=0.975
-
-df1=9
-df2=9
-
-f_desejado1=round(qf(prob_desejada1,df1, df2), 4)
-d_desejada1=df(f_desejado1,df1, df2)
-
-f_calculado=2.56
-d_calculado=df(f_calculado,df1, df2)
-
-f_test_3=ggplot(data.frame(x = c(0, 6)), aes(x)) +
-  stat_function(fun = stats::df,
-                geom = "area",
-                fill = "lightgrey",
-                xlim = c(0,f_desejado1),
-                colour="black",
-                args = list(
-                  df1 = df1,
-                  df2 = df2
-                ))+
-  stat_function(fun = stats::df,
-                geom = "area",
-                fill = "red",
-                xlim = c(f_desejado1,6),
-                colour="black",
-                args = list(
-                  df1 = df1,
-                  df2 = df2
-                ))+
-  scale_y_continuous(name="Densidade") +
-  #scale_x_continuous(name="Valores score (f)", breaks = c(f_desejado1, f_desejado2))+
-  scale_x_continuous(name="Valores score (f)")+
-  labs(title="Curva da função densidade \nDistribuição F",
-  subtitle = "P(0; 4,03)=(1-\u03b1/2) em cinza \nP(4,03; \U221e)= \u03b1/2 em vermelho (nível de significância/2=0,025)")+
-  geom_segment(aes(x = f_desejado1, y = 0, xend = f_desejado1, yend = d_desejada1), color="blue", lty=2, lwd=0.3)+
-  annotate(geom="text", x=f_desejado1+0.1, y=d_desejada1, label="f crítico=4,03", angle=90, vjust=0, hjust=0, color="blue",size=4)+
- annotate(geom="text", x=f_desejado1+0.6, y=0.1, label="Zona de rejeição\n(para f calculado)", angle=0, vjust=0, hjust=0, color="blue",size=3)+
-  annotate(geom="text", x=0.6, y=0.1, label="Zona de não rejeição\n(para f calculado)", angle=0, vjust=0, hjust=0, color="blue",size=3)+
-    geom_segment(aes(x = f_calculado, y = 0, xend = f_calculado, yend = d_calculado), color="blue", lty=2, lwd=0.3)+
-  annotate(geom="text", x=f_calculado+0.1, y=d_calculado, label="f calculado=2,56", angle=90, vjust=0, hjust=0, color="blue",size=4)+
-  theme_bw()
-
-print(f_test_3)
-
-```
-
-\
-
-O valor calculado da estatística de teste ($f_{calc}=2,56$) situa-se na região não significante do teste, não permitindo a rejeição da hipótese nula de que as variâncias sejam iguais sob o nível de confiança estabelecido. Não se pode rejeitar a hipótese de que as variâncias sejam iguais a um nível de significância de 5\% (Figura \@ref(fig:fig88)).
-
-\
-
-
  
+Como indicativo descritivo (regra prática), calcula-se a razão entre a maior e a menor variância amostral:
+
+\
+
+$$
+\frac{s_{2}^{2}}{s_{1}^{2}} = \frac{5,395^{2}}{3,366^{2}} = \frac{29,11}{11,33} \approx 2,57 \le 4,
+$$
+
+\
+
+valor compatível com a igualdade das variâncias admitida no enunciado. Essa razão apenas ilustra a coerência dos dados com a suposição: a decisão de usar o teste homocedástico foi tomada antes da análise, por razões externas aos dados (Seção \@ref(recomendacao-teste-t)).
+
+\
+
 Estrutura do teste:
 
 \
@@ -3307,7 +3337,7 @@ $$
 
 \
 
-Variâncias populacionais desconhecidas, mas que podem ser admitidas como iguais (conforme o teste F acima). As amostras são de reduzido tamanho; por isso, admite-se que as notas nas duas escolas sigam distribuições Normais, suposição necessária para o uso da estatística $T$.
+Variâncias populacionais desconhecidas, mas admitidas como iguais por razões externas aos dados (conforme o enunciado), e não pela não rejeição de um teste preliminar (Seção \@ref(recomendacao-teste-t)). O delineamento é balanceado ($n_{1}=n_{2}=10$), o que torna o teste de Student relativamente resistente a diferenças moderadas entre as variâncias. As amostras são de reduzido tamanho; por isso, admite-se que as notas nas duas escolas sigam distribuições Normais, suposição necessária para o uso da estatística $T$.
 
 \
 
@@ -3323,7 +3353,7 @@ $$
 
 
 - $\mu_{1} , \mu_{2}$ são as médias das populações em teste;  
-- $\sigma_{1}^{2}=\sigma_{2}^{2}=\sigma^{2}$ são as variâncias das populações em teste, desconhecidas e estatisticamente iguais;  
+- $\sigma_{1}^{2}=\sigma_{2}^{2}=\sigma^{2}$ são as variâncias das populações em teste, desconhecidas e admitidas iguais;  
 - $\stackrel{-}{x}_{1}=80, S_{1}^{2}= 3,366^{2}  , n_{1}=10$ são a média, a variância e o tamanho referentes à amostra 1;  
 - $\stackrel{-}{x}_{2}=84, S_{2}^{2}= 5,395^{2}  , n_{2}=10$ são a média, a variância e o tamanho referentes à amostra 2;  
 - ${t}_{tab\left(\frac{\alpha }{2};{n}_{1}+{n}_{2}-2\right)}$: o quantil associado na distribuição "t" de **Student** ao nível de significância pretendido no teste, com $({n}_{1}+{n}_{2}-2)=18$ graus de liberdade.
@@ -3590,13 +3620,13 @@ Observe que o teste unilateral à esquerda rejeitou a hipótese nula, enquanto o
 
 
 
-> Probabilidade dos intervalos de confiança para os testes de hipóteses com o uso da estatística t ($T \overset{H_{0}}{\sim} t_{\nu}$). Os valores assumidos pelas diferenças amostrais são tais que
+> Probabilidade dos intervalos de confiança para os testes de hipóteses com o uso da estatística t ($T_W \overset{H_{0}}{\sim} t_{\nu}$). Os valores assumidos pelas diferenças amostrais são tais que
 
 \
 
 
 $$
-T =  \frac{(\stackrel{-}{X}_{1} - \stackrel{-}{X}_{2})-\Delta_{0}}{  \sqrt{\frac{S_{1}^{2}}{n_{1}}+\frac{S_{2}^{2}}{n_{2}}}}  \overset{H_{0}}{\sim} t_{\nu} \quad \text{(aproximadamente)}
+T_W =  \frac{(\stackrel{-}{X}_{1} - \stackrel{-}{X}_{2})-\Delta_{0}}{  \sqrt{\frac{S_{1}^{2}}{n_{1}}+\frac{S_{2}^{2}}{n_{2}}}}  \overset{H_{0}}{\sim} t_{\nu} \quad \text{(aproximadamente)}
 $$ 
 
 
@@ -3617,15 +3647,18 @@ em que:
 \
 
 $$
-\nu=\frac{{\left(\frac{{S}_{1}^{2}}{{n}_{1}}+\frac{{S}_{2}^{2}}{{n}_{2}}\right)}^{2}}{\frac{{\left(\frac{{S}_{1}^{2}}{{n}_{1}}\right)}^{2}}{{n}_{1}-1}+\frac{{\left(\frac{{S}_{2}^{2}}{{n}_{2}}\right)}^{2}}{{n}_{2}-1}},
+\nu=\frac{{\left(\frac{{S}_{1}^{2}}{{n}_{1}}+\frac{{S}_{2}^{2}}{{n}_{2}}\right)}^{2}}{\frac{{\left(\frac{{S}_{1}^{2}}{{n}_{1}}\right)}^{2}}{{n}_{1}-1}+\frac{{\left(\frac{{S}_{2}^{2}}{{n}_{2}}\right)}^{2}}{{n}_{2}-1}}.
 $$
 
 \
 
-arredondado para *o inteiro inferior*.
+Já que $\nu$ raramente é um inteiro dois possíveis critérios são frequentemente recomendados para os graus de liberdade a serem empregado:
 
+- arredondar *para baixo, para o inteiro mais próximo* (Walpole, p. 185), ou
+- arredondar *para o inteiro mais próximo* (Morettin e Bussab, p. 371).
 
 \
+
 
 Condições: 
 
@@ -3684,7 +3717,7 @@ P( t_{calc}  \le   {t}_{tab \left(\alpha ;\nu \right)} ) & = (1-\alpha) \\
 \
 
 
-> Exemplo: a Secretaria de Educação de um município deseja saber se o desempenho dos alunos de duas diferentes escolas municipais na disciplina de matemática pode ser considerado igual a um nível de significância de $\alpha=0,05$ (verifique antes se as variâncias podem ser admitidas como iguais). Para tanto ministrou um mesmo teste a 10 alunos de cada uma delas e obteve as seguintes notas:
+> Exemplo: a Secretaria de Educação de um município deseja saber se o desempenho dos alunos de duas diferentes escolas municipais na disciplina de matemática pode ser considerado igual a um nível de significância de $\alpha=0,05$ Para tanto ministrou um mesmo teste a 10 alunos de cada uma delas e obteve as seguintes notas (não há, neste caso, informação prévia que justifique admitir variâncias iguais):
 
 \
 
@@ -3754,6 +3787,20 @@ tex2markdown(textable)
 
 \
 
+Como indicativo descritivo (regra prática), calcula-se a razão entre a maior e a menor variância amostral:
+
+\
+
+$$
+\frac{s_{1}^{2}}{s_{2}^{2}} = \frac{25,339^{2}}{5,395^{2}} = \frac{642,10}{29,11} \approx 22,06 > 4,
+$$
+
+\
+
+o que indica dispersões bastante diferentes. Essa razão é apenas descritiva: o uso do teste $t$-Welch decorre da ausência de razões externas aos dados que justifiquem admitir variâncias iguais, e não do valor calculado (Seção \@ref(recomendacao-teste-t)).
+
+\
+
 Estrutura do teste:
 
 
@@ -3777,106 +3824,16 @@ As variâncias populacionais não são conhecidas e o tamanho das amostras é re
 
 \
 
-Teste de hipóteses para a igualdade das variâncias:
+Sem razões externas aos dados para admitir variâncias iguais, emprega-se diretamente o teste $t$ de Welch, que não exige essa suposição (Seção \@ref(recomendacao-teste-t)). Não se realiza um teste $F$ preliminar. A comparação formal das variâncias, quando for de interesse por si mesma, é feita na Seção \@ref(teste-razao-variancias).
+
+
+
+> Estatística do teste: $T_W \overset{H_{0}}{\sim} t_{(\nu)}$ que não exige a igualdade das variâncias populacionais:
 
 \
 
 $$
-\begin{cases}
-		H_{0}: \frac{\sigma_{1}^{2}}{\sigma_{2}^{2}}=1 \\
-		H_{1}: \frac{\sigma_{1}^{2}}{\sigma_{2}^{2}} \ne 1
-\end{cases}
-$$
-\
-
-em que a razão igual a 1 corresponde à igualdade das variâncias ($\sigma_{1}^{2}=\sigma_{2}^{2}$). Pela regra prática, a maior variância amostral ($S_{1}^{2}$) é colocada no numerador:
-
-\
-
-
-$$
-F=\left(\frac{{S}_{1}^{2}}{{S}_{2}^{2}}\right)\cdot \left(\frac{{\sigma }_{2}^{2}}{{\sigma }_{1}^2}\right) \overset{H_{0}}{=} \left(\frac{{S}_{1}^{2}}{{S}_{2}^{2}}\right) \overset{H_{0}}{\sim} F_{[(n_{1}-1), (n_{2}-1)]}, \qquad f_{calc}=22,056
-$$
-\
-
-e o valor crítico (o teste continua bilateral: $\frac{\alpha}{2}$ na cauda direita) é
-
-\
-
-$$
-f_{[(n_{1}-1), (n_{2}-1), (1-\frac{\alpha}{2})]} = f_{[9; 9; 0,975]} = 4,03
-$$
-
-
-\
-
-
-
-```{r fig90, echo=FALSE,   out.width='80%', fig.align='center', fig.cap="O valor calculado da estatística de teste ($f_{calc}=22,056$) situa-se na região significante do teste, permitindo a rejeição da hipótese nula de que as variâncias sejam iguais sob o nível de confiança estabelecido.", warning = FALSE}
-
-
-
-prob_desejada1=0.975
-
-df1=9
-df2=9
-
-f_desejado1=round(qf(prob_desejada1,df1, df2), 4)
-d_desejada1=df(f_desejado1,df1, df2)
-
-f_calculado=22.056
-d_calculada=df(f_calculado,df1, df2)
-
-
-f_test_4=ggplot(data.frame(x = c(0, 25)), aes(x)) +
-  stat_function(fun = stats::df,
-                geom = "area",
-                fill = "lightgrey",
-                xlim = c(0,f_desejado1),
-                colour="black",
-                args = list(
-                  df1 = df1,
-                  df2 = df2
-                ))+
-  stat_function(fun = stats::df,
-                geom = "area",
-                fill = "red",
-                xlim = c(f_desejado1,25),
-                colour="black",
-                args = list(
-                  df1 = df1,
-                  df2 = df2
-                ))+
-  scale_y_continuous(name="Densidade") +
-  #scale_x_continuous(name="Valores score (f)", breaks = c(f_desejado1, f_desejado2))+
-  scale_x_continuous(name="Valores score (f)")+
-  labs(title="Curva da função densidade \nDistribuição F",
-  subtitle = "P(0; 4,03)=(1-\u03b1/2) em cinza \nP(4,03; \U221e)= \u03b1/2 em vermelho (nível de significância/2=0,025)")+
-  geom_segment(aes(x = f_desejado1, y = 0, xend = f_desejado1, yend = d_desejada1), color="blue", lty=2, lwd=0.3)+
-  annotate(geom="text", x=f_desejado1+0.1, y=d_desejada1, label="f crítico=4,03", angle=90, vjust=0, hjust=0, color="blue",size=4)+
-    geom_segment(aes(x = f_calculado, y = 0, xend = f_calculado, yend = d_calculada), color="blue", lty=2, lwd=0.3)+
-  annotate(geom="text", x=f_calculado+0.1, y=d_desejada1, label="f calculado=22,056", angle=90, vjust=0, hjust=0, color="blue",size=4)+
- annotate(geom="text", x=f_desejado1+5, y=0.1, label="Zona de rejeição\n(para f calculado)", angle=0, vjust=0, hjust=0, color="blue",size=3)+
-  annotate(geom="text", x=f_desejado1+1, y=0.4, label="Zona de não rejeição\n(para f calculado)", angle=0, vjust=0, hjust=0, color="blue",size=3)+
-  annotate("segment", x=f_desejado1+0.9, y=0.42, xend=1.6, yend=0.2, color="blue", linewidth=0.4, arrow=arrow(length=unit(0.15, "cm")))+
-  theme_bw()
-
-print(f_test_4)
-
-```
-
-\
-
-Conclusão: não se pode aceitar a hipótese de que as variâncias sejam iguais a um nível de significância de 5\% (cf. figura  \@ref(fig:fig90)).
-
-
-
-> Estatística do teste: $T \overset{H_{0}}{\sim} t_{(\nu)}$ considerando que as variâncias populacionais não podem ser, estatisticamente, admitidas como iguais:
-
-\
-
-$$
-T_{calc} =  \frac{(\stackrel{-}{X}_{1} - \stackrel{-}{X}_{2})-\Delta_{0}}  { \sqrt{\frac{S^{2}_{1}}{n_{1}}+\frac{S^{2}_{2}}{n_{2}}}} 
+T_W =  \frac{(\stackrel{-}{X}_{1} - \stackrel{-}{X}_{2})-\Delta_{0}}  { \sqrt{\frac{S^{2}_{1}}{n_{1}}+\frac{S^{2}_{2}}{n_{2}}}} 
 $$
 
 \
@@ -3901,7 +3858,7 @@ $$
 
 \
 
-aproximar o resultado para *o inteiro inferior*.
+aproximamos o resultado para *o inteiro inferior*.
 
 \
 
@@ -3910,7 +3867,7 @@ Cálculo da estatística do teste:
 
 
 $$
-T_{calc}  =  \frac{(\stackrel{-}{X}_{1} - \stackrel{-}{X}_{2})-\Delta_{0}}  { \sqrt{\frac{S^{2}_{1}}{n_{1}}+\frac{S^{2}_{2}}{n_{2}}}}=-1,599
+T_W  =  \frac{(\stackrel{-}{X}_{1} - \stackrel{-}{X}_{2})-\Delta_{0}}  { \sqrt{\frac{S^{2}_{1}}{n_{1}}+\frac{S^{2}_{2}}{n_{2}}}}=-1,599
 $$ 
 
 
@@ -4142,6 +4099,715 @@ Nenhum dos testes realizados (bilateral ou unilaterais) permitiu rejeitar a hip�
 
 \
 
+
+### Testes de hipóteses para as médias de duas populações com variâncias desconhecidas e amostras grandes ($n_{1}, n_{2} \ge 30$)
+
+\
+
+Populações com variâncias ($\sigma_{1}^{2}$ e $\sigma_{2}^{2}$) desconhecidas (estimadas pelas variâncias amostrais $S_{1}^{2}$ e $S_{2}^{2}$) e amostras independentes grandes ($n_{1}, n_{2} \ge 30$):
+
+\
+
+$$
+Z =   \frac{(\stackrel{-}{X}_{1} - \stackrel{-}{X}_{2})-\Delta_{0}}{\sqrt{\frac{S^{2}_{1}}{n_{1}}+\frac{S^{2}_{2}}{n_{2}}}} \overset{H_{0}}{\approx} \mathcal{N}(0,1)
+$$
+
+\
+
+em que:
+
+\
+
+- $\Delta_{0}$ é o valor postulado na hipótese nula para a diferença das médias populacionais, usualmente 0 (igualdade);
+- $\stackrel{-}{X}_{1}, S_{1}^{2}, n_{1}$ são a média, a variância e o tamanho referentes à amostra 1; e,
+- $\stackrel{-}{X}_{2}, S_{2}^{2}, n_{2}$ são a média, a variância e o tamanho referentes à amostra 2.
+
+\
+
+Se as amostras são aleatórias e independentes e as variâncias populacionais são finitas, então $Z \overset{H_0}{\approx} \mathcal{N}(0,1)$ para $n_{1}$ e $n_{2}$ suficientemente grandes. Essa aproximação decorre do Teorema Central do Limite e da consistência de $S_{1}^{2}$ e $S_{2}^{2}$ como estimadores de $\sigma_{1}^{2}$ e $\sigma_{2}^{2}$ (teorema de Slutsky). Nesse caso, a normalidade das populações não é uma suposição essencial, nem é necessário admitir variâncias iguais.
+
+\
+
+Trata-se de um resultado apenas *aproximado* (assintótico): distribuições populacionais assimétricas ou de caudas pesadas exigem amostras maiores, e o critério $n \ge 30$ é só uma convenção prática. As regiões de rejeição são as mesmas do caso de variâncias conhecidas, com os valores críticos da distribuição Normal padronizada.
+
+\
+
+> Exemplo: Amostras independentes das vendas diárias de uma peça forneceram, na filial A, $n_{1}=40$ dias com média de 40 unidades e desvio padrão de 5 unidades e, na filial B, $n_{2}=50$ dias com média de 30 unidades e desvio padrão de 3 unidades. A gerência só realocará o estoque se a filial A vender, em média, mais de 8 unidades por dia a mais que a filial B. Ao nível de significância $\alpha=0,05$, os dados sustentam essa realocação?
+
+\
+
+As variâncias populacionais são desconhecidas e as amostras são grandes ($n_{1}=40$ e $n_{2}=50$). A estatística do teste é:
+
+\
+
+$$
+Z_{calc} =   \frac{(\stackrel{-}{x}_{1} - \stackrel{-}{x}_{2})-\Delta_{0}}{\sqrt{\frac{s^{2}_{1}}{n_{1}}+\frac{s^{2}_{2}}{n_{2}}}}
+$$
+
+\
+
+tal que $Z \overset{H_{0}}{\approx} \mathcal{N}(0,1)$, em que:
+
+\
+
+- $\Delta_{0}=8$ é a diferença postulada na hipótese nula;
+- $\stackrel{-}{x}_{1}=40, s_{1}=5, n_{1}=40$ são a média, o desvio padrão e o tamanho da amostra 1;
+- $\stackrel{-}{x}_{2}=30, s_{2}=3, n_{2}=50$ são a média, o desvio padrão e o tamanho da amostra 2; e,
+- o nível de significância estabelecido para o teste é $\alpha=0,05$.
+
+\
+
+> O problema nos pede um teste unilateral à direita:
+
+\
+
+$$
+\begin{cases}
+	H_{0}: (\mu_{1} - \mu_{2}) \le 8 \\
+	H_{1}: (\mu_{1} - \mu_{2}) > 8 \\
+\end{cases}
+$$
+
+\
+
+\begin{align*}
+z_{calc} & = \frac{(40 - 30) - 8}{\sqrt{\frac{25}{40} + \frac{9}{50}}} \\
+z_{calc} & = \frac{2}{\sqrt{0,805}} = \frac{2}{0,8972} \\
+z_{calc} & = 2,229
+\end{align*}
+
+\
+
+Da tabela da distribuição Normal padronizada obtemos o valor crítico monocaudal: ${Z}_{tab\left(\alpha \right)}=1,645$. Como $z_{calc}=2,229 > 1,645$, rejeita-se a hipótese nula (valor-p $\approx 0,013$).
+
+\
+
+```{r fig91c, echo=FALSE, out.width='80%', fig.align='center', fig.cap="Região de rejeição da hipótese nula para o teste unilateral à direita realizado: a região de não rejeição da hipótese nula (região de não significância do teste) está delimitada pelo valor crítico da estatística do teste: $z_{crit}=1,645$. O valor calculado da estatística ($z_{calc}=2,229$) situa-se na região de rejeição, possibilitando a rejeição da hipótese nula sob aquele nível de significância", warning = FALSE}
+
+alfa=0.05
+prob_desejada=1-alfa
+z_desejado=round(qnorm(prob_desejada),4)
+d_desejada=dnorm(z_desejado, 0, 1)
+
+z_calculado=2.2291
+d_calculado=dnorm(z_calculado, 0, 1)
+
+ggplot(NULL, aes(c(-4,4))) +
+  geom_area(stat = "function",
+            fun = dnorm,
+            fill = "lightgrey",
+            xlim = c(-4, z_desejado),
+            colour="black") +
+  geom_area(stat = "function",
+            fun = dnorm,
+            fill = "red",
+            xlim = c(z_desejado,4),
+            colour="black") +
+  scale_y_continuous(name="Densidade") +
+  scale_x_continuous(name="Valores de z", breaks = c(z_desejado))  +
+  labs(title=
+         "Região crítica sob a curva da função densidade da \ndistribuição apropriada ao teste (aproximação Normal)",
+       subtitle = "P(- \U221e; 1,645)=(1-α) em cinza (nível de confiança=0,95) \nP(1,645 ; \U221e)=α em vermelho (nível de significância=0,05) ")+
+  annotate("segment", x = z_desejado, y = 0, xend = z_desejado, yend = d_desejada, color="blue", linetype="dashed", linewidth=0.3)+
+  annotate("text", x=z_desejado-0.1, y=d_desejada, label="valor crítico=1,645", angle=90, vjust=0, hjust=0, color="blue", size=3)+
+  annotate("segment", x = z_calculado, y = 0, xend = z_calculado, yend = d_calculado, color="blue", linetype="dashed", linewidth=0.3)+
+  annotate("text", x=z_calculado+0.05, y=d_calculado, label="valor da estatística do teste=2,229", angle=90, vjust=1, hjust=0, color="blue", size=3)+
+  annotate("text", x=2.6, y=0.2, label="Região de rejeição\nda hipótese nula\nprobabilidade=α", hjust=0, vjust=0, color="blue", size=3)+
+  annotate("text", x=-4, y=0.3, label="Região de não rejeição\nda hipótese nula\nprobabilidade=(1-α)", hjust=0, vjust=0, color="blue", size=3)+
+  theme_bw()
+
+```
+
+\
+
+Conclusão: Os resultados obtidos pela análise estatística de comparação das vendas diárias médias das filiais A e B nos permitem rejeitar a hipótese de que a diferença entre as médias seja no máximo de 8 unidades, a um nível de significância de 5\% (Figura \@ref(fig:fig91c)). Há evidência de que a filial A vende, em média, mais de 8 unidades por dia a mais que a filial B. Note que, por serem as amostras grandes, não foi necessário supor normalidade das vendas nem igualdade das variâncias.
+
+
+\
+
+
+
+### Fluxograma auxiliar: diferença entre médias
+
+\
+
+```{r , echo=FALSE, out.width='100%', fig.align='center', fig.cap='Fluxograma auxiliar para a escolha da estatística do teste de hipóteses para $\\mu_{1}-\\mu_{2}$.'}
+
+knitr::include_graphics("images11/fluxograma_teste_dif_medias.png")
+
+```
+
+\
+
+
+## Teste de hipóteses para a razão de duas variâncias ($\frac{\sigma_{1}^{2}}{\sigma_{2}^{2}}$) {#teste-razao-variancias}
+
+\
+
+Quando o interesse recai sobre as próprias variâncias de duas populações Normais — por exemplo, na comparação da precisão de dois processos ou instrumentos de medida, ou da homogeneidade de dois grupos — pode-se recorrer ao teste "F" de sua razão. Esse teste **não** deve ser usado como etapa preliminar para escolher entre os testes $t$ de Student e de Welch (Seção \@ref(recomendacao-teste-t)). Estrutura do teste: 
+ 
+\
+
+
+$$
+\begin{cases}
+    H_{0}: \frac{\sigma_{1}^{2}}{\sigma_{2}^{2}}=1 \\
+    H_{1}: \frac{\sigma_{1}^{2}}{\sigma_{2}^{2}} \ne 1
+\end{cases}
+$$
+\
+
+em que a razão igual a 1 corresponde à igualdade das variâncias ($\sigma_{1}^{2}=\sigma_{2}^{2}$), a fim de se testar se as variâncias podem ou não ser admitidas iguais. A estatística do teste, $F$, será dada por:
+
+\
+
+$$
+F =  \left(\frac{{S}_{1}^{2}}{{S}_{2}^{2}}\right)\cdot \left(\frac{{\sigma }_{2}^{2}}{{\sigma }_{1}^2}\right ) \overset{H_{0}}{=}\left(\frac{{S}_{1}^{2}}{{S}_{2}^{2}}\right)  \overset{H_{0}}{\sim} F_{[(n_{1} -1), (n_{2} -1)]},
+$$
+
+\
+
+sendo $f_{calc}$ o valor de $F$ calculado com as amostras e lembrando que a pressuposição da igualdade estabelecida na hipótese nula ($H_{0}$) leva a $\left(\frac{{\sigma }_{1}^{2}}{{\sigma}_{2}^2}\right)=1$.
+
+\
+
+
+A Hipótese nula será rejeitada se:
+
+\
+$$
+f_{calc} \ge f_{[(n_{1} -1), (n_{2} -1), (1-\frac{\alpha}{2})]} 
+$$
+
+\
+
+ou
+
+\
+
+$$
+f_{calc} \le f_{[(n_{1} -1), (n_{2} -1), (\frac{\alpha}{2})]}
+$$
+
+\
+
+em que $f_{[(n_{1} -1), (n_{2} -1), (\frac{\alpha}{2})]}$ e $f_{[(n_{1} -1), (n_{2} -1), (1-\frac{\alpha}{2})]}$ são os quantis de ordem $\frac{\alpha}{2}$ e $(1-\frac{\alpha}{2})$, respectivamente os valores limite pelo lado esquerdo e pelo lado direito da curva da função densidade da Distribuição "F" (Ronald Fisher e George Waddel Snedecor) com graus de liberdade: $(n_{1}-1)$ são os graus de liberdade (GL) no numerador e $(n_{2}-1)$ são os graus de liberdade (GL) no denominador (em concordância com a razão adotada: $\frac{S_{1}^{2}}{S_{2}^{2}}$).
+
+
+\
+
+
+Como as tabelas costumam mostrar apenas $f_{[(n_{1} -1), (n_{2} -1), ( 1-\frac{\alpha}{2})]}$ (o valor limite superior do intervalo), para a determinação do valor limite inferior ($f_{[(n_{1} -1), (n_{2} -1), (\frac{\alpha}{2})]}$) torna-se interessante relembrar a propriedade:
+
+\
+
+$$
+{f}_{[({n}_{1}-1),({n}_{2}-1), (\frac{\alpha}{2})]} = \frac{1}{ {f}_{[({n}_{2}-1),({n}_{1}-1), (1-\frac{\alpha}{2})]}  }.
+$$
+\
+
+Considere o exemplo:
+
+\
+
+-vamos fazer o teste de hipóteses bilateral (pois estamos testando se são iguais ou não) a um nível de significância $\alpha=0,05$ (assim, teremos $\frac{\alpha}{2}=0,025$ à esquerda e $\frac{\alpha}{2}=0,025$ à direita);  
+-admitamos que a razão das variâncias amostrais seja feita na ordem $\frac{S_{1}^{2}}{S_{2}^{2}}$ e que as mesmas tenham sido calculadas a partir das amostras $n_{1}=10$ e $n_{2}=9$;  
+-assim, os graus de liberdade do numerador são: $GL_{numerador}=9$ e $GL_{denominador}=8$;  
+-na tabela para $\alpha=0,025$, temos o valor de 4,357;  
+-esse é o valor $f_{[9; 8; 0,975]}$ (o limite superior da região de não rejeição);
+-para achar o valor ${f}_{[9; 8; 0,025]}$ (o limite inferior da região de não rejeição) tomemos o valor de $f_{[8; 9; 0,975]}=4,102$ e o seu inverso será ${f}_{[9; 8; 0,025]}=\frac{1}{4,102}=0,243$.
+
+\
+
+Regiões de rejeição da hipótese nula (Figura \@ref(fig:fig86)):
+ 
+\
+ 
+ 
+```{r fig86,  echo=FALSE,  out.width='80%', fig.align='center', fig.cap='Regiões de rejeição da hipótese nula para o teste bilateral realizado: a região de não rejeição da hipótese nula (região de não significância do teste) está delimitada pelos valores críticos da estatística do teste: $f_{crit1}$ e $f_{crit2}$ para o nível de significância pretendido ($\\alpha$ dividido em ambas as caudas) e ($df_{1}; df_{2}$) graus de liberdade. A curva não é simétrica e assim, os valores críticos são diferentes', warning = FALSE}
+
+
+# Parâmetros
+prob_desejada1 = 0.025
+prob_desejada2 = 0.975
+
+df1 = 9
+df2 = 8  
+
+# Cálculo dos valores críticos
+f_desejado1 = round(qf(prob_desejada1, df1, df2), 4)
+f_desejado2 = round(qf(prob_desejada2, df1, df2), 4)
+
+# Densidades nos valores críticos
+d_desejada1 = df(f_desejado1, df1, df2)
+d_desejada2 = df(f_desejado2, df1, df2)
+
+# Gráfico
+plot = ggplot(data.frame(x = c(0, 6)), aes(x)) +
+  
+  # Curva da distribuição F
+  stat_function(fun = function(x) df(x, df1, df2),
+                geom = "line",
+                color = "black") +
+  
+  # Região de rejeição à esquerda (Vermelha)
+  stat_function(fun = function(x) df(x, df1, df2),
+                geom = "area",
+                fill = "red",
+                alpha = 0.5,
+                xlim = c(0, f_desejado1)) +
+  
+  # Região de não rejeição (Cinza)
+  stat_function(fun = function(x) df(x, df1, df2),
+                geom = "area",
+                fill = "lightgrey",
+                alpha = 0.5,
+                xlim = c(f_desejado1, f_desejado2)) +
+  
+  # Região de rejeição à direita (Vermelha)
+  stat_function(fun = function(x) df(x, df1, df2),
+                geom = "area",
+                fill = "red",
+                alpha = 0.5,
+                xlim = c(f_desejado2, 6)) +
+  
+  # Linhas verticais nos valores críticos
+  annotate("segment", x = f_desejado1, y = 0, xend = f_desejado1, yend = d_desejada1, 
+           color = "blue", linetype = "dashed", linewidth = 0.5) +
+  
+  annotate("segment", x = f_desejado2, y = 0, xend = f_desejado2, yend = d_desejada2, 
+           color = "blue", linetype = "dashed", linewidth = 0.5) +
+  
+  # Rótulos nos valores críticos
+  annotate("text", x = f_desejado1 + 0.2, y = 0.2, label = "f crítico 1", 
+           angle = 90, vjust = 0, hjust = 0, color = "blue", size = 4) +
+  
+  annotate("text", x = f_desejado2 - 0.2, y = 0.2, label = "f crítico 2", 
+           angle = 90, vjust = 0, hjust = 0, color = "blue", size = 4) +
+  
+  # Rótulos das zonas de rejeição e não rejeição
+  annotate("text", x = f_desejado1 + 1, y = 0.4, label = "Zona de não rejeição\n(para f calculado)", 
+           vjust = 0, hjust = 0, color = "blue", size = 3) +
+  
+  annotate("text", x = f_desejado2 + 1, y = 0.2, label = "Zona de rejeição\n(para f calculado)", 
+           vjust = 0, hjust = 0, color = "blue", size = 3) +
+  
+  annotate("text", x = f_desejado1 + 0.4, y = 0.05, label = "Zona de rejeição\n(para f calculado)",
+           vjust = 0, hjust = 0, color = "blue", size = 3) +
+
+  annotate("segment", x = f_desejado1 + 0.38, y = 0.07, xend = f_desejado1 - 0.06, yend = 0.04,
+           color = "blue", linewidth = 0.4, arrow = arrow(length = unit(0.15, "cm"))) +
+  
+  # Ajuste dos eixos
+  scale_y_continuous(name = "Densidade") +
+  scale_x_continuous(name = "Valores score (f)", limits = c(0, 6)) +  
+  
+  # Títulos e tema
+  labs(title = "Curva da função densidade \nDistribuição F", 
+       subtitle = "P(f crítico 1, f crítico 2)=(1-\u03b1) em cinza (nível de confiança) \nP(0; f crítico 1)= P(f crítico 2; ∞)= \u03b1/2 em vermelho (nível de significância/2)") +
+  theme_bw()
+
+# Exibir gráfico
+print(plot)
+
+
+
+
+```
+\
+
+
+
+
+Uma regra prática permite reverter o teste bilateral em um teste unilateral à direita se tomarmos o maior valor ($f_{calc}$ maior que 1, portanto) de $f_{calc}$ dentre as possíveis razões: 
+
+\
+
+$$
+F =  \left(\frac{{S}_{1}^{2}}{{S}_{2}^{2}}\right)\cdot \left(\frac{{\sigma }_{2}^{2}}{{\sigma }_{1}^2}\right ) \overset{H_{0}}{=}\left(\frac{{S}_{1}^{2}}{{S}_{2}^{2}}\right)  \overset{H_{0}}{\sim} F_{[(n_{1} -1), (n_{2} -1)]}
+$$
+
+ou
+
+$$
+F =  \left(\frac{{S}_{2}^{2}}{{S}_{1}^{2}}\right)\cdot \left(\frac{{\sigma }_{1}^{2}}{{\sigma }_{2}^2}\right ) \overset{H_{0}}{=}\left(\frac{{S}_{2}^{2}}{{S}_{1}^{2}}\right)  \overset{H_{0}}{\sim} F_{[(n_{2} -1), (n_{1} -1)]}
+$$
+
+\
+
+A hipótese nula será rejeitada se:
+
+\
+
+$$
+f_{calc} \ge f_{[(n_{1} -1), (n_{2} -1), (1-\frac{\alpha}{2})]} \quad \text{ou} \quad f_{calc} \ge f_{[(n_{2} -1), (n_{1} -1), (1-\frac{\alpha}{2})]},
+$$
+
+\
+
+em que:
+
+\
+
+- $f_{[(n_{1} -1), (n_{2} -1), (1-\frac{\alpha}{2})]}$ é o quantil de ordem $(1-\frac{\alpha}{2})$ da Distribuição "F" (Ronald Fisher e George Waddel Snedecor) com graus de liberdade $(n_{1}-1)$ no numerador e $(n_{2}-1)$ no denominador (em concordância com a razão utilizada: $\frac{S_{1}^{2}}{S_{2}^{2}}$); ou,
+- $f_{[(n_{2} -1), (n_{1} -1), (1-\frac{\alpha}{2})]}$ é o quantil de ordem $(1-\frac{\alpha}{2})$ da Distribuição "F" com graus de liberdade $(n_{2}-1)$ no numerador e $(n_{1}-1)$ no denominador (em concordância com a razão utilizada: $\frac{S_{2}^{2}}{S_{1}^{2}}$).
+
+\
+
+O nível de significância continua dividido ($\frac{\alpha}{2}$ na cauda direita) porque a escolha da maior razão é feita após a observação dos dados: o teste continua sendo bilateral. Usar o quantil de ordem $(1-\alpha)$ dobraria, aproximadamente, o nível de significância real do teste.
+
+
+\
+
+
+
+
+Região de rejeição da hipótese nula (Figura \@ref(fig:fig87)):
+ 
+ 
+\
+ 
+```{r fig87,echo=FALSE,    out.width='80%', fig.align='center', fig.cap="Região de rejeição da hipótese nula pela regra prática (maior razão no numerador): a região de não rejeição da hipótese nula (região de não significância do teste) está delimitada pelo valor crítico da estatística do teste: $f_{crit}$ para o nível de significância pretendido ($\\frac{\\alpha}{2}$ na cauda direita, pois o teste continua sendo bilateral) e ($df_{1}; df_{2}$) graus de liberdade.", warning = FALSE}
+
+# Parâmetros
+prob_desejada1 = 0.975
+
+df1 = 9
+df2 = 8
+
+# Cálculo do valor crítico
+f_desejado1 = round(qf(prob_desejada1, df1, df2), 4)
+
+# Densidade no valor crítico
+d_desejada1 = df(f_desejado1, df1, df2)
+
+# Gráfico
+plot = ggplot(data.frame(x = c(0, 6)), aes(x)) +
+
+# Curva da distribuição F
+stat_function(fun = function(x) df(x, df1, df2),
+            geom = "line",
+            color = "black") +
+
+# Região de não rejeição à esquerda (Cinza)
+stat_function(fun = function(x) df(x, df1, df2),
+            geom = "area",
+            fill = "lightgray",
+            alpha = 0.5,
+            xlim = c(0, f_desejado1)) +
+# Região de rejeição à direita (Vermelha)
+stat_function(fun = function(x) df(x, df1, df2),
+            geom = "area",
+            fill = "red",
+            alpha = 0.5,
+            xlim = c(f_desejado1, 6)) +
+
+# Linhas verticais nos valores críticos
+annotate("segment", x = f_desejado1, y = 0, xend = f_desejado1, yend = d_desejada1, 
+       color = "blue", linetype = "dashed", linewidth = 0.5) +
+
+# Rótulos nos valores críticos
+annotate("text", x = f_desejado1 + 0.2, y = 0.2, label = "f crítico",
+       angle = 90, vjust = 0, hjust = 0, color = "blue", size = 4)+
+
+# Rótulos das zonas de rejeição e não rejeição
+annotate("text", x = f_desejado1 + 1, y = 0.4, label = "Zona de rejeição\n(para f calculado)", 
+       vjust = 0, hjust = 0, color = "blue", size = 3) +
+annotate("text", x = f_desejado1 - 1, y = 0.2, label = "Zona de não rejeição\n(para f calculado)", 
+       vjust = 0, hjust = 0, color = "blue", size = 3) +
+
+# Ajuste dos eixos
+scale_y_continuous(name = "Densidade") +
+scale_x_continuous(name = "Valores score (f)", limits = c(0, 6)) +  
+
+# Títulos e tema
+labs(title = "Curva da função densidade \nDistribuição F", 
+   subtitle = "P(0; f crítico)=(1-\u03b1/2) em cinza \nP(f crítico; ∞)= \u03b1/2 em vermelho (nível de significância/2)") +
+theme_bw()
+
+# Exibir gráfico
+print(plot)
+
+
+```
+
+\
+
+
+> Exemplo: Com os dados de notas de matemática do exemplo do teste $t$-Welch, a Secretaria de Educação deseja saber, a um nível de significância de $\alpha=0,05$, se a *dispersão* das notas difere entre as duas escolas, isto é, se uma delas tem desempenho menos homogêneo que a outra. Aqui a igualdade das variâncias é a própria hipótese de interesse, e não um passo preliminar para a comparação das médias. Admite-se que as notas nas duas escolas sigam distribuições Normais, suposição necessária para a validade do teste $F$.
+
+\
+
+Teste de hipóteses para a igualdade das variâncias:
+
+\
+
+$$
+\begin{cases}
+		H_{0}: \frac{\sigma_{1}^{2}}{\sigma_{2}^{2}}=1 \\
+		H_{1}: \frac{\sigma_{1}^{2}}{\sigma_{2}^{2}} \ne 1
+\end{cases}
+$$
+\
+
+em que a razão igual a 1 corresponde à igualdade das variâncias ($\sigma_{1}^{2}=\sigma_{2}^{2}$). Pela regra prática, a maior variância amostral ($S_{1}^{2}$) é colocada no numerador:
+
+\
+
+
+$$
+F=\left(\frac{{S}_{1}^{2}}{{S}_{2}^{2}}\right)\cdot \left(\frac{{\sigma }_{2}^{2}}{{\sigma }_{1}^2}\right) \overset{H_{0}}{=} \left(\frac{{S}_{1}^{2}}{{S}_{2}^{2}}\right) \overset{H_{0}}{\sim} F_{[(n_{1}-1), (n_{2}-1)]}, \qquad f_{calc}=22,056
+$$
+\
+
+e o valor crítico (o teste continua bilateral: $\frac{\alpha}{2}$ na cauda direita) é
+
+\
+
+$$
+f_{[(n_{1}-1), (n_{2}-1), (1-\frac{\alpha}{2})]} = f_{[9; 9; 0,975]} = 4,03
+$$
+
+
+\
+
+
+
+```{r fig90, echo=FALSE,   out.width='80%', fig.align='center', fig.cap="O valor calculado da estatística de teste ($f_{calc}=22,056$) situa-se na região significante do teste, permitindo a rejeição da hipótese nula de que as variâncias sejam iguais sob o nível de confiança estabelecido.", warning = FALSE}
+
+
+
+prob_desejada1=0.975
+
+df1=9
+df2=9
+
+f_desejado1=round(qf(prob_desejada1,df1, df2), 4)
+d_desejada1=df(f_desejado1,df1, df2)
+
+f_calculado=22.056
+d_calculada=df(f_calculado,df1, df2)
+
+
+f_test_4=ggplot(data.frame(x = c(0, 25)), aes(x)) +
+  stat_function(fun = stats::df,
+                geom = "area",
+                fill = "lightgrey",
+                xlim = c(0,f_desejado1),
+                colour="black",
+                args = list(
+                  df1 = df1,
+                  df2 = df2
+                ))+
+  stat_function(fun = stats::df,
+                geom = "area",
+                fill = "red",
+                xlim = c(f_desejado1,25),
+                colour="black",
+                args = list(
+                  df1 = df1,
+                  df2 = df2
+                ))+
+  scale_y_continuous(name="Densidade") +
+  #scale_x_continuous(name="Valores score (f)", breaks = c(f_desejado1, f_desejado2))+
+  scale_x_continuous(name="Valores score (f)")+
+  labs(title="Curva da função densidade \nDistribuição F",
+  subtitle = "P(0; 4,03)=(1-\u03b1/2) em cinza \nP(4,03; \U221e)= \u03b1/2 em vermelho (nível de significância/2=0,025)")+
+  geom_segment(aes(x = f_desejado1, y = 0, xend = f_desejado1, yend = d_desejada1), color="blue", lty=2, lwd=0.3)+
+  annotate(geom="text", x=f_desejado1+0.1, y=d_desejada1, label="f crítico=4,03", angle=90, vjust=0, hjust=0, color="blue",size=4)+
+    geom_segment(aes(x = f_calculado, y = 0, xend = f_calculado, yend = d_calculada), color="blue", lty=2, lwd=0.3)+
+  annotate(geom="text", x=f_calculado+0.1, y=d_desejada1, label="f calculado=22,056", angle=90, vjust=0, hjust=0, color="blue",size=4)+
+ annotate(geom="text", x=f_desejado1+5, y=0.1, label="Zona de rejeição\n(para f calculado)", angle=0, vjust=0, hjust=0, color="blue",size=3)+
+  annotate(geom="text", x=f_desejado1+1, y=0.4, label="Zona de não rejeição\n(para f calculado)", angle=0, vjust=0, hjust=0, color="blue",size=3)+
+  annotate("segment", x=f_desejado1+0.9, y=0.42, xend=1.6, yend=0.2, color="blue", linewidth=0.4, arrow=arrow(length=unit(0.15, "cm")))+
+  theme_bw()
+
+print(f_test_4)
+
+```
+
+\
+
+Conclusão: rejeita-se a hipótese de que as variâncias sejam iguais a um nível de significância de 5\% (cf. figura  \@ref(fig:fig90)): há evidência de que as notas da escola 1 são mais dispersas (menos homogêneas) que as da escola 2.
+
+\
+
+
+### Recomendação: não utilizar um teste de variâncias para escolher entre os testes \(t\) {#recomendacao-teste-t}
+
+
+\
+
+O teste \(F\) da razão de variâncias é apropriado, sob a hipótese de
+normalidade, quando o interesse científico recai sobre as próprias
+variâncias — por exemplo, na comparação da precisão de dois processos ou
+instrumentos de medida. Entretanto, não se recomenda utilizá-lo como teste
+preliminar para decidir, com base nos mesmos dados, entre o teste \(t\)
+homocedástico de Student e o teste \(t\) heterocedástico de Welch.
+
+\
+
+Essa recomendação decorre dos seguintes fatos:
+
+\
+
+- Em amostras pequenas, o teste \(F\) pode apresentar baixo poder. Portanto,
+  não rejeitar
+  \[
+  H_0:\sigma_1^2=\sigma_2^2
+  \]
+  não demonstra que as variâncias sejam iguais ou suficientemente próximas
+  para justificar o modelo homocedástico. A ausência de evidência contra
+  \(H_0\) não constitui evidência de equivalência entre as variâncias.
+
+- A distribuição nula exata do teste \(F\) depende da normalidade das
+  populações. O teste é sensível a assimetria, caudas pesadas e observações
+  extremas, de modo que uma rejeição pode refletir afastamentos da
+  normalidade, e não apenas uma diferença entre as variâncias. Quando a
+  igualdade de dispersões é a própria hipótese de interesse, os testes de
+  Levene e, especialmente, de Brown--Forsythe constituem alternativas mais
+  robustas à não normalidade.
+
+- O procedimento em duas etapas — testar inicialmente a igualdade das
+  variâncias e, em seguida, escolher entre Student e Welch conforme o
+  resultado — não garante a manutenção do nível de significância nominal
+  do teste das médias. Isso ocorre porque tanto o teste preliminar quanto o
+  teste final dependem das mesmas variâncias amostrais. Consequentemente, as
+  propriedades dos testes de Student e de Welch, estabelecidas para sua
+  aplicação incondicional, não são necessariamente preservadas depois
+  dessa seleção.
+
+\
+
+Para comparar as médias de duas amostras independentes, recomenda-se, em
+geral, empregar diretamente o teste \(t\) de Welch:
+
+\
+
+\[
+T_W=
+\frac{\bar X_1-\bar X_2}
+{\sqrt{\dfrac{S_1^2}{n_1}+\dfrac{S_2^2}{n_2}}},
+\]
+
+\
+
+com os graus de liberdade aproximados pela fórmula de
+Welch--Satterthwaite:
+
+\
+
+\[
+\nu=
+\frac{
+\left(\dfrac{S_1^2}{n_1}+\dfrac{S_2^2}{n_2}\right)^2
+}{
+\dfrac{S_1^4}{n_1^2(n_1-1)}
++
+\dfrac{S_2^4}{n_2^2(n_2-1)}
+}.
+\]
+
+\
+
+O teste de Welch não exige a igualdade das variâncias e permanece
+adequadamente calibrado quando elas são iguais, sob normalidade ou, para
+amostras suficientemente grandes, sob as condições usuais do teorema
+central do limite. Quando a homocedasticidade é verdadeira, sua eventual
+perda de poder em relação ao teste de Student costuma ser pequena. Em
+contrapartida, quando as variâncias e os tamanhos amostrais são diferentes,
+o teste de Student pode apresentar distorções importantes no erro do tipo I.
+
+\
+
+O teste \(t\) homocedástico pode ser empregado quando a igualdade das
+variâncias estiver fundamentada por razões externas aos dados analisados,
+como o delineamento experimental, o processo de mensuração ou conhecimento
+substantivo prévio, e essa hipótese tiver sido estabelecida antes da
+análise. Delineamentos balanceados também tornam o teste de Student
+relativamente resistente a diferenças moderadas entre as variâncias, mas
+não transformam a igualdade de variâncias em uma conclusão obtida pela não
+rejeição de um teste preliminar.
+
+\
+
+Quando \(n_1=n_2=n\), as estatísticas de Student e de Welch são
+numericamente idênticas. De fato,
+
+\
+
+\[
+S_p^2
+=
+\frac{(n-1)S_1^2+(n-1)S_2^2}{2n-2}
+=
+\frac{S_1^2+S_2^2}{2},
+\]
+
+\
+
+e, portanto,
+
+\
+
+\[
+S_p^2\left(\frac1n+\frac1n\right)
+=
+\frac{S_1^2}{n}+\frac{S_2^2}{n}.
+\]
+
+\
+
+Os testes podem, contudo, produzir valores-\(p\) diferentes, pois Student
+utiliza \(2n-2\) graus de liberdade, enquanto Welch utiliza
+
+\
+
+\[
+\nu=
+(n-1)\frac{(S_1^2+S_2^2)^2}{S_1^4+S_2^4},
+\qquad
+n-1\leq \nu\leq 2n-2.
+\]
+
+\
+
+Os graus de liberdade — e, consequentemente, os valores-\(p\) — coincidem
+somente quando \(S_1^2=S_2^2\).
+
+\
+
+#### Referências
+
+\
+
+BROWN, Morton B.; FORSYTHE, Alan B. Robust tests for the equality of
+variances. *Journal of the American Statistical Association*, v. 69,
+n. 346, p. 364--367, 1974.
+doi: [10.1080/01621459.1974.10482955](https://doi.org/10.1080/01621459.1974.10482955).
+
+DELACRE, Marie; LAKENS, Daniël; LEYS, Christophe. Why psychologists
+should by default use Welch's \(t\)-test instead of Student's \(t\)-test.
+*International Review of Social Psychology*, v. 30, n. 1, p. 92--101,
+2017.
+doi: [10.5334/irsp.82](https://doi.org/10.5334/irsp.82).
+
+LEVENE, Howard. Robust tests for equality of variances. In: OLKIN,
+Ingram et al. (ed.). *Contributions to probability and statistics:
+essays in honor of Harold Hotelling*. Stanford: Stanford University
+Press, 1960. p. 278--292.
+
+WELCH, Bernard L. The generalization of ``Student's'' problem when
+several different population variances are involved. *Biometrika*,
+v. 34, n. 1--2, p. 28--35, 1947.
+doi: [10.1093/biomet/34.1-2.28](https://doi.org/10.1093/biomet/34.1-2.28).
+
+ZIMMERMAN, Donald W. A note on preliminary tests of equality of
+variances. *British Journal of Mathematical and Statistical Psychology*,
+v. 57, n. 1, p. 173--181, 2004.
+doi: [10.1348/000711004849222](https://doi.org/10.1348/000711004849222).
+
+\
 
 
 ## Teste de hipóteses para uma proporção $\Pi$ de uma população binomial
@@ -4390,7 +5056,7 @@ ggplot(NULL, aes(c(-5,5))) +
 
 \
 
-Conclusão: Os resultados obtidos na análise estatística realizada nos permitem rejeitar a hipótese de que a proporção de poços com água salobra é de 40\% sob um nível de confiança de 97\%. A proporção de poços com água  salobra no Nordeste é **diferente** de 40\% (Figura \@ref(fig:fig90)).    
+Conclusão: Os resultados obtidos na análise estatística realizada nos permitem rejeitar a hipótese de que a proporção de poços com água salobra é de 40\% sob um nível de confiança de 97\%. A proporção de poços com água  salobra no Nordeste é **diferente** de 40\% (Figura \@ref(fig:fig92)).    
 
 \
 
@@ -4475,7 +5141,7 @@ annotate(geom="text", x=z_desejado+1, y=0.2, label="Região de não rejeição d
 \
 
 
-Conclusão: Os resultados obtidos na análise estatística realizada nos permitem rejeitar a hipótese de que a proporção de poços com água salobra é de 40\% sob um nível de confiança de 97\%. A proporção de poços com água  salobra no Nordeste é **menor que** de 40\% (Figura \@ref(fig:fig91).    
+Conclusão: Os resultados obtidos na análise estatística realizada nos permitem rejeitar a hipótese de que a proporção de poços com água salobra é de 40\% sob um nível de confiança de 97\%. A proporção de poços com água  salobra no Nordeste é **menor que** de 40\% (Figura \@ref(fig:fig93).    
 
 \
 
@@ -4548,7 +5214,7 @@ annotate(geom="text", x=z_desejado-2.5, y=0.2, label="Região de não rejeição
 
 \
 
-Conclusão: Os resultados obtidos na análise estatística realizada não nos permitem rejeitar a hipótese de que a proporção de poços com água salobra seja menor ou igual a 40\% sob um nível de confiança de 97\%.  (cf. Figura \@ref(fig:fig92)).  
+Conclusão: Os resultados obtidos na análise estatística realizada não nos permitem rejeitar a hipótese de que a proporção de poços com água salobra seja menor ou igual a 40\% sob um nível de confiança de 97\%.  (cf. Figura \@ref(fig:fig94)).  
 
 \
 
@@ -5152,7 +5818,7 @@ ggplot(data.frame(x = c(0, 50)), aes(x)) +
 \
 
 
->Conclusão: face aos dados trazidos à análise rejeitamos a proposição de que a preferência por um determinado candidato não esteja de algum modo associada ao bairro pesquisado sob um nível de significância de 5\% (a probabilidade de cometimento de um erro tipo I). Há alguma associação entre a  preferência por um ou outro candidato e os bairros (Figura \@ref(fig:fig96)).
+> Conclusão: face aos dados trazidos à análise rejeitamos a proposição de que a preferência por um determinado candidato não esteja de algum modo associada ao bairro pesquisado sob um nível de significância de 5\% (a probabilidade de cometimento de um erro tipo I). Há alguma associação entre a  preferência por um ou outro candidato e os bairros (Figura \@ref(fig:fig96)).
  
 
 \
@@ -5427,7 +6093,7 @@ ggplot(data.frame(x = c(0, 55)), aes(x)) +
 \
 
 
->Conclusão: Os dados analisados nos permitem afirmar, sob um nível de significância de 5\% que não há independência entre o hábito de fumar da mãe durante a gravidez e a incidência de baixo peso ao nascer em recém-nascidos. Ou seja, existe associação estatisticamente significativa entre essas duas variáveis.
+> Conclusão: Os dados analisados nos permitem afirmar, sob um nível de significância de 5\% que não há independência entre o hábito de fumar da mãe durante a gravidez e a incidência de baixo peso ao nascer em recém-nascidos. Ou seja, existe associação estatisticamente significativa entre essas duas variáveis.
 
 \
 
@@ -6422,18 +7088,157 @@ O resultado do teste de hipóteses realizado com as amostras trazidas à anális
 
 \
 
-
-## Fluxograma auxiliar para escolha da estatística do teste de hipóteses
-
-
-
-```{r , echo=FALSE, out.width='80%', fig.align='center', fig.cap='Fluxograma auxiliar para escolha da estatística do teste de hipóteses'}
-
-
-knitr::include_graphics("images11/esquema_teste_hipoteses.png")
-```
+## Qual erro é o pior? 
 
 \
+
+É comum ler que o erro do tipo I é o mais grave e que, por isso, sua probabilidade é a que se fixa *a priori*. A justificativa, porém, não está na natureza do erro, mas na forma como as hipóteses são construídas. 
+
+\
+
+Neyman (1950, p. 261) observa que, **salvo raras exceções, os dois tipos de erro têm importâncias diferentes** e que essa diferença deve ser considerada na escolha do teste. Ele define o erro de primeira espécie (erro do tipo I) como aquele que se considera mais importante evitar e estabelece que a hipótese testada seja formulada de modo que rejeitá-la, quando verdadeira, corresponda justamente a esse erro (Neyman, 1950, p. 263-264). 
+
+\
+
+Como, para um tamanho amostral fixo, não é possível controlar simultaneamente as probabilidades dos dois erros, a prática é limitar a do erro do tipo I e, sujeita a essa restrição, minimizar a do erro do tipo II (Lehmann, 1959, p. 61). O erro do tipo I é, portanto, o mais grave *por construção*: a formulação de $H_{0}$ coloca o erro mais temido sob o controle direto do pesquisador.
+
+\
+
+A importância relativa dos erros, contudo, é um julgamento que depende das consequências de cada decisão no problema em estudo e que, segundo Neyman (1950, p. 263), está fora do âmbito da teoria estatística. 
+
+\
+
+Quando $H_{0}$ é formulada por conveniência, sem essa ponderação, o erro de consequências mais graves pode ser o do tipo II. Nesses casos, o próprio valor de $\alpha$ deve ser escolhido levando em conta o poder do teste: Lehmann (1959, p. 61) observa que, se o poder for baixo, podem-se adotar níveis de significância bem maiores que os usuais, como 0,10 ou 0,20, o que reduz a probabilidade do erro do tipo II.
+
+\
+
+
+> Exemplo 1: julgamento.** Considere $H_{0}$: o réu é inocente.
+
+\
+
+- O cometimento de um *erro do tipo I* (rejeitar uma $H_{0}$ verdadeira) tem como consequência a condenação de um inocente.
+- O cometimento de um *erro do tipo II* (não rejeitar uma $H_{0}$ falsa) tem como consequência a absolvição de um culpado.
+
+\
+
+Os sistemas jurídicos, em geral, consideram o *erro do tipo I* mais grave (*in dubio pro reo*) e, por isso, exigem evidência forte para condenar; em termos estatísticos, adota-se um $\alpha$ pequeno.
+
+\
+
+> Exemplo 2: diagnóstico de uma doença grave.** Considere $H_{0}$: o paciente não tem a doença.
+
+\
+
+- O cometimento de um *erro do tipo I* (rejeitar uma $H_0$ verdadeira) tem como consequência tratar um paciente saudável, impondo-lhe custos desnecessários e a uma eventual exposição a efeitos colaterais sérios (a depender da enfermidade).
+- O cometimento de um *erro do tipo II* (não rejeitar uma $H_0$ falsa) tem como consequência deixar de tratar um paciente doente o que leva ao agravamento de sua condição e, eventualmente, a óbito.
+
+\
+
+Aqui o *erro do tipo II* é o mais grave. Por isso, testes de triagem costumam aceitar um $\alpha$ maior (mais falsos positivos, que serão depois descartados por exames confirmatórios) para reduzir $\beta$.
+
+\
+
+Os dois exemplos mostram por que o pesquisador fixa $\alpha$, a única probabilidade de erro que ele controla diretamente: sempre que possível, $H_{0}$ é formulada de modo que o erro do tipo I seja o de consequências mais graves. Quando isso não ocorre, como no diagnóstico, o próprio valor de $\alpha$ deve ser escolhido considerando o custo do erro do tipo II.
+
+\
+
+Recomenda-se, portanto, ao se usar dados para testar uma hipótese, avaliar com cuidado as consequências de cada tipo de erro. Vários autores sugerem detalhá-las em uma tabela como a abaixo.
+
+\
+
+
+```{=latex }
+\begin{table}[h]
+\centering
+\caption{{\small Consequências da tomada de decisão face aos erros envolvidos}}
+\begin{tabular}{p{5cm}p{5cm}p{5cm}}
+\hline
+\rowcolor{lightgray} $H_{0}$ explicada & Erro tipo I: rejeitar $H_{0}$ quando verdadeira & Erro tipo II: não rejeitar $H_{0}$ quando falsa \\
+\hline
+O medicamento ``A`` não alivia a Condição ``B`` & O medicamento ``A`` não alivia a Condição ``B``, mas não é eliminado como opção de tratamento & O medicamento ``A`` alivia a condição ``B``, mas é eliminado como opção de tratamento\\
+\hline
+Consequências  &  Pacientes com Condição ``B`` que recebem o Medicamento ``A`` não obtêm alívio. Eles podem experimentar piora da condição e/ou efeitos colaterais, até e incluindo a morte. A empresa produtora do medicamento pode enfrentar processos judiciais & Um tratamento viável permanece indisponível para pacientes com Condição ``B``. Os custos de desenvolvimento são perdidos. O potencial lucro pela produção do medicamento ``A`` pela empresa é eliminado. \\
+\hline
+\end{tabular}
+\end{table}
+```
+
+
+
+
+```{r eval=knitr::is_html_output(), results = "asis", echo = FALSE, message = FALSE}
+
+tex2markdown <- function(texstring) {
+  writeLines(text = texstring,
+             con = myfile <- tempfile(fileext = ".tex"))
+  texfile <- pandoc(input = myfile, format = "html")
+  cat(readLines(texfile), sep = "\n")
+  unlink(c(myfile, texfile))
+}
+
+textable <- "
+\\begin{table}[h]
+\\caption*{{\\small Consequências da tomada de decisão face aos erros envolvidos}}
+\\begin{tabular}{p{5cm}p{5cm}p{5cm}}
+\\hline
+\\rowcolor{lightgray} $H_{0}$ explicada & Erro tipo I: rejeitar $H_{0}$ quando verdadeira & Erro tipo II: não rejeitar $H_{0}$ quando falsa \\\\
+\\hline
+O medicamento ``A`` não alivia a Condição ``B`` & O medicamento ``A`` não alivia a Condição ``B``, mas não é eliminado como opção de tratamento & O medicamento ``A`` alivia a condição ``B``, mas é eliminado como opção de tratamento\\\\
+\\hline
+Consequências  &  Pacientes com Condição ``B`` que recebem o Medicamento ``A`` não obtêm alívio. Eles podem experimentar piora da condição e/ou efeitos colaterais, até e incluindo a morte. A empresa produtora do medicamento pode enfrentar processos judiciais & Um tratamento viável permanece indisponível para pacientes com Condição ``B``. Os custos de desenvolvimento são perdidos. O potencial lucro pela produção do medicamento ``A`` pela empresa é eliminado. \\\\
+\\hline
+\\end{tabular}
+\\end{table}
+
+"
+
+tex2markdown(textable)
+```
+
+
+\
+
+
+
+## Origem e limites do critério $n \ge 30$
+
+\
+
+O critério "$n \ge 30$", presente em muitos livros-texto como o tamanho amostral a partir do qual a média amostral pode ser tratada como normal, não é um resultado teórico, mas uma convenção, cuja origem mais provável está no formato das primeiras tabelas da distribuição $t$. Student (1917) publicou tabelas para amostras de 2 a 30 observações (Brown, 2008), e Fisher (1925, Tabela IV) tabelou a distribuição $t$ de 1 a 30 graus de liberdade, passando diretamente à linha de infinitos graus de liberdade, isto é, à distribuição normal. Nesse ponto as duas distribuições já são próximas: o quantil de ordem 0,975 vale 2,042 com 30 graus de liberdade e 1,960 na normal. O número 30 marcava, portanto, o limite a partir do qual se substituía $t$ por $Z$, e não um tamanho amostral a partir do qual o Teorema Limite Central garantiria a normalidade da média.
+
+\
+
+Para essa segunda finalidade, nenhum valor fixo é suficiente, pois a qualidade da aproximação normal depende da forma da distribuição da população, sobretudo de sua assimetria. Cochran (1977) propôs, para populações com assimetria positiva, que a aproximação normal para um intervalo de 95% seja considerada adequada quando $n > 25\,G_{1}^{2}$, em que $G_{1}$ é o coeficiente de assimetria da população; a regra foi posteriormente deduzida e estendida à média studentizada, usada no teste $t$, por Sugden, Smith e Jones (2000). Por essa regra, $n = 30$ só é suficiente se $G_{1} \le 1{,}1$; para uma população exponencial ($G_{1} = 2$), seriam necessárias mais de 100 observações. Hesterberg (2015) vai além: para populações assimétricas, as probabilidades de erro de um teste $t$ podem continuar distantes das nominais mesmo com milhares de observações. O efeito é maior nos testes unilaterais, pois nos bilaterais os desvios das duas caudas se compensam em parte.
+
+\
+
+Na prática, a assimetria da população também precisa ser avaliada a partir da amostra, o que exige cautela:
+
+\
+
+- a *natureza da variável* é a informação mais confiável, por não depender da amostra: tempos, rendas, concentrações e contagens costumam ser assimétricos à direita;
+- para variáveis que só assumem valores positivos, se $\bar{x} < 2s$, uma distribuição simétrica atribuiria probabilidade considerável a valores negativos, o que indica assimetria acentuada;
+- gráficos da amostra (histograma, *boxplot* e gráfico quantil-quantil) ajudam a identificar assimetria, caudas longas e valores extremos;
+- o coeficiente de assimetria amostral ($g_{1}$) é muito impreciso em amostras pequenas (seu erro-padrão é de aproximadamente $\sqrt{6/n}$, cerca de 0,45 para $n = 30$) e deve ser usado apenas como indicação aproximada.
+
+\
+
+Testes formais de normalidade não resolvem o problema: têm pouco poder justamente quando as amostras são pequenas e passam a acusar desvios irrelevantes quando são grandes. Havendo dúvida sobre a aproximação normal, são alternativas a transformação dos dados (por exemplo, logarítmica), os testes não paramétricos e os métodos de reamostragem (*bootstrap*).
+
+\
+
+Referências:
+
+>BROWN, Angus (2008). The strange origins of the Student's t-test. *Physiology News*, n. 71, p. 13-16. DOI: 10.36866/pn.71.13.\
+>COCHRAN, William G. (1977). *Sampling techniques*. 3. ed. New York: John Wiley & Sons.\
+>FISHER, Ronald A. (1925). *Statistical methods for research workers*. Edinburgh: Oliver and Boyd.\
+>HESTERBERG, Tim C. (2015). What teachers should know about the bootstrap: resampling in the undergraduate statistics curriculum. *The American Statistician*, v. 69, n. 4, p. 371-386. DOI: 10.1080/00031305.2015.1089789.\
+>STUDENT (1917). Tables for estimating the probability that the mean of a unique sample of observations lies between -∞ and any given distance of the mean of the population from which the sample is drawn. *Biometrika*, v. 11, n. 4, p. 414-417. DOI: 10.1093/biomet/11.4.414.\
+>SUGDEN, R. A., SMITH, T. M. F. e JONES, R. P. (2000). Cochran's rule for simple random sampling. *Journal of the Royal Statistical Society: Series B*, v. 62, n. 4, p. 787-793. DOI: 10.1111/1467-9868.00264.
+
+
+
 
 ## Tabelas
 
